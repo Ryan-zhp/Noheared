@@ -755,6 +755,7 @@ room = &"天台"
 script = ExtResource("1_1pl4x")
 id = &"A"
 display_name = "邵台长"
+description = "海城电台的台长，合并前仍在台里坐镇，风雨夜尤其挂心楼里的安全。"
 label = "1"
 color = Color(0.49019608, 0.23529412, 0.59607846, 1)
 track = Array[ExtResource("2_uoabn")]([SubResource("Resource_wb3b2"), SubResource("Resource_f8swq"), SubResource("Resource_yjexl"), SubResource("Resource_ry113"), SubResource("Resource_xfmk3"), SubResource("Resource_r5bw7"), SubResource("Resource_ttsn3"), SubResource("Resource_ivgyo"), SubResource("Resource_w2oob"), SubResource("Resource_j7fcq"), SubResource("Resource_iw202"), SubResource("Resource_f3e5h"), SubResource("Resource_c5i0l"), SubResource("Resource_8xv2q"), SubResource("Resource_flu87"), SubResource("Resource_syr6q"), SubResource("Resource_g2hng"), SubResource("Resource_basi3"), SubResource("Resource_d6idh"), SubResource("Resource_rftft"), SubResource("Resource_x40j1"), SubResource("Resource_qroci"), SubResource("Resource_3ckql"), SubResource("Resource_ra2gb"), SubResource("Resource_l7e06"), SubResource("Resource_f1b67"), SubResource("Resource_k5ojs"), SubResource("Resource_noxi6"), SubResource("Resource_g6jgf"), SubResource("Resource_7362n"), SubResource("Resource_xsoxh"), SubResource("Resource_gkjwj"), SubResource("Resource_cwmn6"), SubResource("Resource_3c1os"), SubResource("Resource_p2p7x"), SubResource("Resource_6rm81"), SubResource("Resource_263hd"), SubResource("Resource_l63im"), SubResource("Resource_rke01"), SubResource("Resource_udwxg"), SubResource("Resource_qkih5"), SubResource("Resource_437ov"), SubResource("Resource_ryr5f"), SubResource("Resource_bntdt"), SubResource("Resource_e17a2"), SubResource("Resource_so80h"), SubResource("Resource_675lu"), SubResource("Resource_mswte"), SubResource("Resource_b448d")])
@@ -1030,6 +1031,7 @@ room = &"直播间"
 script = ExtResource("1_1pl4x")
 id = &"B"
 display_name = "林夕"
+description = "《夜半有声》的主持人，在最后一期直播中照常守着话筒，等听众来电。"
 label = "2"
 color = Color(0.90588236, 0.29803923, 0.23529412, 1)
 track = Array[ExtResource("2_uoabn")]([SubResource("Resource_wbnom"), SubResource("Resource_chsrr"), SubResource("Resource_vkcnq"), SubResource("Resource_4fefg"), SubResource("Resource_0gkw0"), SubResource("Resource_5bnd5"), SubResource("Resource_b8uhe"), SubResource("Resource_o4rvy"), SubResource("Resource_1pykl"), SubResource("Resource_a4l4v"), SubResource("Resource_o5n8n"), SubResource("Resource_i6awq"), SubResource("Resource_36tt4"), SubResource("Resource_7scla"), SubResource("Resource_llkug"), SubResource("Resource_ywkhu"), SubResource("Resource_k0fs3"), SubResource("Resource_3f67q"), SubResource("Resource_harsp"), SubResource("Resource_kj0jv"), SubResource("Resource_ipn15"), SubResource("Resource_olm57"), SubResource("Resource_ocukp"), SubResource("Resource_co3ne"), SubResource("Resource_ma75i"), SubResource("Resource_w5ho0"), SubResource("Resource_t0jfk"), SubResource("Resource_pxpu0"), SubResource("Resource_g8df5"), SubResource("Resource_cwp8o"), SubResource("Resource_rhttu"), SubResource("Resource_ga3pu"), SubResource("Resource_lvela"), SubResource("Resource_p6hk4"), SubResource("Resource_hdrrv"), SubResource("Resource_cb8iu"), SubResource("Resource_esa4e"), SubResource("Resource_4km8h"), SubResource("Resource_lmrv1")])
@@ -1227,6 +1229,7 @@ room = &"天台"
 script = ExtResource("1_1pl4x")
 id = &"C"
 display_name = "周凯"
+description = "节目的导播，负责给直播间发提示，也要决定热线什么时候切进来。"
 label = "3"
 color = Color(0.20392157, 0.59607846, 0.85882354, 1)
 track = Array[ExtResource("2_uoabn")]([SubResource("Resource_q320e"), SubResource("Resource_gcn6v"), SubResource("Resource_04d13"), SubResource("Resource_v54wu"), SubResource("Resource_bsnpx"), SubResource("Resource_eqdyh"), SubResource("Resource_gxuly"), SubResource("Resource_3x754"), SubResource("Resource_gtivx"), SubResource("Resource_mwg2f"), SubResource("Resource_chycc"), SubResource("Resource_6gian"), SubResource("Resource_5i6ow"), SubResource("Resource_v2q8n"), SubResource("Resource_gv2vr"), SubResource("Resource_ifyif"), SubResource("Resource_x15xy"), SubResource("Resource_1pq64"), SubResource("Resource_a23rh"), SubResource("Resource_rjmj6"), SubResource("Resource_wkmqk"), SubResource("Resource_afwpq"), SubResource("Resource_y3rjh"), SubResource("Resource_hcfge"), SubResource("Resource_t6rms"), SubResource("Resource_2r5ev"), SubResource("Resource_tmbia"), SubResource("Resource_5eltr")])
@@ -1654,6 +1657,7 @@ room = &"机房"
 script = ExtResource("1_1pl4x")
 id = &"D"
 display_name = "老潘"
+description = "电台的老录音师，熟悉唱片库，深夜也在机房和总机值守。"
 label = "4"
 color = Color(0.58431375, 0.64705884, 0.6509804, 1)
 track = Array[ExtResource("2_uoabn")]([SubResource("Resource_uq13h"), SubResource("Resource_nrq6f"), SubResource("Resource_aebpj"), SubResource("Resource_qvqq5"), SubResource("Resource_yq5ye"), SubResource("Resource_x36hx"), SubResource("Resource_ku3uc"), SubResource("Resource_xlxb5"), SubResource("Resource_isdm1"), SubResource("Resource_wu4i8"), SubResource("Resource_7rdxq"), SubResource("Resource_hsbtb"), SubResource("Resource_4ikmg"), SubResource("Resource_fb52y"), SubResource("Resource_lya3f"), SubResource("Resource_lmrb8"), SubResource("Resource_mcxtu"), SubResource("Resource_xd3hy"), SubResource("Resource_crygp"), SubResource("Resource_3k2ma"), SubResource("Resource_av2xs"), SubResource("Resource_rn20f"), SubResource("Resource_w5avx"), SubResource("Resource_c7m61"), SubResource("Resource_jg7lv"), SubResource("Resource_3mp4m"), SubResource("Resource_6wqw5"), SubResource("Resource_d7ugi"), SubResource("Resource_i7q5e"), SubResource("Resource_yabd1"), SubResource("Resource_51w7w"), SubResource("Resource_naub7"), SubResource("Resource_i6u70"), SubResource("Resource_j6gju"), SubResource("Resource_xi2j4"), SubResource("Resource_n8563"), SubResource("Resource_lbfsm"), SubResource("Resource_0kqj2"), SubResource("Resource_vek8n"), SubResource("Resource_j8skf"), SubResource("Resource_dryu6"), SubResource("Resource_n5ufs"), SubResource("Resource_4ixbk"), SubResource("Resource_hqcgr"), SubResource("Resource_nt807"), SubResource("Resource_sy6vf"), SubResource("Resource_lte63"), SubResource("Resource_rdkyc"), SubResource("Resource_molxv"), SubResource("Resource_dfsxi"), SubResource("Resource_ic8ip"), SubResource("Resource_s1c5b"), SubResource("Resource_u4byx"), SubResource("Resource_0wme1"), SubResource("Resource_7nd1h"), SubResource("Resource_n73xa"), SubResource("Resource_nq26u"), SubResource("Resource_2rm5d"), SubResource("Resource_0pcij"), SubResource("Resource_rwgn5"), SubResource("Resource_6x5ve")])
@@ -1866,6 +1870,7 @@ room = &"天台"
 script = ExtResource("1_1pl4x")
 id = &"E"
 display_name = "唐果"
+description = "在导播间跟班的实习生，正在学推子和节目热线的操作。"
 label = "5"
 color = Color(0.95686275, 0.8156863, 0.24705882, 1)
 track = Array[ExtResource("2_uoabn")]([SubResource("Resource_1cbel"), SubResource("Resource_tensp"), SubResource("Resource_3j0yx"), SubResource("Resource_ddf2c"), SubResource("Resource_k1ssr"), SubResource("Resource_x23w6"), SubResource("Resource_euxaj"), SubResource("Resource_2iyf8"), SubResource("Resource_d7dcf"), SubResource("Resource_rwvma"), SubResource("Resource_6liin"), SubResource("Resource_4xc0d"), SubResource("Resource_8f5bs"), SubResource("Resource_cvjsw"), SubResource("Resource_tsbkh"), SubResource("Resource_dvc3t"), SubResource("Resource_hoa6k"), SubResource("Resource_hwilv"), SubResource("Resource_o2afr"), SubResource("Resource_2tih6"), SubResource("Resource_y7a5b"), SubResource("Resource_ab04f"), SubResource("Resource_ffckx"), SubResource("Resource_vk45i"), SubResource("Resource_n2c6n"), SubResource("Resource_1ycsr"), SubResource("Resource_t4mc4"), SubResource("Resource_j4ny3"), SubResource("Resource_y6r26"), SubResource("Resource_u4c5q")])
@@ -2269,6 +2274,7 @@ room = &"天台"
 script = ExtResource("1_1pl4x")
 id = &"F"
 display_name = "大刘"
+description = "在台里值了十二年班，钥匙、窗户和楼里的水电都要留神。"
 label = "6"
 color = Color(0.827451, 0.32941177, 0, 1)
 track = Array[ExtResource("2_uoabn")]([SubResource("Resource_t3jnd"), SubResource("Resource_dwfrc"), SubResource("Resource_c17v6"), SubResource("Resource_fk4wq"), SubResource("Resource_ql361"), SubResource("Resource_fdjw2"), SubResource("Resource_qrdog"), SubResource("Resource_myhh6"), SubResource("Resource_3wtyp"), SubResource("Resource_mxbie"), SubResource("Resource_4ug1h"), SubResource("Resource_1y0c0"), SubResource("Resource_aud4b"), SubResource("Resource_txrj2"), SubResource("Resource_t70cs"), SubResource("Resource_wspat"), SubResource("Resource_tap6m"), SubResource("Resource_5r8di"), SubResource("Resource_yyur3"), SubResource("Resource_7mos6"), SubResource("Resource_61od8"), SubResource("Resource_ko1hl"), SubResource("Resource_dhed8"), SubResource("Resource_6x6e2"), SubResource("Resource_pggka"), SubResource("Resource_p5vx3"), SubResource("Resource_k1c5t"), SubResource("Resource_orq86"), SubResource("Resource_8ujw6"), SubResource("Resource_35f8g"), SubResource("Resource_1uyah"), SubResource("Resource_1oxjt"), SubResource("Resource_q5vi0"), SubResource("Resource_7l2vf"), SubResource("Resource_47wjb"), SubResource("Resource_fqqvm"), SubResource("Resource_j62ef"), SubResource("Resource_0uakb"), SubResource("Resource_x1p67"), SubResource("Resource_uicg6"), SubResource("Resource_m20d1"), SubResource("Resource_j3f05"), SubResource("Resource_3cbeh"), SubResource("Resource_gucvu"), SubResource("Resource_fyaxx"), SubResource("Resource_tgndw"), SubResource("Resource_glj63"), SubResource("Resource_2ivdu"), SubResource("Resource_cmatp"), SubResource("Resource_nlcrc"), SubResource("Resource_dl8cg"), SubResource("Resource_ypie5"), SubResource("Resource_5tgi7"), SubResource("Resource_mx6hc"), SubResource("Resource_h0wph"), SubResource("Resource_1usdl"), SubResource("Resource_vqyo3"), SubResource("Resource_f0yog")])
@@ -2660,6 +2666,7 @@ room = &"天台"
 script = ExtResource("1_1pl4x")
 id = &"G"
 display_name = "沈墨"
+description = "《海城异闻录》的作者，受邀参加最后一期深夜节目。"
 label = "7"
 color = Color(0.101960786, 0.7372549, 0.6117647, 1)
 track = Array[ExtResource("2_uoabn")]([SubResource("Resource_d8328"), SubResource("Resource_d0ycd"), SubResource("Resource_1xva6"), SubResource("Resource_qmbjt"), SubResource("Resource_4csgu"), SubResource("Resource_g5bh1"), SubResource("Resource_h55rx"), SubResource("Resource_ebnue"), SubResource("Resource_uulii"), SubResource("Resource_ioefp"), SubResource("Resource_85p4i"), SubResource("Resource_qyjy1"), SubResource("Resource_sm5s4"), SubResource("Resource_b461l"), SubResource("Resource_v7p85"), SubResource("Resource_p6mfg"), SubResource("Resource_883t3"), SubResource("Resource_kb0gy"), SubResource("Resource_3jott"), SubResource("Resource_pnvmx"), SubResource("Resource_lkbco"), SubResource("Resource_xxjc1"), SubResource("Resource_2s2as"), SubResource("Resource_8j3ut"), SubResource("Resource_yvo48"), SubResource("Resource_dq5xe"), SubResource("Resource_6i0cl"), SubResource("Resource_n3pxi"), SubResource("Resource_jgmtc"), SubResource("Resource_tq6e4"), SubResource("Resource_fuimg"), SubResource("Resource_4gvt1"), SubResource("Resource_c7v4p"), SubResource("Resource_f1l08"), SubResource("Resource_no2so"), SubResource("Resource_rr7md"), SubResource("Resource_0o6px"), SubResource("Resource_j2ve6"), SubResource("Resource_pehcy"), SubResource("Resource_v8cc2"), SubResource("Resource_2qcse"), SubResource("Resource_pny84"), SubResource("Resource_ducb7"), SubResource("Resource_osowi"), SubResource("Resource_0x3uf"), SubResource("Resource_urxex"), SubResource("Resource_ldlsj"), SubResource("Resource_uq6nv"), SubResource("Resource_6ad12"), SubResource("Resource_jkg8u"), SubResource("Resource_8ywui"), SubResource("Resource_hqeiw"), SubResource("Resource_61n7s"), SubResource("Resource_x762o"), SubResource("Resource_ig4lt"), SubResource("Resource_lrmx0")])
@@ -2720,12 +2727,12 @@ label = "雷声"
 
 [sub_resource type="Resource" id="Resource_2whti"]
 script = ExtResource("6_y6dhm")
-time = 680.0
-duration = 6.0
-stream = ExtResource("7_3kf06")
-position = Vector2(425, 630)
-loudness = 1.0
-label = "雷声"
+time = 704.0
+duration = 4.2
+stream = ExtResource("8_yyh5e")
+position = Vector2(725, 395)
+loudness = 0.75
+label = "值班室内线铃"
 
 [sub_resource type="Resource" id="Resource_w7cum"]
 script = ExtResource("6_y6dhm")
@@ -2755,15 +2762,41 @@ loudness = 1.0
 label = "坠落声"
 
 [sub_resource type="Resource" id="Resource_co8db"]
-script = ExtResource("6_y6dhm")
-time = 1491.449
-duration = 6.0
-stream = ExtResource("7_3kf06")
-position = Vector2(550, 265)
-loudness = 1.0
-label = "雷声"
+script = ExtResource("10_bo0wp")
+time = 750.4
+text = "水箱间的电话接的是内线，不是外线。"
 
 [sub_resource type="Resource" id="Resource_yr20t"]
+script = ExtResource("10_bo0wp")
+time = 780.0
+text = "开播前的试音：阿默的声音从哪里来？"
+
+[sub_resource type="Resource" id="Resource_kvuth"]
+script = ExtResource("10_bo0wp")
+time = 891.72
+text = "导播间是谁把二号线推上了直播？"
+
+[sub_resource type="Resource" id="Resource_07nwc"]
+script = ExtResource("10_bo0wp")
+time = 1061.85
+text = "循着唱片名找叶青留下的那盘录音。"
+
+[sub_resource type="Resource" id="Resource_g253b"]
+script = ExtResource("10_bo0wp")
+time = 1163.95
+text = "天台上，周凯说自己想在最后一首歌前做什么。"
+
+[sub_resource type="Resource" id="Resource_kpndf"]
+script = ExtResource("10_bo0wp")
+time = 1231.95
+text = "比较五年前和今晚：谁在天台上，谁只听见了一声叫？"
+
+[sub_resource type="Resource" id="Resource_p6d2h"]
+script = ExtResource("10_bo0wp")
+time = 1373.969
+text = "把台长报灾情的说法与总机当晚的记录对照。"
+
+[sub_resource type="Resource" id="Resource_vbxia"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 2.0
@@ -2771,7 +2804,7 @@ duration = 6.72
 stream = ExtResource("12_fyf3c")
 text = "这里是海城人民广播电台，调频九十三点六。现在是午夜十二点整。"
 
-[sub_resource type="Resource" id="Resource_kvuth"]
+[sub_resource type="Resource" id="Resource_o2kon"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 5.0
@@ -2779,7 +2812,7 @@ duration = 5.56
 stream = ExtResource("13_wselg")
 text = "凯哥，你又喝了？今天是最后一期，台长说不定会过来。"
 
-[sub_resource type="Resource" id="Resource_07nwc"]
+[sub_resource type="Resource" id="Resource_ysm6n"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 9.12
@@ -2787,7 +2820,7 @@ duration = 3.12
 stream = ExtResource("14_1oahm")
 text = "欢迎收听《夜半有声》。我是林夕。"
 
-[sub_resource type="Resource" id="Resource_g253b"]
+[sub_resource type="Resource" id="Resource_55yof"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 10.0
@@ -2796,7 +2829,7 @@ stream = ExtResource("15_o5fvi")
 text = "（自言自语）合并……合并了也好。旧楼一拆，干干净净。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_kpndf"]
+[sub_resource type="Resource" id="Resource_fsg85"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 10.96
@@ -2804,7 +2837,7 @@ duration = 6.04
 stream = ExtResource("16_koj6o")
 text = "最后一期了，还怕什么。（喝了一口）你没闻到吗，这屋子里五年都是这股味儿。"
 
-[sub_resource type="Resource" id="Resource_p6d2h"]
+[sub_resource type="Resource" id="Resource_sfg06"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 12.64
@@ -2812,14 +2845,14 @@ duration = 7.72
 stream = ExtResource("17_u8cb2")
 text = "窗外，台风“海葵”正在登陆。如果您还没睡，请关好门窗，离窗户远一点。"
 
-[sub_resource type="Resource" id="Resource_vbxia"]
+[sub_resource type="Resource" id="Resource_harm6"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 17.4
 stream = ExtResource("18_ouil0")
 text = "什么味儿？"
 
-[sub_resource type="Resource" id="Resource_o2kon"]
+[sub_resource type="Resource" id="Resource_rb4ec"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 18.8
@@ -2827,7 +2860,7 @@ duration = 3.68
 stream = ExtResource("19_xsewq")
 text = "潮味儿。海边的楼，墙里头全是水。"
 
-[sub_resource type="Resource" id="Resource_ysm6n"]
+[sub_resource type="Resource" id="Resource_sv8wj"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 20.76
@@ -2835,7 +2868,7 @@ duration = 6.4
 stream = ExtResource("20_v856v")
 text = "今天，是《夜半有声》的最后一期。下个月起，咱们台就要和市台合并了。"
 
-[sub_resource type="Resource" id="Resource_55yof"]
+[sub_resource type="Resource" id="Resource_f4018"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 20.898
@@ -2843,7 +2876,7 @@ duration = 5.6
 stream = ExtResource("21_30lqh")
 text = "台长，三楼的窗户我都看过了，唱片库那扇漏雨，我拿报纸塞上了。"
 
-[sub_resource type="Resource" id="Resource_fsg85"]
+[sub_resource type="Resource" id="Resource_dku3x"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 22.88
@@ -2851,7 +2884,7 @@ duration = 5.04
 stream = ExtResource("22_42l62")
 text = "凯哥，你说今晚阿默还会打来吗？他都打了六天了。"
 
-[sub_resource type="Resource" id="Resource_sfg06"]
+[sub_resource type="Resource" id="Resource_0cbil"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 26.898
@@ -2859,7 +2892,7 @@ duration = 1.84
 stream = ExtResource("23_cgrj0")
 text = "嗯。天台的门锁了吗？"
 
-[sub_resource type="Resource" id="Resource_harm6"]
+[sub_resource type="Resource" id="Resource_1pldq"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 27.56
@@ -2867,7 +2900,7 @@ duration = 7.84
 stream = ExtResource("24_snrvx")
 text = "这五年，我在这间小屋子里，听你们讲了一千多个故事。有的让人害怕，有的让人心疼。"
 
-[sub_resource type="Resource" id="Resource_rb4ec"]
+[sub_resource type="Resource" id="Resource_rupoa"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 28.32
@@ -2875,7 +2908,7 @@ duration = 2.92
 stream = ExtResource("25_tpy4t")
 text = "那个阿默……你从哪接进来的？"
 
-[sub_resource type="Resource" id="Resource_sv8wj"]
+[sub_resource type="Resource" id="Resource_4rg3m"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 29.138
@@ -2883,7 +2916,7 @@ duration = 3.8
 stream = ExtResource("26_03xha")
 text = "天台……那锁上礼拜就坏了，后勤还没来换。"
 
-[sub_resource type="Resource" id="Resource_f4018"]
+[sub_resource type="Resource" id="Resource_w6r4m"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 31.64
@@ -2891,7 +2924,7 @@ duration = 4.08
 stream = ExtResource("27_q3t0o")
 text = "热线啊，总机转过来的，我就推了一下推子。"
 
-[sub_resource type="Resource" id="Resource_dku3x"]
+[sub_resource type="Resource" id="Resource_d04fc"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 33.338
@@ -2899,7 +2932,7 @@ duration = 4.44
 stream = ExtResource("28_ke0fv")
 text = "坏了就拿铁丝拧上。今晚谁也不许上天台。"
 
-[sub_resource type="Resource" id="Resource_0cbil"]
+[sub_resource type="Resource" id="Resource_gksji"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 35.8
@@ -2907,7 +2940,7 @@ duration = 6.36
 stream = ExtResource("29_lhjaq")
 text = "今晚，我们请到了写《海城异闻录》的作家沈墨先生，他已经在楼下等着了。"
 
-[sub_resource type="Resource" id="Resource_1pldq"]
+[sub_resource type="Resource" id="Resource_dws3n"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 36.12
@@ -2915,7 +2948,7 @@ duration = 3.4
 stream = ExtResource("30_y2u86")
 text = "总机？这个点总机就老潘一个人守着。"
 
-[sub_resource type="Resource" id="Resource_rupoa"]
+[sub_resource type="Resource" id="Resource_c40tk"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 38.178
@@ -2923,7 +2956,7 @@ duration = 4.24
 stream = ExtResource("31_u6g30")
 text = "是。台长，那个……那个阿默说的事儿……"
 
-[sub_resource type="Resource" id="Resource_4rg3m"]
+[sub_resource type="Resource" id="Resource_qrybf"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 39.92
@@ -2931,7 +2964,7 @@ duration = 1.32
 stream = ExtResource("32_afrua")
 text = "（笑）那你问潘师傅去呀。"
 
-[sub_resource type="Resource" id="Resource_w6r4m"]
+[sub_resource type="Resource" id="Resource_wt1kj"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 41.64
@@ -2939,7 +2972,7 @@ duration = 5.4
 stream = ExtResource("33_5nqto")
 text = "他讲的那些……红雨衣，台风夜，天台的铁栏杆……你不觉得太细了吗？"
 
-[sub_resource type="Resource" id="Resource_d04fc"]
+[sub_resource type="Resource" id="Resource_vkhot"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 42.56
@@ -2947,7 +2980,7 @@ duration = 5.32
 stream = ExtResource("34_bxyuq")
 text = "还有那位，这个星期每晚都会打来电话的听众，阿默。"
 
-[sub_resource type="Resource" id="Resource_gksji"]
+[sub_resource type="Resource" id="Resource_w65qd"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 42.818
@@ -2955,7 +2988,7 @@ duration = 0.8
 stream = ExtResource("35_md34y")
 text = "什么事？"
 
-[sub_resource type="Resource" id="Resource_dws3n"]
+[sub_resource type="Resource" id="Resource_1700f"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 44.018
@@ -2963,7 +2996,7 @@ duration = 8.36
 stream = ExtResource("36_uwpq0")
 text = "他说，红雨衣的女人站在天台上，等一个人上去。大伙儿都说……说是五年前的叶青……"
 
-[sub_resource type="Resource" id="Resource_c40tk"]
+[sub_resource type="Resource" id="Resource_0o320"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 47.44
@@ -2971,7 +3004,7 @@ duration = 6.36
 stream = ExtResource("37_naiqv")
 text = "讲鬼故事嘛，越细越吓人。收听率翻了三倍，台长都乐坏了。"
 
-[sub_resource type="Resource" id="Resource_qrybf"]
+[sub_resource type="Resource" id="Resource_b4w7d"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 48.28
@@ -2979,7 +3012,7 @@ duration = 4.12
 stream = ExtResource("38_y5mht")
 text = "阿默，如果你在听，今晚，我还在等你的电话。"
 
-[sub_resource type="Resource" id="Resource_wt1kj"]
+[sub_resource type="Resource" id="Resource_kkjxg"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 52.778
@@ -2987,7 +3020,7 @@ duration = 2.28
 stream = ExtResource("39_agppb")
 text = "大刘，你在电台干了多少年了？"
 
-[sub_resource type="Resource" id="Resource_vkhot"]
+[sub_resource type="Resource" id="Resource_ehgqt"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 52.8
@@ -2995,7 +3028,7 @@ duration = 4.4
 stream = ExtResource("40_5yutj")
 text = "先送给大家一首歌，邓丽君，《但愿人长久》。"
 
-[sub_resource type="Resource" id="Resource_w65qd"]
+[sub_resource type="Resource" id="Resource_h1olu"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 54.2
@@ -3003,7 +3036,7 @@ duration = 3.28
 stream = ExtResource("41_fy3hj")
 text = "台长乐？（冷笑）他昨天晚上一宿没睡。"
 
-[sub_resource type="Resource" id="Resource_1700f"]
+[sub_resource type="Resource" id="Resource_onaek"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 55.458
@@ -3011,7 +3044,7 @@ duration = 2.36
 stream = ExtResource("42_cs088")
 text = "十二年了。"
 
-[sub_resource type="Resource" id="Resource_0o320"]
+[sub_resource type="Resource" id="Resource_mvo0t"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 57.88
@@ -3019,7 +3052,7 @@ duration = 4.24
 stream = ExtResource("43_i3ijt")
 text = "凯哥，那个穿红雨衣的女人……真的是叶青姐吗？"
 
-[sub_resource type="Resource" id="Resource_b4w7d"]
+[sub_resource type="Resource" id="Resource_jl2ic"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 58.218
@@ -3027,7 +3060,7 @@ duration = 2.32
 stream = ExtResource("44_tvlg0")
 text = "十二年，还信这个？"
 
-[sub_resource type="Resource" id="Resource_kkjxg"]
+[sub_resource type="Resource" id="Resource_c2kwt"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 60.938
@@ -3035,7 +3068,7 @@ duration = 3.52
 stream = ExtResource("45_nkqck")
 text = "不是信……那天晚上是我值的班，我心里头……"
 
-[sub_resource type="Resource" id="Resource_ehgqt"]
+[sub_resource type="Resource" id="Resource_ajf5a"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 64.52
@@ -3043,7 +3076,7 @@ duration = 5.0
 stream = ExtResource("46_yst6b")
 text = "我来台里的时候，大家都不提她。她的照片也从走廊上摘了。"
 
-[sub_resource type="Resource" id="Resource_h1olu"]
+[sub_resource type="Resource" id="Resource_h6hxe"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 64.858
@@ -3051,7 +3084,7 @@ duration = 5.56
 stream = ExtResource("47_1fncf")
 text = "那天晚上的事，警察早有结论了。她为情所困，想不开。"
 
-[sub_resource type="Resource" id="Resource_onaek"]
+[sub_resource type="Resource" id="Resource_busp3"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 69.92
@@ -3059,7 +3092,7 @@ duration = 2.76
 stream = ExtResource("48_nv8lm")
 text = "唐果，好好推你的推子，别问了。"
 
-[sub_resource type="Resource" id="Resource_mvo0t"]
+[sub_resource type="Resource" id="Resource_plj4k"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 70.818
@@ -3067,7 +3100,7 @@ duration = 1.6
 stream = ExtResource("49_u3a3g")
 text = "是，是。"
 
-[sub_resource type="Resource" id="Resource_jl2ic"]
+[sub_resource type="Resource" id="Resource_70w5p"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 72.818
@@ -3075,7 +3108,7 @@ duration = 4.24
 stream = ExtResource("50_rf6kr")
 text = "回值班室待着。今晚台风大，楼里出了任何事，第一个找我。"
 
-[sub_resource type="Resource" id="Resource_c2kwt"]
+[sub_resource type="Resource" id="Resource_5shiy"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 77.458
@@ -3083,7 +3116,7 @@ duration = 1.88
 stream = ExtResource("51_bv3jj")
 text = "好嘞台长。"
 
-[sub_resource type="Resource" id="Resource_ajf5a"]
+[sub_resource type="Resource" id="Resource_begl3"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 80.0
@@ -3092,7 +3125,7 @@ stream = ExtResource("52_eg1we")
 text = "（低声）青青，再等等。今晚，就今晚。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_h6hxe"]
+[sub_resource type="Resource" id="Resource_exwu3"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 84.52
@@ -3100,7 +3133,7 @@ duration = 3.32
 stream = ExtResource("53_xy0q6")
 text = "变声器……电池换过了，线也接好了。"
 
-[sub_resource type="Resource" id="Resource_busp3"]
+[sub_resource type="Resource" id="Resource_1v47s"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 88.24
@@ -3108,7 +3141,7 @@ duration = 6.56
 stream = ExtResource("54_iv8gq")
 text = "唱片库下礼拜就清空了。再不放，这盘带子就跟着废纸一起进焚化炉。"
 
-[sub_resource type="Resource" id="Resource_plj4k"]
+[sub_resource type="Resource" id="Resource_et1ar"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 98.499
@@ -3116,7 +3149,7 @@ duration = 1.28
 stream = ExtResource("55_q56jp")
 text = "潘师傅。"
 
-[sub_resource type="Resource" id="Resource_70w5p"]
+[sub_resource type="Resource" id="Resource_tbuy3"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 100.179
@@ -3124,7 +3157,7 @@ duration = 2.4
 stream = ExtResource("56_1ugnx")
 text = "你怎么过来了？凯哥那边离得开？"
 
-[sub_resource type="Resource" id="Resource_5shiy"]
+[sub_resource type="Resource" id="Resource_4dqo3"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 102.979
@@ -3132,7 +3165,7 @@ duration = 4.28
 stream = ExtResource("57_r2uwg")
 text = "歌还有三分钟。我就想问问，今晚……还是十二点半？"
 
-[sub_resource type="Resource" id="Resource_begl3"]
+[sub_resource type="Resource" id="Resource_13jqh"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 107.659
@@ -3140,7 +3173,7 @@ duration = 5.28
 stream = ExtResource("58_ikjpd")
 text = "十二点半。热线二号。你听到铃响，直接推上去，别让总机登记。"
 
-[sub_resource type="Resource" id="Resource_exwu3"]
+[sub_resource type="Resource" id="Resource_iqdvq"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 113.339
@@ -3148,7 +3181,7 @@ duration = 3.92
 stream = ExtResource("59_dkxna")
 text = "嗯。凯哥刚才问我，阿默是从哪接进来的。"
 
-[sub_resource type="Resource" id="Resource_1v47s"]
+[sub_resource type="Resource" id="Resource_ywygl"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 117.659
@@ -3156,7 +3189,7 @@ duration = 1.6
 stream = ExtResource("60_408ft")
 text = "你怎么说？"
 
-[sub_resource type="Resource" id="Resource_et1ar"]
+[sub_resource type="Resource" id="Resource_lo0b3"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 119.659
@@ -3164,7 +3197,7 @@ duration = 3.6
 stream = ExtResource("61_66vhj")
 text = "我说总机转的。他说总机就你一个人。"
 
-[sub_resource type="Resource" id="Resource_tbuy3"]
+[sub_resource type="Resource" id="Resource_l3kh2"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 120.0
@@ -3172,7 +3205,7 @@ duration = 4.4
 stream = ExtResource("62_v6w7x")
 text = "沈老师，请坐。耳机戴好，歌一结束就开麦。"
 
-[sub_resource type="Resource" id="Resource_4dqo3"]
+[sub_resource type="Resource" id="Resource_ryind"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 123.659
@@ -3180,7 +3213,7 @@ duration = 1.28
 stream = ExtResource("63_vaopy")
 text = "（停顿）周凯起疑心了。"
 
-[sub_resource type="Resource" id="Resource_13jqh"]
+[sub_resource type="Resource" id="Resource_8l4h2"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 124.8
@@ -3188,7 +3221,7 @@ duration = 4.48
 stream = ExtResource("64_815cj")
 text = "这屋子比我想的小。五年前，叶青也坐在这把椅子上？"
 
-[sub_resource type="Resource" id="Resource_iqdvq"]
+[sub_resource type="Resource" id="Resource_cahjo"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 125.339
@@ -3196,7 +3229,7 @@ duration = 5.08
 stream = ExtResource("65_faw4g")
 text = "潘师傅，你说的那盘带子，真的是叶青姐录的吗？"
 
-[sub_resource type="Resource" id="Resource_ywygl"]
+[sub_resource type="Resource" id="Resource_agykb"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 129.68
@@ -3204,7 +3237,7 @@ duration = 1.2
 stream = ExtResource("66_jvll4")
 text = "……是。"
 
-[sub_resource type="Resource" id="Resource_lo0b3"]
+[sub_resource type="Resource" id="Resource_yw53e"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 130.819
@@ -3212,7 +3245,7 @@ duration = 9.32
 stream = ExtResource("67_vovfv")
 text = "是她录的。台长收了化工厂二十万，把渔村孩子得白血病的报道压了下来。她把那天的谈话，全录了。"
 
-[sub_resource type="Resource" id="Resource_l3kh2"]
+[sub_resource type="Resource" id="Resource_pi3b4"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 131.28
@@ -3220,7 +3253,7 @@ duration = 2.04
 stream = ExtResource("68_qcdvo")
 text = "这首歌，叶青也喜欢？"
 
-[sub_resource type="Resource" id="Resource_ryind"]
+[sub_resource type="Resource" id="Resource_1kvyp"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 133.72
@@ -3228,7 +3261,7 @@ duration = 6.16
 stream = ExtResource("69_bilim")
 text = "她每期结尾都放邓丽君。她说，台风天，人心里总得有点甜的东西。"
 
-[sub_resource type="Resource" id="Resource_8l4h2"]
+[sub_resource type="Resource" id="Resource_h8apy"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 140.28
@@ -3236,7 +3269,7 @@ duration = 1.76
 stream = ExtResource("70_7qmxt")
 text = "你跟她学了几年？"
 
-[sub_resource type="Resource" id="Resource_cahjo"]
+[sub_resource type="Resource" id="Resource_0ims6"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 140.539
@@ -3244,7 +3277,7 @@ duration = 1.76
 stream = ExtResource("71_3i4rg")
 text = "那带子现在在哪？"
 
-[sub_resource type="Resource" id="Resource_agykb"]
+[sub_resource type="Resource" id="Resource_6kf10"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 142.44
@@ -3252,7 +3285,7 @@ duration = 5.32
 stream = ExtResource("72_g6id0")
 text = "三年。我刚来的时候，连麦都不敢开，是她手把手教我的。"
 
-[sub_resource type="Resource" id="Resource_yw53e"]
+[sub_resource type="Resource" id="Resource_dvg62"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 142.699
@@ -3260,7 +3293,7 @@ duration = 4.04
 stream = ExtResource("73_iupm5")
 text = "在它该在的地方。等我取出来，最后一首歌，就放它。"
 
-[sub_resource type="Resource" id="Resource_pi3b4"]
+[sub_resource type="Resource" id="Resource_l2mou"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 147.139
@@ -3268,7 +3301,7 @@ duration = 1.84
 stream = ExtResource("74_mo7lx")
 text = "潘师傅……你不怕吗？"
 
-[sub_resource type="Resource" id="Resource_1kvyp"]
+[sub_resource type="Resource" id="Resource_e40d6"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 148.16
@@ -3276,7 +3309,7 @@ duration = 2.76
 stream = ExtResource("75_aowhj")
 text = "那她走的那天晚上，你在哪？"
 
-[sub_resource type="Resource" id="Resource_h8apy"]
+[sub_resource type="Resource" id="Resource_jhjfj"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 149.379
@@ -3284,7 +3317,7 @@ duration = 2.68
 stream = ExtResource("76_drmrw")
 text = "怕了五年了。人老了，怕不动了。"
 
-[sub_resource type="Resource" id="Resource_0ims6"]
+[sub_resource type="Resource" id="Resource_2lc3l"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 151.32
@@ -3292,7 +3325,7 @@ duration = 4.64
 stream = ExtResource("77_hmaqk")
 text = "（停顿）在楼下宿舍。我只听见风声，别的什么都没听见。"
 
-[sub_resource type="Resource" id="Resource_6kf10"]
+[sub_resource type="Resource" id="Resource_731wx"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 152.459
@@ -3300,7 +3333,7 @@ duration = 3.72
 stream = ExtResource("78_7skpa")
 text = "那我回去了。凯哥一个人，又该喝多了。"
 
-[sub_resource type="Resource" id="Resource_dvg62"]
+[sub_resource type="Resource" id="Resource_i3php"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 156.36
@@ -3308,7 +3341,7 @@ duration = 1.04
 stream = ExtResource("79_3wda4")
 text = "风声……"
 
-[sub_resource type="Resource" id="Resource_l2mou"]
+[sub_resource type="Resource" id="Resource_uq6dk"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 157.8
@@ -3316,7 +3349,7 @@ duration = 2.24
 stream = ExtResource("80_vb1l7")
 text = "歌快完了。沈老师，耳机。"
 
-[sub_resource type="Resource" id="Resource_e40d6"]
+[sub_resource type="Resource" id="Resource_5vn71"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 160.44
@@ -3324,7 +3357,7 @@ duration = 6.76
 stream = ExtResource("81_lb4do")
 text = "好，我们回到直播间。今天的嘉宾，是作家沈墨先生。沈老师，晚上好。"
 
-[sub_resource type="Resource" id="Resource_jhjfj"]
+[sub_resource type="Resource" id="Resource_e2g5f"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 167.6
@@ -3332,7 +3365,7 @@ duration = 5.2
 stream = ExtResource("82_jej0a")
 text = "林夕你好，各位听众朋友，晚上好。台风夜做客《夜半有声》，再合适不过了。"
 
-[sub_resource type="Resource" id="Resource_2lc3l"]
+[sub_resource type="Resource" id="Resource_05dek"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 173.2
@@ -3340,7 +3373,7 @@ duration = 7.16
 stream = ExtResource("83_6c1v8")
 text = "沈老师写了很多海城的旧事。这一个星期，我们的听众阿默讲的故事，您听了吗？"
 
-[sub_resource type="Resource" id="Resource_731wx"]
+[sub_resource type="Resource" id="Resource_6yfqe"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 180.76
@@ -3348,7 +3381,7 @@ duration = 3.56
 stream = ExtResource("84_p8646")
 text = "每一晚都听了。我得说，他讲得比我写得好。"
 
-[sub_resource type="Resource" id="Resource_i3php"]
+[sub_resource type="Resource" id="Resource_qlbb2"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 184.72
@@ -3356,7 +3389,7 @@ duration = 1.64
 stream = ExtResource("85_gbti1")
 text = "为什么这么说？"
 
-[sub_resource type="Resource" id="Resource_uq6dk"]
+[sub_resource type="Resource" id="Resource_2qfan"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 186.76
@@ -3364,7 +3397,7 @@ duration = 4.04
 stream = ExtResource("86_wyu0t")
 text = "因为他讲的不像是编的。像是亲眼看见过。"
 
-[sub_resource type="Resource" id="Resource_5vn71"]
+[sub_resource type="Resource" id="Resource_qx7is"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 191.2
@@ -3372,7 +3405,7 @@ duration = 1.36
 stream = ExtResource("87_71hhp")
 text = "您是说……"
 
-[sub_resource type="Resource" id="Resource_e2g5f"]
+[sub_resource type="Resource" id="Resource_uvfuf"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 192.96
@@ -3380,7 +3413,7 @@ duration = 8.24
 stream = ExtResource("88_3nsg6")
 text = "红雨衣，台风夜，电台天台的铁栏杆，栏杆上一道掰弯的口子。这些细节，编故事的人想不到。"
 
-[sub_resource type="Resource" id="Resource_05dek"]
+[sub_resource type="Resource" id="Resource_kpbv4"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 201.6
@@ -3388,7 +3421,7 @@ duration = 4.28
 stream = ExtResource("89_e1n5e")
 text = "沈老师，您在节目里这么说，会吓到听众的。"
 
-[sub_resource type="Resource" id="Resource_6yfqe"]
+[sub_resource type="Resource" id="Resource_5cdpl"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 206.28
@@ -3396,7 +3429,7 @@ duration = 2.8
 stream = ExtResource("90_vny3u")
 text = "吓到才好。这个节目叫《夜半有声》嘛。"
 
-[sub_resource type="Resource" id="Resource_qlbb2"]
+[sub_resource type="Resource" id="Resource_rkoo1"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 209.48
@@ -3404,7 +3437,7 @@ duration = 7.84
 stream = ExtResource("91_4q2mw")
 text = "我查过旧报纸。五年前，一九九一年的台风夜，这个电台有一位女主持人从天台坠落。"
 
-[sub_resource type="Resource" id="Resource_2qfan"]
+[sub_resource type="Resource" id="Resource_4w4na"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 217.72
@@ -3412,7 +3445,7 @@ duration = 4.32
 stream = ExtResource("92_5n527")
 text = "报纸上只有一小块豆腐块，说是“感情受挫，一时想不开”。"
 
-[sub_resource type="Resource" id="Resource_qx7is"]
+[sub_resource type="Resource" id="Resource_umckj"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 222.44
@@ -3420,7 +3453,7 @@ duration = 3.64
 stream = ExtResource("93_yuusn")
 text = "（停顿）……她叫叶青。她是我的老师。"
 
-[sub_resource type="Resource" id="Resource_uvfuf"]
+[sub_resource type="Resource" id="Resource_tjn7p"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 226.48
@@ -3428,7 +3461,7 @@ duration = 1.12
 stream = ExtResource("94_hmd8i")
 text = "抱歉。"
 
-[sub_resource type="Resource" id="Resource_kpbv4"]
+[sub_resource type="Resource" id="Resource_pa44n"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 228.0
@@ -3436,7 +3469,7 @@ duration = 5.64
 stream = ExtResource("95_ea1gi")
 text = "没关系。她教我的第一件事就是，话筒前面，不要撒谎。"
 
-[sub_resource type="Resource" id="Resource_5cdpl"]
+[sub_resource type="Resource" id="Resource_shqvw"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 234.04
@@ -3444,7 +3477,7 @@ duration = 3.04
 stream = ExtResource("96_8hwe1")
 text = "那我就不撒谎了。我不信她是自杀。"
 
-[sub_resource type="Resource" id="Resource_rkoo1"]
+[sub_resource type="Resource" id="Resource_1sks0"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 237.48
@@ -3452,7 +3485,7 @@ duration = 1.32
 stream = ExtResource("97_h86ro")
 text = "为什么？"
 
-[sub_resource type="Resource" id="Resource_4w4na"]
+[sub_resource type="Resource" id="Resource_p1rqc"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 239.2
@@ -3460,14 +3493,14 @@ duration = 4.64
 stream = ExtResource("98_f24ob")
 text = "一个准备第二天播重磅新闻的人，前一天晚上不会想死。"
 
-[sub_resource type="Resource" id="Resource_umckj"]
+[sub_resource type="Resource" id="Resource_ylvpc"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 244.24
 stream = ExtResource("99_i85mc")
 text = "重磅新闻？"
 
-[sub_resource type="Resource" id="Resource_tjn7p"]
+[sub_resource type="Resource" id="Resource_kmhyc"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 245.64
@@ -3475,7 +3508,7 @@ duration = 1.96
 stream = ExtResource("100_mq4fj")
 text = "这个，要等阿默来说了。"
 
-[sub_resource type="Resource" id="Resource_pa44n"]
+[sub_resource type="Resource" id="Resource_3vyfk"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 248.0
@@ -3483,7 +3516,7 @@ duration = 6.76
 stream = ExtResource("101_sx7kq")
 text = "（深吸一口气）好。各位听众，阿默的电话，我们十二点半等他。先休息一下，听一首歌。"
 
-[sub_resource type="Resource" id="Resource_shqvw"]
+[sub_resource type="Resource" id="Resource_7l5el"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 252.0
@@ -3492,7 +3525,7 @@ stream = ExtResource("102_2wtou")
 text = "（自言自语）十二点半……他又要打来了。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_1sks0"]
+[sub_resource type="Resource" id="Resource_sgffb"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 255.0
@@ -3500,7 +3533,7 @@ duration = 3.28
 stream = ExtResource("103_t51eq")
 text = "周凯？节目正在播，你跑过来干什么？"
 
-[sub_resource type="Resource" id="Resource_p1rqc"]
+[sub_resource type="Resource" id="Resource_dreoh"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 255.16
@@ -3508,7 +3541,7 @@ duration = 2.0
 stream = ExtResource("104_20jmk")
 text = "林夕，你的手在抖。"
 
-[sub_resource type="Resource" id="Resource_ylvpc"]
+[sub_resource type="Resource" id="Resource_mwdm0"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 257.56
@@ -3516,7 +3549,7 @@ duration = 1.44
 stream = ExtResource("105_kht04")
 text = "是空调太冷了。"
 
-[sub_resource type="Resource" id="Resource_kmhyc"]
+[sub_resource type="Resource" id="Resource_ao1na"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 258.68
@@ -3524,7 +3557,7 @@ duration = 3.28
 stream = ExtResource("106_wlu2n")
 text = "唐果看着呢。台长，我有话跟您说。"
 
-[sub_resource type="Resource" id="Resource_3vyfk"]
+[sub_resource type="Resource" id="Resource_adm7y"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 262.36
@@ -3532,7 +3565,7 @@ duration = 0.44
 stream = ExtResource("107_03jeg")
 text = "说。"
 
-[sub_resource type="Resource" id="Resource_7l5el"]
+[sub_resource type="Resource" id="Resource_vbule"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 263.2
@@ -3540,7 +3573,7 @@ duration = 6.08
 stream = ExtResource("108_mdkf2")
 text = "这几天那个阿默说的，全是那天晚上的事。红雨衣……她那天就是穿的红雨衣。"
 
-[sub_resource type="Resource" id="Resource_sgffb"]
+[sub_resource type="Resource" id="Resource_keqn2"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 269.68
@@ -3548,7 +3581,7 @@ duration = 2.6
 stream = ExtResource("109_yn3kq")
 text = "那又怎么样？报纸上登过。"
 
-[sub_resource type="Resource" id="Resource_dreoh"]
+[sub_resource type="Resource" id="Resource_h145k"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 272.68
@@ -3556,7 +3589,7 @@ duration = 6.96
 stream = ExtResource("110_20ar3")
 text = "报纸上没登栏杆。栏杆上那道口子，是她的手指头掰的。这件事只有三个人知道。"
 
-[sub_resource type="Resource" id="Resource_mwdm0"]
+[sub_resource type="Resource" id="Resource_5wj1v"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 280.04
@@ -3564,7 +3597,7 @@ duration = 0.84
 stream = ExtResource("111_egs70")
 text = "（停顿）你喝多了。"
 
-[sub_resource type="Resource" id="Resource_ao1na"]
+[sub_resource type="Resource" id="Resource_fddsi"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 281.28
@@ -3572,7 +3605,7 @@ duration = 8.0
 stream = ExtResource("112_pg7fw")
 text = "我是喝多了。我这五年，天天都喝多。一闭眼就看见她的手，抓着栏杆，一根一根地松开……"
 
-[sub_resource type="Resource" id="Resource_adm7y"]
+[sub_resource type="Resource" id="Resource_6mb1v"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 289.68
@@ -3580,7 +3613,7 @@ duration = 1.28
 stream = ExtResource("113_04cgo")
 text = "周凯，你看着我。"
 
-[sub_resource type="Resource" id="Resource_vbule"]
+[sub_resource type="Resource" id="Resource_6f6xf"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 291.36
@@ -3588,7 +3621,7 @@ duration = 2.8
 stream = ExtResource("114_tuxrp")
 text = "台长，我不想要导播这个位子了。"
 
-[sub_resource type="Resource" id="Resource_keqn2"]
+[sub_resource type="Resource" id="Resource_n1g7d"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 294.56
@@ -3596,7 +3629,7 @@ duration = 5.88
 stream = ExtResource("115_vm6vi")
 text = "你不想要？当年是谁跪在我这间屋里，说只要能留在台里，什么都愿意做？"
 
-[sub_resource type="Resource" id="Resource_h145k"]
+[sub_resource type="Resource" id="Resource_7w72q"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 300.84
@@ -3604,7 +3637,7 @@ duration = 1.28
 stream = ExtResource("116_u7i5u")
 text = "是我。"
 
-[sub_resource type="Resource" id="Resource_5wj1v"]
+[sub_resource type="Resource" id="Resource_f7d5t"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 302.52
@@ -3612,7 +3645,7 @@ duration = 2.56
 stream = ExtResource("117_ek6fn")
 text = "你拿了这个位子，就得睡得着觉。"
 
-[sub_resource type="Resource" id="Resource_fddsi"]
+[sub_resource type="Resource" id="Resource_78shb"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 305.48
@@ -3620,7 +3653,7 @@ duration = 2.32
 stream = ExtResource("118_182j1")
 text = "我睡不着！我睡不着！"
 
-[sub_resource type="Resource" id="Resource_6mb1v"]
+[sub_resource type="Resource" id="Resource_lfuvt"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 308.2
@@ -3628,7 +3661,7 @@ duration = 2.16
 stream = ExtResource("119_oa5bk")
 text = "小点声。外面有人。"
 
-[sub_resource type="Resource" id="Resource_6f6xf"]
+[sub_resource type="Resource" id="Resource_qsgdd"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 310.76
@@ -3636,7 +3669,7 @@ duration = 6.04
 stream = ExtResource("120_x2gcd")
 text = "周凯，你想清楚。那天晚上，你也在天台上。你上来的时候，她还没掉下去。"
 
-[sub_resource type="Resource" id="Resource_n1g7d"]
+[sub_resource type="Resource" id="Resource_kjdde"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 317.2
@@ -3644,7 +3677,7 @@ duration = 5.04
 stream = ExtResource("121_j2c8w")
 text = "（颤抖）……我喊不出来。我就站在门口，看着。"
 
-[sub_resource type="Resource" id="Resource_7w72q"]
+[sub_resource type="Resource" id="Resource_4ukh4"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 322.64
@@ -3652,7 +3685,7 @@ duration = 5.08
 stream = ExtResource("122_ftkav")
 text = "对。你看着。你一句话都没说。这件事要是翻出来，你跑得掉吗？"
 
-[sub_resource type="Resource" id="Resource_f7d5t"]
+[sub_resource type="Resource" id="Resource_bv3ys"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 330.12
@@ -3660,7 +3693,7 @@ duration = 5.36
 stream = ExtResource("123_p03u6")
 text = "回去，好好把最后一期做完。下个月合并，我推荐你去市台当主任。"
 
-[sub_resource type="Resource" id="Resource_78shb"]
+[sub_resource type="Resource" id="Resource_4vc68"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 335.88
@@ -3668,7 +3701,7 @@ duration = 4.08
 stream = ExtResource("124_lw28o")
 text = "凯哥，台长找你干嘛了？脸色这么难看。"
 
-[sub_resource type="Resource" id="Resource_lfuvt"]
+[sub_resource type="Resource" id="Resource_ntq2u"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 340.36
@@ -3676,7 +3709,7 @@ duration = 3.2
 stream = ExtResource("125_mxfsv")
 text = "他说下个月推荐我去市台当主任。"
 
-[sub_resource type="Resource" id="Resource_qsgdd"]
+[sub_resource type="Resource" id="Resource_4pxg4"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 343.96
@@ -3684,7 +3717,7 @@ duration = 1.36
 stream = ExtResource("126_b0jpw")
 text = "那是好事啊！"
 
-[sub_resource type="Resource" id="Resource_kjdde"]
+[sub_resource type="Resource" id="Resource_j8ptq"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 345.72
@@ -3692,14 +3725,14 @@ duration = 5.8
 stream = ExtResource("127_eh8iv")
 text = "（笑）好事。唐果，你知道叶青走的那年，我是干什么的吗？"
 
-[sub_resource type="Resource" id="Resource_4ukh4"]
+[sub_resource type="Resource" id="Resource_navst"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 351.92
 stream = ExtResource("128_fucci")
 text = "干什么的？"
 
-[sub_resource type="Resource" id="Resource_bv3ys"]
+[sub_resource type="Resource" id="Resource_k01pn"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 353.32
@@ -3707,7 +3740,7 @@ duration = 4.0
 stream = ExtResource("129_870oo")
 text = "一个编辑。拿死工资，写稿子，天天挨她骂。"
 
-[sub_resource type="Resource" id="Resource_4vc68"]
+[sub_resource type="Resource" id="Resource_bqdyv"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 357.72
@@ -3715,7 +3748,7 @@ duration = 1.84
 stream = ExtResource("130_imm5f")
 text = "叶青姐还骂人？"
 
-[sub_resource type="Resource" id="Resource_ntq2u"]
+[sub_resource type="Resource" id="Resource_nghif"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 359.96
@@ -3723,7 +3756,7 @@ duration = 8.24
 stream = ExtResource("131_r5wej")
 text = "骂得可凶了。一个标点不对，稿子扔回来重写。她说，播出去的每个字，都要对得起人家的耳朵。"
 
-[sub_resource type="Resource" id="Resource_4pxg4"]
+[sub_resource type="Resource" id="Resource_u0q3w"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 368.6
@@ -3731,7 +3764,7 @@ duration = 1.92
 stream = ExtResource("132_lkq38")
 text = "那你……喜欢她吗？"
 
-[sub_resource type="Resource" id="Resource_j8ptq"]
+[sub_resource type="Resource" id="Resource_usi1q"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 370.92
@@ -3739,7 +3772,7 @@ duration = 3.56
 stream = ExtResource("133_xxglg")
 text = "（沉默）……喜欢。喜欢到不敢跟她站在一起。"
 
-[sub_resource type="Resource" id="Resource_navst"]
+[sub_resource type="Resource" id="Resource_1atbn"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 374.88
@@ -3747,7 +3780,7 @@ duration = 0.96
 stream = ExtResource("134_34l72")
 text = "凯哥……"
 
-[sub_resource type="Resource" id="Resource_k01pn"]
+[sub_resource type="Resource" id="Resource_0hdut"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 376.24
@@ -3755,7 +3788,7 @@ duration = 2.4
 stream = ExtResource("135_qhamt")
 text = "推子推上去吧，歌完了。"
 
-[sub_resource type="Resource" id="Resource_bqdyv"]
+[sub_resource type="Resource" id="Resource_xfu56"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 390.0
@@ -3763,7 +3796,7 @@ duration = 5.92
 stream = ExtResource("136_bsuf2")
 text = "沈老师，您说叶青老师第二天要播重磅新闻，您是从哪儿知道的？"
 
-[sub_resource type="Resource" id="Resource_nghif"]
+[sub_resource type="Resource" id="Resource_5b0bu"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 396.32
@@ -3771,7 +3804,7 @@ duration = 3.24
 stream = ExtResource("137_nxwiv")
 text = "我写《海城异闻录》的时候，去过城东的渔村。"
 
-[sub_resource type="Resource" id="Resource_u0q3w"]
+[sub_resource type="Resource" id="Resource_mnt2g"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 399.96
@@ -3779,7 +3812,7 @@ duration = 5.84
 stream = ExtResource("138_kalv5")
 text = "那几年，村里十几个孩子得了白血病。村口就是化工厂的排污口。"
 
-[sub_resource type="Resource" id="Resource_usi1q"]
+[sub_resource type="Resource" id="Resource_4nrfb"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 406.2
@@ -3787,7 +3820,7 @@ duration = 3.72
 stream = ExtResource("139_2ikg2")
 text = "这件事我听说过……可是后来再没人报道。"
 
-[sub_resource type="Resource" id="Resource_1atbn"]
+[sub_resource type="Resource" id="Resource_offe5"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 410.32
@@ -3795,7 +3828,7 @@ duration = 7.28
 stream = ExtResource("140_tcshg")
 text = "有人要报道。村里的老人说，出事前一个礼拜，有个电台的女记者，穿红雨衣，天天往村里跑。"
 
-[sub_resource type="Resource" id="Resource_0hdut"]
+[sub_resource type="Resource" id="Resource_ewuq6"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 418.0
@@ -3803,7 +3836,7 @@ duration = 1.56
 stream = ExtResource("141_pxn7l")
 text = "叶青老师……"
 
-[sub_resource type="Resource" id="Resource_xfu56"]
+[sub_resource type="Resource" id="Resource_pwpkm"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 419.96
@@ -3811,7 +3844,7 @@ duration = 6.0
 stream = ExtResource("142_xa317")
 text = "她录了好几盘采访带。可节目一直没播出来。后来村里人听说，稿子让台里压了。"
 
-[sub_resource type="Resource" id="Resource_5b0bu"]
+[sub_resource type="Resource" id="Resource_j4j60"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 426.36
@@ -3819,7 +3852,7 @@ duration = 2.72
 stream = ExtResource("143_vuxaa")
 text = "压稿子，要台长签字。"
 
-[sub_resource type="Resource" id="Resource_mnt2g"]
+[sub_resource type="Resource" id="Resource_baync"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 429.48
@@ -3827,7 +3860,7 @@ duration = 5.28
 stream = ExtResource("144_ikig2")
 text = "（点头）所以我说，一个准备第二天播重磅新闻的人，不会想死。"
 
-[sub_resource type="Resource" id="Resource_4nrfb"]
+[sub_resource type="Resource" id="Resource_f1jlk"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 435.16
@@ -3836,7 +3869,7 @@ stream = ExtResource("145_c2sd0")
 text = "（低声）沈老师，这些话，您刚才怎么不在节目里说？"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_offe5"]
+[sub_resource type="Resource" id="Resource_afwro"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 440.52
@@ -3844,7 +3877,7 @@ duration = 3.72
 stream = ExtResource("146_jhjrg")
 text = "证据不够。说出来，就成了编故事的。我等阿默。"
 
-[sub_resource type="Resource" id="Resource_ewuq6"]
+[sub_resource type="Resource" id="Resource_whrgt"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 442.533
@@ -3852,7 +3885,7 @@ duration = 4.28
 stream = ExtResource("147_h1kqq")
 text = "潘师傅，借个手电，值班室那个灯泡又烧了。"
 
-[sub_resource type="Resource" id="Resource_pwpkm"]
+[sub_resource type="Resource" id="Resource_y3mud"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 444.64
@@ -3860,7 +3893,7 @@ duration = 1.24
 stream = ExtResource("148_6l8ap")
 text = "……歌要完了。"
 
-[sub_resource type="Resource" id="Resource_j4j60"]
+[sub_resource type="Resource" id="Resource_c6uwx"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 447.213
@@ -3868,7 +3901,7 @@ duration = 1.48
 stream = ExtResource("149_0mnv5")
 text = "抽屉里，自己拿。"
 
-[sub_resource type="Resource" id="Resource_baync"]
+[sub_resource type="Resource" id="Resource_mfwb0"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 449.093
@@ -3876,7 +3909,7 @@ duration = 4.6
 stream = ExtResource("150_omied")
 text = "潘师傅，这个阿默……你守着总机，没听出是谁？"
 
-[sub_resource type="Resource" id="Resource_f1jlk"]
+[sub_resource type="Resource" id="Resource_1cqc1"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 454.093
@@ -3884,7 +3917,7 @@ duration = 3.32
 stream = ExtResource("151_mtsq3")
 text = "电话那头的声音都是变过的，谁听得出来。"
 
-[sub_resource type="Resource" id="Resource_afwro"]
+[sub_resource type="Resource" id="Resource_6ne7o"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 457.813
@@ -3892,7 +3925,7 @@ duration = 7.76
 stream = ExtResource("152_6fwh5")
 text = "我听着瘆得慌。他说红雨衣的女人在天台上等人……五年前那天也是我值的班……"
 
-[sub_resource type="Resource" id="Resource_whrgt"]
+[sub_resource type="Resource" id="Resource_fan61"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 465.973
@@ -3900,7 +3933,7 @@ duration = 2.88
 stream = ExtResource("153_0anfs")
 text = "大刘，那天晚上你看见什么了？"
 
-[sub_resource type="Resource" id="Resource_y3mud"]
+[sub_resource type="Resource" id="Resource_ykn1k"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 469.253
@@ -3908,7 +3941,7 @@ duration = 1.8
 stream = ExtResource("154_w3t5k")
 text = "（支吾）没、没看见什么……"
 
-[sub_resource type="Resource" id="Resource_c6uwx"]
+[sub_resource type="Resource" id="Resource_gvyhg"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 471.453
@@ -3916,7 +3949,7 @@ duration = 2.8
 stream = ExtResource("155_gb5jj")
 text = "没看见就好。没看见的人，睡得着。"
 
-[sub_resource type="Resource" id="Resource_mfwb0"]
+[sub_resource type="Resource" id="Resource_82f7j"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 474.653
@@ -3924,7 +3957,7 @@ duration = 2.48
 stream = ExtResource("156_g2d80")
 text = "潘师傅，你这话……"
 
-[sub_resource type="Resource" id="Resource_1cqc1"]
+[sub_resource type="Resource" id="Resource_envqj"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 477.533
@@ -3932,7 +3965,7 @@ duration = 2.16
 stream = ExtResource("157_5j7th")
 text = "天台那把锁，修好了吗？"
 
-[sub_resource type="Resource" id="Resource_6ne7o"]
+[sub_resource type="Resource" id="Resource_vw0q8"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 480.093
@@ -3940,7 +3973,7 @@ duration = 3.44
 stream = ExtResource("158_hxkfm")
 text = "没呢，台长让拿铁丝拧上，我还没去。"
 
-[sub_resource type="Resource" id="Resource_fan61"]
+[sub_resource type="Resource" id="Resource_dsi33"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 483.933
@@ -3948,7 +3981,7 @@ duration = 3.44
 stream = ExtResource("159_u5txl")
 text = "不用拧了。今晚风大，铁丝也拧不住。"
 
-[sub_resource type="Resource" id="Resource_ykn1k"]
+[sub_resource type="Resource" id="Resource_0vcor"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 487.773
@@ -3956,7 +3989,7 @@ duration = 2.52
 stream = ExtResource("160_06id6")
 text = "也是……那我回去了。"
 
-[sub_resource type="Resource" id="Resource_gvyhg"]
+[sub_resource type="Resource" id="Resource_spy8c"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 501.783
@@ -3964,7 +3997,7 @@ duration = 4.64
 stream = ExtResource("161_6ob6r")
 text = "周凯，歌还有四分钟，我进来拿一下听众来信。"
 
-[sub_resource type="Resource" id="Resource_82f7j"]
+[sub_resource type="Resource" id="Resource_a0ont"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 506.823
@@ -3972,7 +4005,7 @@ duration = 1.16
 stream = ExtResource("162_h0wgl")
 text = "夕夕。"
 
-[sub_resource type="Resource" id="Resource_envqj"]
+[sub_resource type="Resource" id="Resource_luejg"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 508.383
@@ -3980,7 +4013,7 @@ duration = 2.64
 stream = ExtResource("163_8ocw6")
 text = "别这么叫我。我们分开两年了。"
 
-[sub_resource type="Resource" id="Resource_vw0q8"]
+[sub_resource type="Resource" id="Resource_465oh"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 511.423
@@ -3988,7 +4021,7 @@ duration = 3.08
 stream = ExtResource("164_v5bde")
 text = "那个……我去休息室倒杯热水。"
 
-[sub_resource type="Resource" id="Resource_dsi33"]
+[sub_resource type="Resource" id="Resource_cktqy"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 514.903
@@ -3996,7 +4029,7 @@ duration = 3.24
 stream = ExtResource("165_0qtkc")
 text = "林夕，今晚节目结束之前，给我五分钟。"
 
-[sub_resource type="Resource" id="Resource_0vcor"]
+[sub_resource type="Resource" id="Resource_e65ya"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 518.543
@@ -4004,7 +4037,7 @@ duration = 1.76
 stream = ExtResource("166_8yxhv")
 text = "五分钟干什么？"
 
-[sub_resource type="Resource" id="Resource_spy8c"]
+[sub_resource type="Resource" id="Resource_6glwq"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 520.703
@@ -4012,7 +4045,7 @@ duration = 1.88
 stream = ExtResource("167_bb48f")
 text = "我有话要在节目里说。"
 
-[sub_resource type="Resource" id="Resource_a0ont"]
+[sub_resource type="Resource" id="Resource_1y4vj"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 522.983
@@ -4020,7 +4053,7 @@ duration = 2.88
 stream = ExtResource("168_3gq2i")
 text = "在节目里？你知道这是直播。"
 
-[sub_resource type="Resource" id="Resource_luejg"]
+[sub_resource type="Resource" id="Resource_sm0d8"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 526.263
@@ -4028,7 +4061,7 @@ duration = 4.88
 stream = ExtResource("169_hpf2q")
 text = "就因为是直播。有些话，私下说没人信，说完就被按下去了。"
 
-[sub_resource type="Resource" id="Resource_465oh"]
+[sub_resource type="Resource" id="Resource_aqbuq"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 531.543
@@ -4036,7 +4069,7 @@ duration = 2.44
 stream = ExtResource("170_rlofr")
 text = "周凯，你到底要说什么？"
 
-[sub_resource type="Resource" id="Resource_cktqy"]
+[sub_resource type="Resource" id="Resource_sulbl"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 534.383
@@ -4044,7 +4077,7 @@ duration = 2.4
 stream = ExtResource("171_bhnyb")
 text = "关于叶青。关于那天晚上。"
 
-[sub_resource type="Resource" id="Resource_e65ya"]
+[sub_resource type="Resource" id="Resource_mguer"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 537.183
@@ -4052,7 +4085,7 @@ duration = 0.8
 stream = ExtResource("172_um5vy")
 text = "（愣住）……你知道什么？"
 
-[sub_resource type="Resource" id="Resource_6glwq"]
+[sub_resource type="Resource" id="Resource_7wvtp"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 538.383
@@ -4060,7 +4093,7 @@ duration = 6.68
 stream = ExtResource("173_l3br0")
 text = "我知道得比谁都多。我是个混蛋，林夕。这五年，我天天都在等一个人来揭穿我。"
 
-[sub_resource type="Resource" id="Resource_1y4vj"]
+[sub_resource type="Resource" id="Resource_8snhk"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 543.147
@@ -4068,7 +4101,7 @@ duration = 3.8
 stream = ExtResource("174_do6j3")
 text = "哎哎哎，沈作家！你去哪？天台不能上！"
 
-[sub_resource type="Resource" id="Resource_sm0d8"]
+[sub_resource type="Resource" id="Resource_jykb4"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 545.463
@@ -4076,7 +4109,7 @@ duration = 1.36
 stream = ExtResource("175_7tm48")
 text = "那个阿默……"
 
-[sub_resource type="Resource" id="Resource_aqbuq"]
+[sub_resource type="Resource" id="Resource_2geg1"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 547.223
@@ -4084,7 +4117,7 @@ duration = 3.8
 stream = ExtResource("176_jtnxt")
 text = "我不知道他是谁。可他知道。他什么都知道。"
 
-[sub_resource type="Resource" id="Resource_sulbl"]
+[sub_resource type="Resource" id="Resource_rjago"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 547.347
@@ -4092,7 +4125,7 @@ duration = 4.48
 stream = ExtResource("177_ng6u3")
 text = "刘师傅，我就上去看一眼。写东西，总得看看现场。"
 
-[sub_resource type="Resource" id="Resource_mguer"]
+[sub_resource type="Resource" id="Resource_bhre5"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 551.423
@@ -4100,7 +4133,7 @@ duration = 3.88
 stream = ExtResource("178_qm57x")
 text = "好。最后一首歌之前，我给你五分钟。"
 
-[sub_resource type="Resource" id="Resource_7wvtp"]
+[sub_resource type="Resource" id="Resource_umrnk"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 552.227
@@ -4108,7 +4141,7 @@ duration = 3.36
 stream = ExtResource("179_jjcwi")
 text = "台长说了，今晚谁也不许上天台。"
 
-[sub_resource type="Resource" id="Resource_8snhk"]
+[sub_resource type="Resource" id="Resource_o3wl6"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 555.703
@@ -4116,7 +4149,7 @@ duration = 1.76
 stream = ExtResource("180_afle4")
 text = "谢谢。"
 
-[sub_resource type="Resource" id="Resource_jykb4"]
+[sub_resource type="Resource" id="Resource_h6sio"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 555.987
@@ -4124,7 +4157,7 @@ duration = 2.96
 stream = ExtResource("181_xvdik")
 text = "（递烟）刘师傅，抽根烟。红塔山。"
 
-[sub_resource type="Resource" id="Resource_2geg1"]
+[sub_resource type="Resource" id="Resource_kl3a7"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 557.863
@@ -4132,7 +4165,7 @@ duration = 1.6
 stream = ExtResource("182_qsjr2")
 text = "你别再喝了。"
 
-[sub_resource type="Resource" id="Resource_rjago"]
+[sub_resource type="Resource" id="Resource_vqi23"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 559.347
@@ -4140,7 +4173,7 @@ duration = 1.68
 stream = ExtResource("183_temne")
 text = "这……那就一根。"
 
-[sub_resource type="Resource" id="Resource_bhre5"]
+[sub_resource type="Resource" id="Resource_8gq4c"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 561.427
@@ -4148,7 +4181,7 @@ duration = 2.92
 stream = ExtResource("184_63of1")
 text = "刘师傅在台里干了很多年了吧？"
 
-[sub_resource type="Resource" id="Resource_umrnk"]
+[sub_resource type="Resource" id="Resource_4wa6a"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 564.747
@@ -4156,7 +4189,7 @@ duration = 2.36
 stream = ExtResource("42_cs088")
 text = "十二年了。"
 
-[sub_resource type="Resource" id="Resource_o3wl6"]
+[sub_resource type="Resource" id="Resource_lpmxi"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 567.507
@@ -4164,7 +4197,7 @@ duration = 2.08
 stream = ExtResource("185_tfhms")
 text = "那五年前那天晚上……"
 
-[sub_resource type="Resource" id="Resource_h6sio"]
+[sub_resource type="Resource" id="Resource_6ypp2"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 569.987
@@ -4172,7 +4205,7 @@ duration = 2.68
 stream = ExtResource("186_seaub")
 text = "（叹气）那天晚上，是我值的班。"
 
-[sub_resource type="Resource" id="Resource_kl3a7"]
+[sub_resource type="Resource" id="Resource_1suhq"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 573.067
@@ -4180,7 +4213,7 @@ duration = 1.64
 stream = ExtResource("187_1ox0p")
 text = "你上天台了吗？"
 
-[sub_resource type="Resource" id="Resource_vqi23"]
+[sub_resource type="Resource" id="Resource_bq5a2"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 575.107
@@ -4188,7 +4221,7 @@ duration = 4.8
 stream = ExtResource("188_p4kfn")
 text = "我听见一声叫，就往上跑。我跑到天台上，人已经在下面了。"
 
-[sub_resource type="Resource" id="Resource_8gq4c"]
+[sub_resource type="Resource" id="Resource_tgrd4"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 580.307
@@ -4196,7 +4229,7 @@ duration = 4.48
 stream = ExtResource("189_riya4")
 text = "天台上就剩一件红雨衣，挂在栏杆上，哗啦哗啦地响。"
 
-[sub_resource type="Resource" id="Resource_4wa6a"]
+[sub_resource type="Resource" id="Resource_s220h"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 585.187
@@ -4204,7 +4237,7 @@ duration = 1.76
 stream = ExtResource("190_88bd3")
 text = "只有一件雨衣？"
 
-[sub_resource type="Resource" id="Resource_lpmxi"]
+[sub_resource type="Resource" id="Resource_j2ufo"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 587.347
@@ -4212,7 +4245,7 @@ duration = 5.44
 stream = ExtResource("191_nuljv")
 text = "还有……我在楼梯上碰见了周导。他从上面下来，脸白得跟纸一样。"
 
-[sub_resource type="Resource" id="Resource_6ypp2"]
+[sub_resource type="Resource" id="Resource_wwap4"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 593.187
@@ -4220,7 +4253,7 @@ duration = 1.96
 stream = ExtResource("192_6hxnw")
 text = "周凯？他跟你说什么了？"
 
-[sub_resource type="Resource" id="Resource_1suhq"]
+[sub_resource type="Resource" id="Resource_fvvfx"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 595.547
@@ -4228,7 +4261,7 @@ duration = 3.6
 stream = ExtResource("193_oc8mo")
 text = "他什么都没说。他就那么看着我，一直发抖。"
 
-[sub_resource type="Resource" id="Resource_bq5a2"]
+[sub_resource type="Resource" id="Resource_qscet"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 599.547
@@ -4236,7 +4269,7 @@ duration = 3.92
 stream = ExtResource("194_0dc3s")
 text = "后来警察来，问我看见谁了，台长让我……"
 
-[sub_resource type="Resource" id="Resource_tgrd4"]
+[sub_resource type="Resource" id="Resource_sss63"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 603.867
@@ -4244,7 +4277,7 @@ duration = 1.4
 stream = ExtResource("195_0pa7c")
 text = "让你什么？"
 
-[sub_resource type="Resource" id="Resource_s220h"]
+[sub_resource type="Resource" id="Resource_cmq2f"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 605.667
@@ -4252,7 +4285,7 @@ duration = 6.0
 stream = ExtResource("196_76oos")
 text = "（摆手）没什么，没什么。我什么都没说。烟抽完了，你快下来啊。"
 
-[sub_resource type="Resource" id="Resource_j2ufo"]
+[sub_resource type="Resource" id="Resource_6q8nl"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 612.067
@@ -4260,7 +4293,7 @@ duration = 1.2
 stream = ExtResource("197_2k8bu")
 text = "就十分钟。"
 
-[sub_resource type="Resource" id="Resource_wwap4"]
+[sub_resource type="Resource" id="Resource_jmiaf"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 615.0
@@ -4268,7 +4301,7 @@ duration = 5.4
 stream = ExtResource("198_lvnbj")
 text = "我们继续。这里有一封听众来信，写信的是一位渔村的母亲。"
 
-[sub_resource type="Resource" id="Resource_fvvfx"]
+[sub_resource type="Resource" id="Resource_smuew"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 620.8
@@ -4276,7 +4309,7 @@ duration = 6.36
 stream = ExtResource("199_o1qyj")
 text = "她说：林夕，我女儿走了五年了。她走之前，最喜欢听叶青姐姐的节目。"
 
-[sub_resource type="Resource" id="Resource_qscet"]
+[sub_resource type="Resource" id="Resource_celgt"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 627.56
@@ -4284,7 +4317,7 @@ duration = 6.68
 stream = ExtResource("200_35tjj")
 text = "叶青姐姐说过，要替我们村的孩子讨个说法。后来，叶青姐姐也不在了。"
 
-[sub_resource type="Resource" id="Resource_sss63"]
+[sub_resource type="Resource" id="Resource_6aeqv"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 634.64
@@ -4292,7 +4325,7 @@ duration = 2.8
 stream = ExtResource("201_sfxrj")
 text = "（停顿）……对不起，我念不下去了。"
 
-[sub_resource type="Resource" id="Resource_cmq2f"]
+[sub_resource type="Resource" id="Resource_fl1xi"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 637.84
@@ -4300,7 +4333,7 @@ duration = 4.48
 stream = ExtResource("202_tk40g")
 text = "这位妈妈，如果您在听……我会把这封信，一直留着。"
 
-[sub_resource type="Resource" id="Resource_6q8nl"]
+[sub_resource type="Resource" id="Resource_hsnh8"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 644.0
@@ -4308,7 +4341,7 @@ duration = 2.6
 stream = ExtResource("203_3m2hp")
 text = "凯哥……林夕姐哭了。"
 
-[sub_resource type="Resource" id="Resource_jmiaf"]
+[sub_resource type="Resource" id="Resource_22vgn"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 647.0
@@ -4316,7 +4349,7 @@ duration = 0.48
 stream = ExtResource("204_u2ybb")
 text = "（沉默）……渔村。"
 
-[sub_resource type="Resource" id="Resource_smuew"]
+[sub_resource type="Resource" id="Resource_ks5jv"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 647.88
@@ -4324,7 +4357,7 @@ duration = 2.56
 stream = ExtResource("205_aws4t")
 text = "凯哥，你知道那篇报道？"
 
-[sub_resource type="Resource" id="Resource_celgt"]
+[sub_resource type="Resource" id="Resource_mjcvo"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 650.84
@@ -4332,7 +4365,7 @@ duration = 7.52
 stream = ExtResource("206_savf1")
 text = "那年的稿子，是叶青写的，我誊的。誊好了交到台长办公室，第二天退回来，上面就四个字。"
 
-[sub_resource type="Resource" id="Resource_6aeqv"]
+[sub_resource type="Resource" id="Resource_vcadv"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 658.76
@@ -4340,7 +4373,7 @@ duration = 1.64
 stream = ExtResource("207_3m681")
 text = "哪四个字？"
 
-[sub_resource type="Resource" id="Resource_fl1xi"]
+[sub_resource type="Resource" id="Resource_1hvuc"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 660.8
@@ -4348,7 +4381,7 @@ duration = 2.76
 stream = ExtResource("208_j4x2a")
 text = "“不予播出”。台长亲笔签的。"
 
-[sub_resource type="Resource" id="Resource_hsnh8"]
+[sub_resource type="Resource" id="Resource_oc0o7"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 663.96
@@ -4356,7 +4389,7 @@ duration = 2.4
 stream = ExtResource("209_e8ijr")
 text = "那……那叶青姐后来……"
 
-[sub_resource type="Resource" id="Resource_22vgn"]
+[sub_resource type="Resource" id="Resource_qgyf1"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 666.76
@@ -4364,7 +4397,7 @@ duration = 9.16
 stream = ExtResource("210_wryav")
 text = "后来她说，不让播，她就自己想办法播。（灌了一口酒）然后就是那个台风夜。"
 
-[sub_resource type="Resource" id="Resource_ks5jv"]
+[sub_resource type="Resource" id="Resource_qi4ds"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 680.0
@@ -4373,7 +4406,7 @@ stream = ExtResource("211_vh04c")
 text = "（自言自语）好大的风。栏杆……这一截是新换的，焊口还是亮的。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_mjcvo"]
+[sub_resource type="Resource" id="Resource_64ong"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 691.178
@@ -4381,7 +4414,7 @@ duration = 2.68
 stream = ExtResource("212_d16qt")
 text = "水箱间里……怎么会有一部电话？"
 
-[sub_resource type="Resource" id="Resource_vcadv"]
+[sub_resource type="Resource" id="Resource_vmf8s"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 694.258
@@ -4389,7 +4422,7 @@ duration = 5.44
 stream = ExtResource("213_3wrww")
 text = "线是新拉的，顺着水管下去。（拿起听筒）……有声音，是内线。"
 
-[sub_resource type="Resource" id="Resource_1hvuc"]
+[sub_resource type="Resource" id="Resource_015eh"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 700.098
@@ -4397,7 +4430,7 @@ duration = 3.32
 stream = ExtResource("214_eiaak")
 text = "还有个本子……“十二点半，热线二号”。"
 
-[sub_resource type="Resource" id="Resource_oc0o7"]
+[sub_resource type="Resource" id="Resource_wnpq7"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 703.818
@@ -4406,7 +4439,7 @@ stream = ExtResource("215_gbii1")
 text = "（低声）阿默，原来你就在这栋楼里。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_qgyf1"]
+[sub_resource type="Resource" id="Resource_upm4p"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 706.0
@@ -4414,7 +4447,7 @@ duration = 3.68
 stream = ExtResource("216_rnkh0")
 text = "（拿起内线）喂，值班室？大刘，天台的门拧上了没有？"
 
-[sub_resource type="Resource" id="Resource_qi4ds"]
+[sub_resource type="Resource" id="Resource_8dbuf"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 710.08
@@ -4422,7 +4455,7 @@ duration = 3.0
 stream = ExtResource("217_y8pq6")
 text = "（接电话）拧、拧上了，台长。"
 
-[sub_resource type="Resource" id="Resource_64ong"]
+[sub_resource type="Resource" id="Resource_a2j1v"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 713.48
@@ -4430,7 +4463,7 @@ duration = 3.68
 stream = ExtResource("218_k8kt5")
 text = "拧上就好。刚才沈作家是不是往楼上去了？"
 
-[sub_resource type="Resource" id="Resource_vmf8s"]
+[sub_resource type="Resource" id="Resource_2m0tr"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 717.56
@@ -4438,7 +4471,7 @@ duration = 3.36
 stream = ExtResource("219_pjfjw")
 text = "没、没有吧，我没看见……"
 
-[sub_resource type="Resource" id="Resource_015eh"]
+[sub_resource type="Resource" id="Resource_wp2ud"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 721.32
@@ -4446,7 +4479,7 @@ duration = 3.28
 stream = ExtResource("220_50m5f")
 text = "看好楼梯口。谁上去，马上告诉我。"
 
-[sub_resource type="Resource" id="Resource_wnpq7"]
+[sub_resource type="Resource" id="Resource_1ncbq"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 725.0
@@ -4455,7 +4488,7 @@ stream = ExtResource("221_wruee")
 text = "是，是。（挂电话，自言自语）铁丝还在我兜里呢……"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_upm4p"]
+[sub_resource type="Resource" id="Resource_rkib2"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 733.646
@@ -4464,7 +4497,7 @@ stream = ExtResource("222_gxwei")
 text = "（低声）《淡淡幽情》……还在。青青，你最喜欢的这张。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_8dbuf"]
+[sub_resource type="Resource" id="Resource_pvo3x"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 745.0
@@ -4472,7 +4505,7 @@ duration = 2.64
 stream = ExtResource("223_rnqat")
 text = "林夕，我有件事要告诉你。"
 
-[sub_resource type="Resource" id="Resource_a2j1v"]
+[sub_resource type="Resource" id="Resource_gbnm7"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 745.296
@@ -4481,7 +4514,7 @@ stream = ExtResource("224_wyyfp")
 text = "（自言自语）谁动过本子？……风吹的吧。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_2m0tr"]
+[sub_resource type="Resource" id="Resource_pfdp7"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 748.04
@@ -4489,7 +4522,7 @@ duration = 1.96
 stream = ExtResource("225_u7vfc")
 text = "小声点，麦没关严。"
 
-[sub_resource type="Resource" id="Resource_wp2ud"]
+[sub_resource type="Resource" id="Resource_wjxja"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 750.4
@@ -4497,7 +4530,7 @@ duration = 4.28
 stream = ExtResource("226_cec66")
 text = "天台水箱间里，有一部电话，线是新接的，是内线。"
 
-[sub_resource type="Resource" id="Resource_1ncbq"]
+[sub_resource type="Resource" id="Resource_hdfaf"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 755.08
@@ -4505,7 +4538,7 @@ duration = 1.28
 stream = ExtResource("227_1uyki")
 text = "内线？"
 
-[sub_resource type="Resource" id="Resource_rkib2"]
+[sub_resource type="Resource" id="Resource_jhlsp"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 756.76
@@ -4513,7 +4546,7 @@ duration = 4.08
 stream = ExtResource("228_p7xey")
 text = "那个阿默，不是从外面打进来的。他就在这栋楼里。"
 
-[sub_resource type="Resource" id="Resource_pvo3x"]
+[sub_resource type="Resource" id="Resource_vdvs1"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 761.24
@@ -4521,7 +4554,7 @@ duration = 1.88
 stream = ExtResource("229_ntv53")
 text = "（停顿）……你确定？"
 
-[sub_resource type="Resource" id="Resource_gbnm7"]
+[sub_resource type="Resource" id="Resource_a6qy6"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 763.52
@@ -4529,7 +4562,7 @@ duration = 3.64
 stream = ExtResource("230_8ythp")
 text = "本子上写着，十二点半，热线二号。"
 
-[sub_resource type="Resource" id="Resource_pfdp7"]
+[sub_resource type="Resource" id="Resource_ah8a4"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 767.56
@@ -4537,7 +4570,7 @@ duration = 3.72
 stream = ExtResource("231_038i1")
 text = "那就让他打。我想听他把话说完。"
 
-[sub_resource type="Resource" id="Resource_wjxja"]
+[sub_resource type="Resource" id="Resource_psy84"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 780.0
@@ -4545,7 +4578,7 @@ duration = 4.32
 stream = ExtResource("232_napn2")
 text = "（对着变声器）喂……喂……林夕，我是阿默。"
 
-[sub_resource type="Resource" id="Resource_hdfaf"]
+[sub_resource type="Resource" id="Resource_7ffpg"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 784.72
@@ -4554,7 +4587,7 @@ stream = ExtResource("233_yqjow")
 text = "（自言自语）声音还行。青青，你听听，像不像个鬼。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_jhlsp"]
+[sub_resource type="Resource" id="Resource_6itf5"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 789.36
@@ -4562,7 +4595,7 @@ duration = 2.04
 stream = ExtResource("234_sboak")
 text = "十二点半……还有几分钟。"
 
-[sub_resource type="Resource" id="Resource_vdvs1"]
+[sub_resource type="Resource" id="Resource_wj02w"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 791.8
@@ -4570,7 +4603,7 @@ duration = 5.16
 stream = ExtResource("235_xaqsa")
 text = "（翻本子）先讲带子，再讲门口那个人……最后，告诉他们几点。"
 
-[sub_resource type="Resource" id="Resource_a6qy6"]
+[sub_resource type="Resource" id="Resource_axp1f"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 810.0
@@ -4578,7 +4611,7 @@ duration = 2.6
 stream = ExtResource("236_hyj2y")
 text = "唐果，你手心怎么全是汗？"
 
-[sub_resource type="Resource" id="Resource_ah8a4"]
+[sub_resource type="Resource" id="Resource_rqfkp"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 813.0
@@ -4586,7 +4619,7 @@ duration = 2.6
 stream = ExtResource("237_y8t3y")
 text = "有、有吗？屋里闷。"
 
-[sub_resource type="Resource" id="Resource_psy84"]
+[sub_resource type="Resource" id="Resource_x5myc"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 816.0
@@ -4594,7 +4627,7 @@ duration = 2.76
 stream = ExtResource("238_3c8sk")
 text = "十二点半快到了。你在等阿默。"
 
-[sub_resource type="Resource" id="Resource_7ffpg"]
+[sub_resource type="Resource" id="Resource_cu68u"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 819.16
@@ -4602,7 +4635,7 @@ duration = 2.36
 stream = ExtResource("239_ujbmt")
 text = "大家都在等阿默啊。"
 
-[sub_resource type="Resource" id="Resource_6itf5"]
+[sub_resource type="Resource" id="Resource_bhh0s"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 821.92
@@ -4610,7 +4643,7 @@ duration = 2.8
 stream = ExtResource("240_ouklv")
 text = "今晚他要是打来，你别推上去。"
 
-[sub_resource type="Resource" id="Resource_wj02w"]
+[sub_resource type="Resource" id="Resource_ady6n"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 825.12
@@ -4618,7 +4651,7 @@ duration = 2.4
 stream = ExtResource("241_jxjkq")
 text = "为什么？收听率……"
 
-[sub_resource type="Resource" id="Resource_axp1f"]
+[sub_resource type="Resource" id="Resource_66876"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 827.92
@@ -4626,7 +4659,7 @@ duration = 11.36
 stream = ExtResource("242_kd4s0")
 text = "收听率。（苦笑）唐果，有些故事讲完了，是要死人的。"
 
-[sub_resource type="Resource" id="Resource_rqfkp"]
+[sub_resource type="Resource" id="Resource_p7qi4"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 839.68
@@ -4634,7 +4667,7 @@ duration = 2.32
 stream = ExtResource("243_kjmkw")
 text = "凯哥，你别吓我。"
 
-[sub_resource type="Resource" id="Resource_x5myc"]
+[sub_resource type="Resource" id="Resource_2lk02"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 842.4
@@ -4642,7 +4675,7 @@ duration = 2.68
 stream = ExtResource("244_c2qr1")
 text = "我没吓你。推不推，你自己定。"
 
-[sub_resource type="Resource" id="Resource_cu68u"]
+[sub_resource type="Resource" id="Resource_46wf4"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 855.0
@@ -4650,7 +4683,7 @@ duration = 7.16
 stream = ExtResource("245_vxcf8")
 text = "各位听众，现在是凌晨十二点二十八分。台风“海葵”的中心，正在经过海城。"
 
-[sub_resource type="Resource" id="Resource_bhh0s"]
+[sub_resource type="Resource" id="Resource_cgwcm"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 862.56
@@ -4658,7 +4691,7 @@ duration = 8.24
 stream = ExtResource("246_8yup8")
 text = "刚才有不少朋友打电话到总机，说家里停电了，是用半导体在听我们的节目。谢谢你们。"
 
-[sub_resource type="Resource" id="Resource_ady6n"]
+[sub_resource type="Resource" id="Resource_6qahk"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 871.2
@@ -4666,7 +4699,7 @@ duration = 4.88
 stream = ExtResource("247_0aocb")
 text = "再过两分钟，就是十二点半。阿默，我们在等你。"
 
-[sub_resource type="Resource" id="Resource_66876"]
+[sub_resource type="Resource" id="Resource_5f4l3"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 876.48
@@ -4675,7 +4708,7 @@ stream = ExtResource("248_8kqnc")
 text = "（低声）他会打来的。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_p7qi4"]
+[sub_resource type="Resource" id="Resource_oj71b"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 885.0
@@ -4683,7 +4716,7 @@ duration = 3.36
 stream = ExtResource("249_75som")
 text = "热线二号！凯哥，是二号！"
 
-[sub_resource type="Resource" id="Resource_2lk02"]
+[sub_resource type="Resource" id="Resource_0k64h"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 888.76
@@ -4691,7 +4724,7 @@ duration = 2.56
 stream = ExtResource("250_jmct6")
 text = "二号？这条线不是早就停了吗？"
 
-[sub_resource type="Resource" id="Resource_46wf4"]
+[sub_resource type="Resource" id="Resource_5ur8j"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 891.72
@@ -4699,7 +4732,7 @@ duration = 2.16
 stream = ExtResource("251_l5ls1")
 text = "我、我推上去了！"
 
-[sub_resource type="Resource" id="Resource_cgwcm"]
+[sub_resource type="Resource" id="Resource_qgefy"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 894.28
@@ -4707,7 +4740,7 @@ duration = 6.24
 stream = ExtResource("252_we7oa")
 text = "各位听众，我们的热线电话响了。喂，您好，这里是《夜半有声》。"
 
-[sub_resource type="Resource" id="Resource_6qahk"]
+[sub_resource type="Resource" id="Resource_wo8lq"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 900.92
@@ -4715,7 +4748,7 @@ duration = 1.92
 stream = ExtResource("253_5tr6t")
 text = "你好，林夕。我是阿默。"
 
-[sub_resource type="Resource" id="Resource_5f4l3"]
+[sub_resource type="Resource" id="Resource_gktia"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 903.24
@@ -4723,7 +4756,7 @@ duration = 3.96
 stream = ExtResource("254_cgaj3")
 text = "阿默，晚上好。今天是最后一期。"
 
-[sub_resource type="Resource" id="Resource_oj71b"]
+[sub_resource type="Resource" id="Resource_feuwe"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 907.6
@@ -4731,7 +4764,7 @@ duration = 2.84
 stream = ExtResource("255_hq6ql")
 text = "我知道。所以我来讲这个故事的结尾。"
 
-[sub_resource type="Resource" id="Resource_0k64h"]
+[sub_resource type="Resource" id="Resource_n3t6k"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 910.84
@@ -4739,7 +4772,7 @@ duration = 1.08
 stream = ExtResource("256_4vgoj")
 text = "我们都在听。"
 
-[sub_resource type="Resource" id="Resource_5ur8j"]
+[sub_resource type="Resource" id="Resource_13krw"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 912.32
@@ -4747,7 +4780,7 @@ duration = 6.6
 stream = ExtResource("257_g3cur")
 text = "五年前，台风夜。穿红雨衣的女人上了天台。她手里拿着一样东西，一盘录音带。"
 
-[sub_resource type="Resource" id="Resource_qgefy"]
+[sub_resource type="Resource" id="Resource_dlk6o"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 919.32
@@ -4755,7 +4788,7 @@ duration = 3.04
 stream = ExtResource("258_bpusk")
 text = "她要把这盘带子，放给全城的人听。"
 
-[sub_resource type="Resource" id="Resource_wo8lq"]
+[sub_resource type="Resource" id="Resource_xqlav"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 922.76
@@ -4763,7 +4796,7 @@ duration = 1.64
 stream = ExtResource("259_d1fp3")
 text = "带子里是什么？"
 
-[sub_resource type="Resource" id="Resource_gktia"]
+[sub_resource type="Resource" id="Resource_mnxkq"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 924.8
@@ -4771,7 +4804,7 @@ duration = 4.24
 stream = ExtResource("260_qruxf")
 text = "是一个人，收了二十万，把一群孩子的命压了下去。"
 
-[sub_resource type="Resource" id="Resource_feuwe"]
+[sub_resource type="Resource" id="Resource_m3was"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 929.44
@@ -4780,7 +4813,7 @@ stream = ExtResource("261_3k28j")
 text = "（低声）二十万……"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_n3t6k"]
+[sub_resource type="Resource" id="Resource_v18yr"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 930.76
@@ -4788,7 +4821,7 @@ duration = 7.16
 stream = ExtResource("262_wh55p")
 text = "那天晚上，天台上不只她一个人。有一个人伸手抢她的东西，另一个人，站在门口看着。"
 
-[sub_resource type="Resource" id="Resource_13krw"]
+[sub_resource type="Resource" id="Resource_3qvsg"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 938.32
@@ -4796,7 +4829,7 @@ duration = 3.08
 stream = ExtResource("263_6pv3k")
 text = "（声音发紧）站在门口的人……为什么不救她？"
 
-[sub_resource type="Resource" id="Resource_dlk6o"]
+[sub_resource type="Resource" id="Resource_xixv2"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 941.8
@@ -4804,7 +4837,7 @@ duration = 3.88
 stream = ExtResource("264_nsc6h")
 text = "因为他怕。后来，他用这份怕，换了一个好位子。"
 
-[sub_resource type="Resource" id="Resource_xqlav"]
+[sub_resource type="Resource" id="Resource_a37fb"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 946.08
@@ -4812,7 +4845,7 @@ duration = 3.2
 stream = ExtResource("265_3twhi")
 text = "阿默，你说的这些……有证据吗？"
 
-[sub_resource type="Resource" id="Resource_mnxkq"]
+[sub_resource type="Resource" id="Resource_3njag"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 949.68
@@ -4820,7 +4853,7 @@ duration = 5.32
 stream = ExtResource("266_g3cta")
 text = "她的带子，没有被抢走。它在一个很安全的地方，躺了五年。"
 
-[sub_resource type="Resource" id="Resource_m3was"]
+[sub_resource type="Resource" id="Resource_hhryl"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 955.4
@@ -4828,7 +4861,7 @@ duration = 5.36
 stream = ExtResource("267_bwd60")
 text = "今晚，十二点三刻，她的声音会回到这个频率上。请所有人，听好。"
 
-[sub_resource type="Resource" id="Resource_v18yr"]
+[sub_resource type="Resource" id="Resource_m33ik"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 961.16
@@ -4836,7 +4869,7 @@ duration = 1.16
 stream = ExtResource("268_mq1t6")
 text = "阿默——"
 
-[sub_resource type="Resource" id="Resource_3qvsg"]
+[sub_resource type="Resource" id="Resource_q5nmc"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 962.72
@@ -4844,7 +4877,7 @@ duration = 3.76
 stream = ExtResource("269_asybc")
 text = "林夕，你是她最好的学生。替她把话说完。"
 
-[sub_resource type="Resource" id="Resource_xixv2"]
+[sub_resource type="Resource" id="Resource_0ut5n"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 966.88
@@ -4853,7 +4886,7 @@ stream = ExtResource("270_mg6tp")
 text = "（低声）再见。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_a37fb"]
+[sub_resource type="Resource" id="Resource_wb2xx"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 967.76
@@ -4861,7 +4894,7 @@ duration = 2.08
 stream = ExtResource("271_u8xr0")
 text = "喂？阿默？……他挂了。"
 
-[sub_resource type="Resource" id="Resource_3njag"]
+[sub_resource type="Resource" id="Resource_wlsvd"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 970.24
@@ -4869,7 +4902,7 @@ duration = 3.88
 stream = ExtResource("272_v8ggp")
 text = "各位听众……我们……我们先听一首歌。"
 
-[sub_resource type="Resource" id="Resource_hhryl"]
+[sub_resource type="Resource" id="Resource_dtm8t"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 982.0
@@ -4877,7 +4910,7 @@ duration = 3.12
 stream = ExtResource("273_68ig5")
 text = "（颤抖）站在门口的人……他说的是我。"
 
-[sub_resource type="Resource" id="Resource_m33ik"]
+[sub_resource type="Resource" id="Resource_qevcf"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 985.52
@@ -4885,7 +4918,7 @@ duration = 2.12
 stream = ExtResource("274_l2fn2")
 text = "凯哥？你说什么？"
 
-[sub_resource type="Resource" id="Resource_q5nmc"]
+[sub_resource type="Resource" id="Resource_oybmu"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 988.04
@@ -4893,7 +4926,7 @@ duration = 4.2
 stream = ExtResource("275_6a4ga")
 text = "唐果，你老实告诉我，这个电话，是不是你接进来的？"
 
-[sub_resource type="Resource" id="Resource_0ut5n"]
+[sub_resource type="Resource" id="Resource_spx06"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 992.64
@@ -4901,7 +4934,7 @@ duration = 2.24
 stream = ExtResource("276_bb7hu")
 text = "我、我只是推了推子……"
 
-[sub_resource type="Resource" id="Resource_wb2xx"]
+[sub_resource type="Resource" id="Resource_eglw8"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 995.28
@@ -4909,7 +4942,7 @@ duration = 1.36
 stream = ExtResource("277_wihyy")
 text = "他是谁？"
 
-[sub_resource type="Resource" id="Resource_wlsvd"]
+[sub_resource type="Resource" id="Resource_day5q"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 997.04
@@ -4917,7 +4950,7 @@ duration = 2.16
 stream = ExtResource("278_ab8n1")
 text = "凯哥，我不能说。"
 
-[sub_resource type="Resource" id="Resource_dtm8t"]
+[sub_resource type="Resource" id="Resource_gmfmm"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 999.6
@@ -4925,7 +4958,7 @@ duration = 4.56
 stream = ExtResource("279_41314")
 text = "（苦笑）不说也好。今晚，就让我自己说。"
 
-[sub_resource type="Resource" id="Resource_qevcf"]
+[sub_resource type="Resource" id="Resource_osg3l"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1000.0
@@ -4934,7 +4967,7 @@ stream = ExtResource("280_t42uj")
 text = "（自言自语）二十万……带子……带子没丢？"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_oybmu"]
+[sub_resource type="Resource" id="Resource_g72fv"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1006.88
@@ -4942,7 +4975,7 @@ duration = 3.84
 stream = ExtResource("281_qmwfq")
 text = "不可能……那天晚上我明明搜过她的雨衣……"
 
-[sub_resource type="Resource" id="Resource_spx06"]
+[sub_resource type="Resource" id="Resource_1pv1b"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1013.442
@@ -4950,7 +4983,7 @@ duration = 2.68
 stream = ExtResource("282_1dmvi")
 text = "刚才那个电话，从哪打进来的！"
 
-[sub_resource type="Resource" id="Resource_eglw8"]
+[sub_resource type="Resource" id="Resource_d3sfr"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 1016.522
@@ -4958,7 +4991,7 @@ duration = 2.6
 stream = ExtResource("283_sfnqt")
 text = "总、总机转的……"
 
-[sub_resource type="Resource" id="Resource_day5q"]
+[sub_resource type="Resource" id="Resource_wrg5o"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1019.522
@@ -4966,7 +4999,7 @@ duration = 1.84
 stream = ExtResource("284_ksaqq")
 text = "总机？总机的老潘人呢？"
 
-[sub_resource type="Resource" id="Resource_gmfmm"]
+[sub_resource type="Resource" id="Resource_xd6ny"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 1021.762
@@ -4974,7 +5007,7 @@ duration = 3.84
 stream = ExtResource("285_cmy7k")
 text = "不、不知道，潘师傅可能去厕所了……"
 
-[sub_resource type="Resource" id="Resource_osg3l"]
+[sub_resource type="Resource" id="Resource_ydgmf"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1026.002
@@ -4982,7 +5015,7 @@ duration = 2.2
 stream = ExtResource("286_l66c2")
 text = "周凯，你是导播，你也不知道？"
 
-[sub_resource type="Resource" id="Resource_g72fv"]
+[sub_resource type="Resource" id="Resource_fgcks"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1028.602
@@ -4990,7 +5023,7 @@ duration = 1.52
 stream = ExtResource("287_qf1yh")
 text = "我不知道，台长。"
 
-[sub_resource type="Resource" id="Resource_1pv1b"]
+[sub_resource type="Resource" id="Resource_6g2v1"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1030.522
@@ -4998,7 +5031,7 @@ duration = 1.2
 stream = ExtResource("288_agv1f")
 text = "（盯着他）你最好不知道。"
 
-[sub_resource type="Resource" id="Resource_d3sfr"]
+[sub_resource type="Resource" id="Resource_qo5q2"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1035.314
@@ -5007,7 +5040,7 @@ stream = ExtResource("289_obrfk")
 text = "（自言自语）人不在……这是什么？变声器……"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_wrg5o"]
+[sub_resource type="Resource" id="Resource_rxote"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1042.674
@@ -5015,7 +5048,7 @@ duration = 3.8
 stream = ExtResource("290_r1yxy")
 text = "线头还是热的。老潘……原来是你。"
 
-[sub_resource type="Resource" id="Resource_xd6ny"]
+[sub_resource type="Resource" id="Resource_rwkgs"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1050.066
@@ -5023,7 +5056,7 @@ duration = 1.36
 stream = ExtResource("291_vtpdt")
 text = "周凯，你出来一下。"
 
-[sub_resource type="Resource" id="Resource_ydgmf"]
+[sub_resource type="Resource" id="Resource_tko36"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1053.096
@@ -5032,7 +5065,7 @@ stream = ExtResource("292_0qmwy")
 text = "（低声）天台。五分钟以后。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_fgcks"]
+[sub_resource type="Resource" id="Resource_moi8w"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1055.696
@@ -5040,7 +5073,7 @@ duration = 1.32
 stream = ExtResource("293_4t5cn")
 text = "天台？"
 
-[sub_resource type="Resource" id="Resource_6g2v1"]
+[sub_resource type="Resource" id="Resource_ovukj"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1057.416
@@ -5048,7 +5081,7 @@ duration = 5.08
 stream = ExtResource("294_v8dpm")
 text = "你想在节目里说的话，先上去跟我说。说完了，你想怎么样，我都不拦你。"
 
-[sub_resource type="Resource" id="Resource_qo5q2"]
+[sub_resource type="Resource" id="Resource_v5qrh"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1059.33
@@ -5057,7 +5090,7 @@ stream = ExtResource("295_3v1vp")
 text = "（自言自语）青青，到时候了。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_rxote"]
+[sub_resource type="Resource" id="Resource_jvxck"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1061.85
@@ -5065,7 +5098,7 @@ duration = 5.48
 stream = ExtResource("296_sjd1a")
 text = "《淡淡幽情》……封套里……在这儿。五年了，一点没受潮。"
 
-[sub_resource type="Resource" id="Resource_rwkgs"]
+[sub_resource type="Resource" id="Resource_w8wj8"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1062.896
@@ -5073,7 +5106,7 @@ duration = 1.12
 stream = ExtResource("297_s4wds")
 text = "……好。"
 
-[sub_resource type="Resource" id="Resource_tko36"]
+[sub_resource type="Resource" id="Resource_rj5fi"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1067.73
@@ -5081,7 +5114,7 @@ duration = 5.28
 stream = ExtResource("298_8f2y5")
 text = "你放在我手里的那天说，潘叔，替我收好，万一我出事……"
 
-[sub_resource type="Resource" id="Resource_moi8w"]
+[sub_resource type="Resource" id="Resource_s3soo"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1069.376
@@ -5090,7 +5123,7 @@ stream = ExtResource("299_u4kc7")
 text = "（自言自语）五分钟……再抽一根烟。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_ovukj"]
+[sub_resource type="Resource" id="Resource_18ts6"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1073.41
@@ -5098,7 +5131,7 @@ duration = 4.32
 stream = ExtResource("300_uypu5")
 text = "（哽咽）我收好了。收了五年。"
 
-[sub_resource type="Resource" id="Resource_v5qrh"]
+[sub_resource type="Resource" id="Resource_rbuaa"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1081.813
@@ -5106,7 +5139,7 @@ duration = 2.56
 stream = ExtResource("301_8m42p")
 text = "有人动过……变声器被挪了。"
 
-[sub_resource type="Resource" id="Resource_jvxck"]
+[sub_resource type="Resource" id="Resource_3go5u"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1084.773
@@ -5115,7 +5148,7 @@ stream = ExtResource("302_iuefu")
 text = "（低声）台长来过。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_w8wj8"]
+[sub_resource type="Resource" id="Resource_63qoq"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1085.853
@@ -5123,7 +5156,7 @@ duration = 3.0
 stream = ExtResource("303_w6v8i")
 text = "来就来吧。带子在我手里，谁也拿不走了。"
 
-[sub_resource type="Resource" id="Resource_rj5fi"]
+[sub_resource type="Resource" id="Resource_37c4l"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1095.267
@@ -5131,7 +5164,7 @@ duration = 2.52
 stream = ExtResource("304_ik3cn")
 text = "周导，又在这儿抽烟呢？"
 
-[sub_resource type="Resource" id="Resource_s3soo"]
+[sub_resource type="Resource" id="Resource_lskdq"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1098.187
@@ -5139,7 +5172,7 @@ duration = 1.36
 stream = ExtResource("305_tewkx")
 text = "老刘。来一根？"
 
-[sub_resource type="Resource" id="Resource_18ts6"]
+[sub_resource type="Resource" id="Resource_067m0"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1099.947
@@ -5147,7 +5180,7 @@ duration = 3.32
 stream = ExtResource("306_f0apw")
 text = "不了，刚抽过。周导，你脸色不对啊。"
 
-[sub_resource type="Resource" id="Resource_rbuaa"]
+[sub_resource type="Resource" id="Resource_y4omn"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1103.667
@@ -5155,7 +5188,7 @@ duration = 4.16
 stream = ExtResource("307_1qfw8")
 text = "老刘，五年前那天晚上，你在楼梯上碰见我了吧。"
 
-[sub_resource type="Resource" id="Resource_3go5u"]
+[sub_resource type="Resource" id="Resource_8171k"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1108.227
@@ -5163,7 +5196,7 @@ duration = 0.64
 stream = ExtResource("308_2firu")
 text = "（停顿）……碰见了。"
 
-[sub_resource type="Resource" id="Resource_63qoq"]
+[sub_resource type="Resource" id="Resource_i10h7"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1109.267
@@ -5171,7 +5204,7 @@ duration = 4.48
 stream = ExtResource("309_c1d50")
 text = "谢谢你没说出去。也对不起你，替我背了五年。"
 
-[sub_resource type="Resource" id="Resource_37c4l"]
+[sub_resource type="Resource" id="Resource_yevi8"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1110.0
@@ -5179,7 +5212,7 @@ duration = 1.52
 stream = ExtResource("310_wuyqv")
 text = "林夕，你还好吗？"
 
-[sub_resource type="Resource" id="Resource_lskdq"]
+[sub_resource type="Resource" id="Resource_tduvx"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1111.92
@@ -5187,7 +5220,7 @@ duration = 2.68
 stream = ExtResource("311_dnaju")
 text = "沈老师，“站在门口的人”……"
 
-[sub_resource type="Resource" id="Resource_067m0"]
+[sub_resource type="Resource" id="Resource_2qatg"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1114.147
@@ -5195,7 +5228,7 @@ duration = 2.8
 stream = ExtResource("312_hekw5")
 text = "周导，你今晚这是怎么了？"
 
-[sub_resource type="Resource" id="Resource_y4omn"]
+[sub_resource type="Resource" id="Resource_8efbo"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1115.0
@@ -5203,7 +5236,7 @@ duration = 1.48
 stream = ExtResource("313_wvduk")
 text = "你想到谁了？"
 
-[sub_resource type="Resource" id="Resource_8171k"]
+[sub_resource type="Resource" id="Resource_r1eqt"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1116.88
@@ -5211,7 +5244,7 @@ duration = 6.84
 stream = ExtResource("314_vktm5")
 text = "周凯。我们在一起的时候，他每次喝醉，都会做同一个噩梦，喊“别松手”。"
 
-[sub_resource type="Resource" id="Resource_i10h7"]
+[sub_resource type="Resource" id="Resource_ia78w"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1117.347
@@ -5219,7 +5252,7 @@ duration = 6.0
 stream = ExtResource("315_10bhp")
 text = "没怎么。老刘，你记住一句话。我要是一会儿出了什么事——是台长叫我上的天台。"
 
-[sub_resource type="Resource" id="Resource_yevi8"]
+[sub_resource type="Resource" id="Resource_mlt57"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1123.747
@@ -5227,7 +5260,7 @@ duration = 3.68
 stream = ExtResource("316_e0g1a")
 text = "上天台？台长自己说的，今晚谁也不许上去。"
 
-[sub_resource type="Resource" id="Resource_tduvx"]
+[sub_resource type="Resource" id="Resource_seaky"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1124.12
@@ -5235,7 +5268,7 @@ duration = 2.48
 stream = ExtResource("317_bhtpc")
 text = "那他今晚要你给他五分钟……"
 
-[sub_resource type="Resource" id="Resource_2qatg"]
+[sub_resource type="Resource" id="Resource_nl4u0"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1127.0
@@ -5243,7 +5276,7 @@ duration = 1.08
 stream = ExtResource("318_ul44p")
 text = "他要坦白。"
 
-[sub_resource type="Resource" id="Resource_8efbo"]
+[sub_resource type="Resource" id="Resource_marrt"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1127.827
@@ -5251,7 +5284,7 @@ duration = 2.04
 stream = ExtResource("319_ciyib")
 text = "对，他自己说的。"
 
-[sub_resource type="Resource" id="Resource_r1eqt"]
+[sub_resource type="Resource" id="Resource_qmtb7"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1128.48
@@ -5259,7 +5292,7 @@ duration = 3.24
 stream = ExtResource("320_qfl14")
 text = "那个收了二十万的人，不会让他坦白的。"
 
-[sub_resource type="Resource" id="Resource_ia78w"]
+[sub_resource type="Resource" id="Resource_xgsfr"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1130.267
@@ -5267,7 +5300,7 @@ duration = 2.48
 stream = ExtResource("321_rugq7")
 text = "周导，你可别犯傻……"
 
-[sub_resource type="Resource" id="Resource_mlt57"]
+[sub_resource type="Resource" id="Resource_bdhn6"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1132.12
@@ -5275,7 +5308,7 @@ duration = 0.6
 stream = ExtResource("322_m7x7w")
 text = "（站起来）我去找他。"
 
-[sub_resource type="Resource" id="Resource_seaky"]
+[sub_resource type="Resource" id="Resource_xqsn4"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1133.12
@@ -5283,7 +5316,7 @@ duration = 3.16
 stream = ExtResource("323_jghsl")
 text = "歌还没完。你是主持人，你不能离开直播间。"
 
-[sub_resource type="Resource" id="Resource_nl4u0"]
+[sub_resource type="Resource" id="Resource_uqms6"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1133.147
@@ -5291,7 +5324,7 @@ duration = 2.32
 stream = ExtResource("324_wewkx")
 text = "回去吧，老刘。外头风大。"
 
-[sub_resource type="Resource" id="Resource_marrt"]
+[sub_resource type="Resource" id="Resource_djb3u"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1136.68
@@ -5299,7 +5332,7 @@ duration = 5.52
 stream = ExtResource("325_wnxai")
 text = "……对。我不能离开。沈老师，你去导播间看看他。"
 
-[sub_resource type="Resource" id="Resource_qmtb7"]
+[sub_resource type="Resource" id="Resource_g4vei"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1142.6
@@ -5307,7 +5340,7 @@ duration = 0.88
 stream = ExtResource("326_12vf4")
 text = "好。"
 
-[sub_resource type="Resource" id="Resource_xgsfr"]
+[sub_resource type="Resource" id="Resource_wtc7k"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1145.468
@@ -5315,7 +5348,7 @@ duration = 1.76
 stream = ExtResource("327_du0g2")
 text = "唐果，周凯呢？"
 
-[sub_resource type="Resource" id="Resource_bdhn6"]
+[sub_resource type="Resource" id="Resource_hae63"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 1147.628
@@ -5323,7 +5356,7 @@ duration = 4.68
 stream = ExtResource("328_7w2w7")
 text = "凯哥……凯哥刚才被台长叫出去了。他说去去就回。"
 
-[sub_resource type="Resource" id="Resource_xqsn4"]
+[sub_resource type="Resource" id="Resource_sffl7"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1152.708
@@ -5331,7 +5364,7 @@ duration = 1.2
 stream = ExtResource("329_scfio")
 text = "去哪了？"
 
-[sub_resource type="Resource" id="Resource_uqms6"]
+[sub_resource type="Resource" id="Resource_08ctu"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 1154.308
@@ -5339,7 +5372,7 @@ duration = 1.08
 stream = ExtResource("330_0fshw")
 text = "我不知道……"
 
-[sub_resource type="Resource" id="Resource_djb3u"]
+[sub_resource type="Resource" id="Resource_ycyw1"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1155.0
@@ -5348,7 +5381,7 @@ stream = ExtResource("331_j4n64")
 text = "（自言自语）这么大的风……五年前，也是这么大的风。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_g4vei"]
+[sub_resource type="Resource" id="Resource_b2hp7"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1155.788
@@ -5356,7 +5389,7 @@ duration = 1.44
 stream = ExtResource("332_vnwqr")
 text = "那我在这儿等他。"
 
-[sub_resource type="Resource" id="Resource_wtc7k"]
+[sub_resource type="Resource" id="Resource_w2tuj"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1160.44
@@ -5364,7 +5397,7 @@ duration = 2.28
 stream = ExtResource("333_yxwiu")
 text = "来了？过来点说，风太大。"
 
-[sub_resource type="Resource" id="Resource_hae63"]
+[sub_resource type="Resource" id="Resource_cfdeb"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1163.95
@@ -5372,7 +5405,7 @@ duration = 5.2
 stream = ExtResource("334_ac8j2")
 text = "台长，我想好了。最后一首歌之前，我把那天晚上的事，全说出来。"
 
-[sub_resource type="Resource" id="Resource_sffl7"]
+[sub_resource type="Resource" id="Resource_syldj"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1169.55
@@ -5380,7 +5413,7 @@ duration = 2.8
 stream = ExtResource("335_bk58e")
 text = "全说出来？说什么？"
 
-[sub_resource type="Resource" id="Resource_08ctu"]
+[sub_resource type="Resource" id="Resource_twgjy"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1172.75
@@ -5388,7 +5421,7 @@ duration = 5.84
 stream = ExtResource("336_f8kiy")
 text = "说你抢她的带子。说她抓着栏杆，你一根一根地，把她的手指头掰开。"
 
-[sub_resource type="Resource" id="Resource_ycyw1"]
+[sub_resource type="Resource" id="Resource_g8374"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1178.99
@@ -5396,7 +5429,7 @@ duration = 2.8
 stream = ExtResource("337_6kx8r")
 text = "（平静）是她自己没站稳。"
 
-[sub_resource type="Resource" id="Resource_b2hp7"]
+[sub_resource type="Resource" id="Resource_a8lwu"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1182.19
@@ -5404,7 +5437,7 @@ duration = 2.64
 stream = ExtResource("338_gi1bm")
 text = "你把她的手掰开的！我看见了！"
 
-[sub_resource type="Resource" id="Resource_w2tuj"]
+[sub_resource type="Resource" id="Resource_p1lye"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1185.23
@@ -5412,7 +5445,7 @@ duration = 2.72
 stream = ExtResource("339_hm1ur")
 text = "你看见了，五年里一个字都没说。"
 
-[sub_resource type="Resource" id="Resource_cfdeb"]
+[sub_resource type="Resource" id="Resource_r7xaq"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1188.35
@@ -5420,7 +5453,7 @@ duration = 4.16
 stream = ExtResource("340_u3php")
 text = "所以我今天要说。我说了，我也去坐牢。我认了。"
 
-[sub_resource type="Resource" id="Resource_syldj"]
+[sub_resource type="Resource" id="Resource_8g01c"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1192.91
@@ -5428,7 +5461,7 @@ duration = 8.28
 stream = ExtResource("341_8rroi")
 text = "周凯，你以为你说了，有人信？一个酒鬼，一个前男友。“为情所困”，这四个字，警察记得清清楚楚。"
 
-[sub_resource type="Resource" id="Resource_twgjy"]
+[sub_resource type="Resource" id="Resource_yhu68"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1201.59
@@ -5436,7 +5469,7 @@ duration = 2.64
 stream = ExtResource("342_br37q")
 text = "带子还在。阿默说了，带子还在。"
 
-[sub_resource type="Resource" id="Resource_g8374"]
+[sub_resource type="Resource" id="Resource_hr860"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1204.63
@@ -5444,7 +5477,7 @@ duration = 4.16
 stream = ExtResource("343_7bafm")
 text = "带子……带子在老潘手里，对吧？变声器我看见了。"
 
-[sub_resource type="Resource" id="Resource_a8lwu"]
+[sub_resource type="Resource" id="Resource_2jvhf"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1209.19
@@ -5452,7 +5485,7 @@ duration = 0.52
 stream = ExtResource("344_2nb5e")
 text = "（愣住）老潘？"
 
-[sub_resource type="Resource" id="Resource_p1lye"]
+[sub_resource type="Resource" id="Resource_ppf0v"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1210.11
@@ -5460,7 +5493,7 @@ duration = 3.88
 stream = ExtResource("345_tqk1g")
 text = "原来你也不知道。你们一个个的，都瞒着我。"
 
-[sub_resource type="Resource" id="Resource_r7xaq"]
+[sub_resource type="Resource" id="Resource_ndne0"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1214.39
@@ -5468,7 +5501,7 @@ duration = 4.36
 stream = ExtResource("346_acteo")
 text = "周凯，你看下面。五年前，她就落在那块水泥地上。"
 
-[sub_resource type="Resource" id="Resource_8g01c"]
+[sub_resource type="Resource" id="Resource_4b0ox"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1219.15
@@ -5476,7 +5509,7 @@ duration = 1.44
 stream = ExtResource("347_55tjj")
 text = "你要干什么？"
 
-[sub_resource type="Resource" id="Resource_yhu68"]
+[sub_resource type="Resource" id="Resource_53b8i"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1220.99
@@ -5484,7 +5517,7 @@ duration = 5.72
 stream = ExtResource("348_nuhnh")
 text = "风真大啊。这么大的风，一个喝醉的人，站不稳，也是常事。"
 
-[sub_resource type="Resource" id="Resource_hr860"]
+[sub_resource type="Resource" id="Resource_2ywib"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1227.11
@@ -5492,7 +5525,7 @@ duration = 1.16
 stream = ExtResource("349_yc8sl")
 text = "你别过来——"
 
-[sub_resource type="Resource" id="Resource_2jvhf"]
+[sub_resource type="Resource" id="Resource_xqgi8"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1228.67
@@ -5500,7 +5533,7 @@ duration = 2.88
 stream = ExtResource("350_2827l")
 text = "“为情所困”。跟她一样。"
 
-[sub_resource type="Resource" id="Resource_ppf0v"]
+[sub_resource type="Resource" id="Resource_3vclg"]
 script = ExtResource("11_8teb6")
 speaker = &"C"
 start = 1231.95
@@ -5509,7 +5542,7 @@ stream = ExtResource("351_n5c7y")
 text = "（惨叫）啊——！"
 loudness = 1.0
 
-[sub_resource type="Resource" id="Resource_ndne0"]
+[sub_resource type="Resource" id="Resource_banku"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1234.95
@@ -5517,7 +5550,7 @@ duration = 1.2
 stream = ExtResource("352_5kdny")
 text = "（喘息）……都是你们逼的。"
 
-[sub_resource type="Resource" id="Resource_4b0ox"]
+[sub_resource type="Resource" id="Resource_m1urr"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1236.55
@@ -5526,7 +5559,7 @@ stream = ExtResource("353_pvyu1")
 text = "（低声）带子……还有带子……"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_53b8i"]
+[sub_resource type="Resource" id="Resource_qt3db"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1240.35
@@ -5534,7 +5567,7 @@ duration = 5.68
 stream = ExtResource("354_2dexn")
 text = "（惊叫）什么声音？！天台？！"
 
-[sub_resource type="Resource" id="Resource_2ywib"]
+[sub_resource type="Resource" id="Resource_b2lly"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1246.43
@@ -5542,7 +5575,7 @@ duration = 1.88
 stream = ExtResource("355_cxtkk")
 text = "那是什么声音？"
 
-[sub_resource type="Resource" id="Resource_xqgi8"]
+[sub_resource type="Resource" id="Resource_wxfit"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 1248.71
@@ -5550,7 +5583,7 @@ duration = 2.32
 stream = ExtResource("356_lkft7")
 text = "好像……好像是从楼上……"
 
-[sub_resource type="Resource" id="Resource_3vclg"]
+[sub_resource type="Resource" id="Resource_rybkn"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1251.43
@@ -5558,7 +5591,7 @@ duration = 5.72
 stream = ExtResource("357_irfjk")
 text = "（颤抖）各位听众，我们这里好像出了点状况……请……请稍等……"
 
-[sub_resource type="Resource" id="Resource_banku"]
+[sub_resource type="Resource" id="Resource_5lcnj"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1257.55
@@ -5567,7 +5600,7 @@ stream = ExtResource("358_wftq4")
 text = "（大喊）周导？！周导！谁在上面！"
 loudness = 0.9
 
-[sub_resource type="Resource" id="Resource_m1urr"]
+[sub_resource type="Resource" id="Resource_uvboh"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1260.43
@@ -5575,7 +5608,7 @@ duration = 3.8
 stream = ExtResource("359_1vd6f")
 text = "栏杆……栏杆这儿……老天爷……"
 
-[sub_resource type="Resource" id="Resource_qt3db"]
+[sub_resource type="Resource" id="Resource_ytlyw"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1264.63
@@ -5583,7 +5616,7 @@ duration = 1.84
 stream = ExtResource("360_rq4n6")
 text = "刘师傅！怎么回事？"
 
-[sub_resource type="Resource" id="Resource_b2lly"]
+[sub_resource type="Resource" id="Resource_0dnox"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1266.87
@@ -5591,7 +5624,7 @@ duration = 3.84
 stream = ExtResource("361_wh6fm")
 text = "周导……周导掉下去了……就在那儿，下面……"
 
-[sub_resource type="Resource" id="Resource_wxfit"]
+[sub_resource type="Resource" id="Resource_euaf1"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 1271.11
@@ -5600,7 +5633,7 @@ stream = ExtResource("362_1msso")
 text = "（尖叫）凯哥！凯哥——！"
 loudness = 0.9
 
-[sub_resource type="Resource" id="Resource_rybkn"]
+[sub_resource type="Resource" id="Resource_x1os5"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1277.11
@@ -5608,7 +5641,7 @@ duration = 1.52
 stream = ExtResource("363_5nvt5")
 text = "周凯……不……"
 
-[sub_resource type="Resource" id="Resource_5lcnj"]
+[sub_resource type="Resource" id="Resource_5fr54"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1279.03
@@ -5616,7 +5649,7 @@ duration = 2.56
 stream = ExtResource("364_5xgms")
 text = "都别靠近栏杆！风太大了。"
 
-[sub_resource type="Resource" id="Resource_uvboh"]
+[sub_resource type="Resource" id="Resource_rv6dd"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1281.99
@@ -5624,7 +5657,7 @@ duration = 3.6
 stream = ExtResource("365_biftf")
 text = "刘师傅，你上来的时候，天台上还有别人吗？"
 
-[sub_resource type="Resource" id="Resource_ytlyw"]
+[sub_resource type="Resource" id="Resource_tghv5"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1285.99
@@ -5632,7 +5665,7 @@ duration = 10.32
 stream = ExtResource("366_g4i7b")
 text = "没、没看见人。我在值班室听见一声叫，就往上跑，楼梯上……楼梯上好像有人往下走，黑乎乎的，没看清。"
 
-[sub_resource type="Resource" id="Resource_0dnox"]
+[sub_resource type="Resource" id="Resource_yaqv1"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1296.71
@@ -5640,7 +5673,7 @@ duration = 2.08
 stream = ExtResource("367_vyde5")
 text = "往下走？穿什么衣服？"
 
-[sub_resource type="Resource" id="Resource_euaf1"]
+[sub_resource type="Resource" id="Resource_qbvq2"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1299.19
@@ -5648,7 +5681,7 @@ duration = 2.52
 stream = ExtResource("368_mdnup")
 text = "西装……好像是西装。"
 
-[sub_resource type="Resource" id="Resource_x1os5"]
+[sub_resource type="Resource" id="Resource_pgq22"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1302.11
@@ -5656,7 +5689,7 @@ duration = 4.48
 stream = ExtResource("369_1ddmw")
 text = "栏杆这儿有拖拽的痕迹。鞋印两双，一双是皮鞋。"
 
-[sub_resource type="Resource" id="Resource_5fr54"]
+[sub_resource type="Resource" id="Resource_go265"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1306.99
@@ -5664,7 +5697,7 @@ duration = 5.68
 stream = ExtResource("370_alb02")
 text = "他刚才还跟我说，要在节目里说出真相……他不会自己跳下去的。"
 
-[sub_resource type="Resource" id="Resource_rv6dd"]
+[sub_resource type="Resource" id="Resource_s6254"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 1313.07
@@ -5672,7 +5705,7 @@ duration = 8.4
 stream = ExtResource("371_cq8in")
 text = "（哭）是我……是我把阿默的电话接进来的……要不是我……"
 
-[sub_resource type="Resource" id="Resource_tghv5"]
+[sub_resource type="Resource" id="Resource_mh28l"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1321.87
@@ -5680,7 +5713,7 @@ duration = 1.76
 stream = ExtResource("372_3ackb")
 text = "唐果，你说什么？"
 
-[sub_resource type="Resource" id="Resource_yaqv1"]
+[sub_resource type="Resource" id="Resource_t0efv"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 1324.03
@@ -5688,7 +5721,7 @@ duration = 5.0
 stream = ExtResource("373_3nd40")
 text = "是潘师傅……潘师傅让我接的。阿默就是潘师傅。"
 
-[sub_resource type="Resource" id="Resource_qbvq2"]
+[sub_resource type="Resource" id="Resource_na3hj"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1336.008
@@ -5696,7 +5729,7 @@ duration = 1.32
 stream = ExtResource("374_dlswo")
 text = "是我。"
 
-[sub_resource type="Resource" id="Resource_pgq22"]
+[sub_resource type="Resource" id="Resource_ckg5d"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1337.728
@@ -5704,7 +5737,7 @@ duration = 0.64
 stream = ExtResource("375_saibq")
 text = "潘叔……"
 
-[sub_resource type="Resource" id="Resource_go265"]
+[sub_resource type="Resource" id="Resource_l20nr"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1338.768
@@ -5712,7 +5745,7 @@ duration = 1.72
 stream = ExtResource("376_k1fu7")
 text = "林夕，周凯他……"
 
-[sub_resource type="Resource" id="Resource_s6254"]
+[sub_resource type="Resource" id="Resource_1vd55"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1340.888
@@ -5720,7 +5753,7 @@ duration = 1.28
 stream = ExtResource("377_mn11w")
 text = "下去了。"
 
-[sub_resource type="Resource" id="Resource_mh28l"]
+[sub_resource type="Resource" id="Resource_kq3hr"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1342.568
@@ -5728,7 +5761,7 @@ duration = 2.6
 stream = ExtResource("378_r8e0p")
 text = "（长叹）我来晚了。我去唱片库取带子了。"
 
-[sub_resource type="Resource" id="Resource_t0efv"]
+[sub_resource type="Resource" id="Resource_0ubdc"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1345.568
@@ -5736,7 +5769,7 @@ duration = 2.28
 stream = ExtResource("379_aa7du")
 text = "带子在这儿。叶青的带子。"
 
-[sub_resource type="Resource" id="Resource_na3hj"]
+[sub_resource type="Resource" id="Resource_rj18p"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1355.009
@@ -5744,7 +5777,7 @@ duration = 3.88
 stream = ExtResource("380_72lm6")
 text = "怎么回事？我在办公室听见喊声……周凯呢？"
 
-[sub_resource type="Resource" id="Resource_ckg5d"]
+[sub_resource type="Resource" id="Resource_onqbd"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1359.289
@@ -5752,7 +5785,7 @@ duration = 2.32
 stream = ExtResource("381_i38ud")
 text = "台长，周导他……掉下去了。"
 
-[sub_resource type="Resource" id="Resource_l20nr"]
+[sub_resource type="Resource" id="Resource_crgrq"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1362.009
@@ -5760,7 +5793,7 @@ duration = 5.0
 stream = ExtResource("382_4atfi")
 text = "（震惊）什么？！这个周凯……喝了那么多，我早说过他……"
 
-[sub_resource type="Resource" id="Resource_1vd55"]
+[sub_resource type="Resource" id="Resource_prud8"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1367.409
@@ -5768,7 +5801,7 @@ duration = 2.0
 stream = ExtResource("383_56fw6")
 text = "台长，您刚才在哪？"
 
-[sub_resource type="Resource" id="Resource_kq3hr"]
+[sub_resource type="Resource" id="Resource_ht3ym"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1369.809
@@ -5776,7 +5809,7 @@ duration = 3.76
 stream = ExtResource("384_cvlbd")
 text = "我一直在办公室，给市里打电话，报台风灾情。"
 
-[sub_resource type="Resource" id="Resource_0ubdc"]
+[sub_resource type="Resource" id="Resource_jo55m"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1373.969
@@ -5784,7 +5817,7 @@ duration = 6.48
 stream = ExtResource("385_rphf3")
 text = "台长，十一点以后，台风把外线全刮断了。我守着总机，一个电话都没打出去过。"
 
-[sub_resource type="Resource" id="Resource_rj18p"]
+[sub_resource type="Resource" id="Resource_qkwbl"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1380.849
@@ -5792,7 +5825,7 @@ duration = 3.12
 stream = ExtResource("386_jo5uh")
 text = "……我、我是说，我一直在打，打不通。"
 
-[sub_resource type="Resource" id="Resource_onqbd"]
+[sub_resource type="Resource" id="Resource_jyec0"]
 script = ExtResource("11_8teb6")
 speaker = &"E"
 start = 1384.369
@@ -5800,7 +5833,7 @@ duration = 2.52
 stream = ExtResource("387_3ysw4")
 text = "台长……你的肩膀是湿的。"
 
-[sub_resource type="Resource" id="Resource_crgrq"]
+[sub_resource type="Resource" id="Resource_d8kic"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1387.289
@@ -5808,7 +5841,7 @@ duration = 2.24
 stream = ExtResource("388_687wy")
 text = "办公室里也下雨吗，台长？"
 
-[sub_resource type="Resource" id="Resource_prud8"]
+[sub_resource type="Resource" id="Resource_rxydr"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1389.929
@@ -5816,7 +5849,7 @@ duration = 2.24
 stream = ExtResource("389_ppjsk")
 text = "我……我刚才去楼梯口看了看……"
 
-[sub_resource type="Resource" id="Resource_ht3ym"]
+[sub_resource type="Resource" id="Resource_had34"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1392.569
@@ -5824,7 +5857,7 @@ duration = 4.2
 stream = ExtResource("390_b1wiu")
 text = "台长！我在楼梯上看见的，穿西装往下走的人……"
 
-[sub_resource type="Resource" id="Resource_jo55m"]
+[sub_resource type="Resource" id="Resource_hpnf1"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1397.169
@@ -5832,7 +5865,7 @@ duration = 4.96
 stream = ExtResource("391_o7vmw")
 text = "大刘！你想清楚再说话！你当年在警察面前，是怎么说的？"
 
-[sub_resource type="Resource" id="Resource_qkwbl"]
+[sub_resource type="Resource" id="Resource_ex687"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1402.529
@@ -5840,7 +5873,7 @@ duration = 6.88
 stream = ExtResource("392_dfiv5")
 text = "（发抖）当年……当年您让我说，我什么都没看见。"
 
-[sub_resource type="Resource" id="Resource_jyec0"]
+[sub_resource type="Resource" id="Resource_8u8qq"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1409.809
@@ -5848,7 +5881,7 @@ duration = 5.8
 stream = ExtResource("393_1gtia")
 text = "可我看见了。我看见周导，也看见您。您那天的西装，也是湿的。"
 
-[sub_resource type="Resource" id="Resource_d8kic"]
+[sub_resource type="Resource" id="Resource_283wp"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1416.009
@@ -5856,7 +5889,7 @@ duration = 5.6
 stream = ExtResource("394_uk1n3")
 text = "你们……你们一个个都疯了！一个闹鬼的节目，把你们都闹疯了！"
 
-[sub_resource type="Resource" id="Resource_rxydr"]
+[sub_resource type="Resource" id="Resource_4j1q1"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1422.009
@@ -5864,7 +5897,7 @@ duration = 4.96
 stream = ExtResource("395_703uy")
 text = "台长，带子里是您的声音。“二十万，渔村那篇稿子，压下去。”"
 
-[sub_resource type="Resource" id="Resource_had34"]
+[sub_resource type="Resource" id="Resource_01emv"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1427.369
@@ -5872,7 +5905,7 @@ duration = 3.72
 stream = ExtResource("396_wcwmq")
 text = "那盘带子……那天晚上，我搜遍了她的雨衣……"
 
-[sub_resource type="Resource" id="Resource_hpnf1"]
+[sub_resource type="Resource" id="Resource_h2lei"]
 script = ExtResource("11_8teb6")
 speaker = &"G"
 start = 1431.489
@@ -5880,7 +5913,7 @@ duration = 1.4
 stream = ExtResource("397_vlsbl")
 text = "您刚才说什么？"
 
-[sub_resource type="Resource" id="Resource_ex687"]
+[sub_resource type="Resource" id="Resource_21tu6"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1435.289
@@ -5888,7 +5921,7 @@ duration = 1.76
 stream = ExtResource("398_trhgm")
 text = "潘叔，带子给我。"
 
-[sub_resource type="Resource" id="Resource_8u8qq"]
+[sub_resource type="Resource" id="Resource_wnm7g"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1437.449
@@ -5896,7 +5929,7 @@ duration = 1.92
 stream = ExtResource("399_qovju")
 text = "你要怎么做？"
 
-[sub_resource type="Resource" id="Resource_283wp"]
+[sub_resource type="Resource" id="Resource_tkj8b"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1439.769
@@ -5904,7 +5937,7 @@ duration = 4.4
 stream = ExtResource("400_8dfdx")
 text = "叶青姐教我的第一件事：话筒前面，不要撒谎。"
 
-[sub_resource type="Resource" id="Resource_4j1q1"]
+[sub_resource type="Resource" id="Resource_xeacy"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1444.569
@@ -5912,7 +5945,7 @@ duration = 3.8
 stream = ExtResource("401_4istx")
 text = "我回直播间。最后一首歌，放它。"
 
-[sub_resource type="Resource" id="Resource_01emv"]
+[sub_resource type="Resource" id="Resource_8eosv"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1448.769
@@ -5920,7 +5953,7 @@ duration = 2.56
 stream = ExtResource("402_3o0ho")
 text = "我跟你下去，机房我来开。"
 
-[sub_resource type="Resource" id="Resource_h2lei"]
+[sub_resource type="Resource" id="Resource_vo17r"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1451.729
@@ -5928,7 +5961,7 @@ duration = 4.4
 stream = ExtResource("403_5kffy")
 text = "台长，您……就在这儿，跟我一块儿等警察吧。"
 
-[sub_resource type="Resource" id="Resource_21tu6"]
+[sub_resource type="Resource" id="Resource_pwj5e"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1456.529
@@ -5936,7 +5969,7 @@ duration = 1.76
 stream = ExtResource("404_s5gcy")
 text = "大刘，你跟了我十二年……"
 
-[sub_resource type="Resource" id="Resource_wnm7g"]
+[sub_resource type="Resource" id="Resource_vtm7m"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1458.689
@@ -5944,7 +5977,7 @@ duration = 5.16
 stream = ExtResource("405_df2e1")
 text = "十二年，我替您瞒了五年。不瞒了。"
 
-[sub_resource type="Resource" id="Resource_tkj8b"]
+[sub_resource type="Resource" id="Resource_5m4qt"]
 script = ExtResource("11_8teb6")
 speaker = &"D"
 start = 1464.249
@@ -5953,7 +5986,7 @@ stream = ExtResource("406_c5x5t")
 text = "（低声）林夕，带子装好了，随时可以放。"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_xeacy"]
+[sub_resource type="Resource" id="Resource_gpvhj"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1467.889
@@ -5961,7 +5994,7 @@ duration = 4.6
 stream = ExtResource("407_pxwol")
 text = "各位听众，我是林夕。对不起，刚才节目中断了。"
 
-[sub_resource type="Resource" id="Resource_8eosv"]
+[sub_resource type="Resource" id="Resource_lyb7l"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1472.889
@@ -5969,7 +6002,7 @@ duration = 8.52
 stream = ExtResource("408_wpouu")
 text = "今晚，我们的导播周凯，从这栋楼的天台上坠落。五年前，叶青老师也是从那里坠落的。"
 
-[sub_resource type="Resource" id="Resource_vo17r"]
+[sub_resource type="Resource" id="Resource_ugthw"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1481.809
@@ -5977,7 +6010,7 @@ duration = 7.4
 stream = ExtResource("409_j4tpo")
 text = "接下来这段录音，是叶青老师五年前录下的。她没能把它放出来。今晚，我替她放。"
 
-[sub_resource type="Resource" id="Resource_pwj5e"]
+[sub_resource type="Resource" id="Resource_n8gqu"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1489.609
@@ -5985,7 +6018,7 @@ duration = 1.44
 stream = ExtResource("410_3682g")
 text = "（停顿）……潘叔，放吧。"
 
-[sub_resource type="Resource" id="Resource_vtm7m"]
+[sub_resource type="Resource" id="Resource_2kqdd"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1497.449
@@ -5994,7 +6027,7 @@ stream = ExtResource("411_3nnop")
 text = "（低声）我只是想拿回那盘带子……她不撒手……她就是不撒手……"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_5m4qt"]
+[sub_resource type="Resource" id="Resource_fmg1u"]
 script = ExtResource("11_8teb6")
 speaker = &"F"
 start = 1504.569
@@ -6002,7 +6035,7 @@ duration = 2.56
 stream = ExtResource("412_q6n18")
 text = "台长，下去吧。"
 
-[sub_resource type="Resource" id="Resource_gpvhj"]
+[sub_resource type="Resource" id="Resource_hscqp"]
 script = ExtResource("11_8teb6")
 speaker = &"A"
 start = 1507.529
@@ -6011,7 +6044,7 @@ stream = ExtResource("413_poor2")
 text = "（喃喃）二十万……就二十万……"
 loudness = 0.3
 
-[sub_resource type="Resource" id="Resource_lyb7l"]
+[sub_resource type="Resource" id="Resource_pd5ga"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1511.329
@@ -6019,7 +6052,7 @@ duration = 2.72
 stream = ExtResource("414_e4t2a")
 text = "这里是《夜半有声》，最后一期。"
 
-[sub_resource type="Resource" id="Resource_ugthw"]
+[sub_resource type="Resource" id="Resource_ne458"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1514.449
@@ -6027,7 +6060,7 @@ duration = 4.36
 stream = ExtResource("415_si2dl")
 text = "谢谢叶青老师，谢谢周凯，谢谢每一个没睡的人。"
 
-[sub_resource type="Resource" id="Resource_n8gqu"]
+[sub_resource type="Resource" id="Resource_7ilyr"]
 script = ExtResource("11_8teb6")
 speaker = &"B"
 start = 1519.209
@@ -6045,12 +6078,13 @@ description = "1996年夏，台风“海葵”登陆海城。午夜十二点，�
 duration = 1530.0
 map_scene = ExtResource("3_w0kty")
 characters = Array[ExtResource("1_1pl4x")]([SubResource("Resource_ydb6s"), SubResource("Resource_xdlvv"), SubResource("Resource_jd5aa"), SubResource("Resource_82ixj"), SubResource("Resource_7ednx"), SubResource("Resource_0htev"), SubResource("Resource_prpmr")])
-voice_lines = Array[ExtResource("11_8teb6")]([SubResource("Resource_yr20t"), SubResource("Resource_kvuth"), SubResource("Resource_07nwc"), SubResource("Resource_g253b"), SubResource("Resource_kpndf"), SubResource("Resource_p6d2h"), SubResource("Resource_vbxia"), SubResource("Resource_o2kon"), SubResource("Resource_ysm6n"), SubResource("Resource_55yof"), SubResource("Resource_fsg85"), SubResource("Resource_sfg06"), SubResource("Resource_harm6"), SubResource("Resource_rb4ec"), SubResource("Resource_sv8wj"), SubResource("Resource_f4018"), SubResource("Resource_dku3x"), SubResource("Resource_0cbil"), SubResource("Resource_1pldq"), SubResource("Resource_rupoa"), SubResource("Resource_4rg3m"), SubResource("Resource_w6r4m"), SubResource("Resource_d04fc"), SubResource("Resource_gksji"), SubResource("Resource_dws3n"), SubResource("Resource_c40tk"), SubResource("Resource_qrybf"), SubResource("Resource_wt1kj"), SubResource("Resource_vkhot"), SubResource("Resource_w65qd"), SubResource("Resource_1700f"), SubResource("Resource_0o320"), SubResource("Resource_b4w7d"), SubResource("Resource_kkjxg"), SubResource("Resource_ehgqt"), SubResource("Resource_h1olu"), SubResource("Resource_onaek"), SubResource("Resource_mvo0t"), SubResource("Resource_jl2ic"), SubResource("Resource_c2kwt"), SubResource("Resource_ajf5a"), SubResource("Resource_h6hxe"), SubResource("Resource_busp3"), SubResource("Resource_plj4k"), SubResource("Resource_70w5p"), SubResource("Resource_5shiy"), SubResource("Resource_begl3"), SubResource("Resource_exwu3"), SubResource("Resource_1v47s"), SubResource("Resource_et1ar"), SubResource("Resource_tbuy3"), SubResource("Resource_4dqo3"), SubResource("Resource_13jqh"), SubResource("Resource_iqdvq"), SubResource("Resource_ywygl"), SubResource("Resource_lo0b3"), SubResource("Resource_l3kh2"), SubResource("Resource_ryind"), SubResource("Resource_8l4h2"), SubResource("Resource_cahjo"), SubResource("Resource_agykb"), SubResource("Resource_yw53e"), SubResource("Resource_pi3b4"), SubResource("Resource_1kvyp"), SubResource("Resource_h8apy"), SubResource("Resource_0ims6"), SubResource("Resource_6kf10"), SubResource("Resource_dvg62"), SubResource("Resource_l2mou"), SubResource("Resource_e40d6"), SubResource("Resource_jhjfj"), SubResource("Resource_2lc3l"), SubResource("Resource_731wx"), SubResource("Resource_i3php"), SubResource("Resource_uq6dk"), SubResource("Resource_5vn71"), SubResource("Resource_e2g5f"), SubResource("Resource_05dek"), SubResource("Resource_6yfqe"), SubResource("Resource_qlbb2"), SubResource("Resource_2qfan"), SubResource("Resource_qx7is"), SubResource("Resource_uvfuf"), SubResource("Resource_kpbv4"), SubResource("Resource_5cdpl"), SubResource("Resource_rkoo1"), SubResource("Resource_4w4na"), SubResource("Resource_umckj"), SubResource("Resource_tjn7p"), SubResource("Resource_pa44n"), SubResource("Resource_shqvw"), SubResource("Resource_1sks0"), SubResource("Resource_p1rqc"), SubResource("Resource_ylvpc"), SubResource("Resource_kmhyc"), SubResource("Resource_3vyfk"), SubResource("Resource_7l5el"), SubResource("Resource_sgffb"), SubResource("Resource_dreoh"), SubResource("Resource_mwdm0"), SubResource("Resource_ao1na"), SubResource("Resource_adm7y"), SubResource("Resource_vbule"), SubResource("Resource_keqn2"), SubResource("Resource_h145k"), SubResource("Resource_5wj1v"), SubResource("Resource_fddsi"), SubResource("Resource_6mb1v"), SubResource("Resource_6f6xf"), SubResource("Resource_n1g7d"), SubResource("Resource_7w72q"), SubResource("Resource_f7d5t"), SubResource("Resource_78shb"), SubResource("Resource_lfuvt"), SubResource("Resource_qsgdd"), SubResource("Resource_kjdde"), SubResource("Resource_4ukh4"), SubResource("Resource_bv3ys"), SubResource("Resource_4vc68"), SubResource("Resource_ntq2u"), SubResource("Resource_4pxg4"), SubResource("Resource_j8ptq"), SubResource("Resource_navst"), SubResource("Resource_k01pn"), SubResource("Resource_bqdyv"), SubResource("Resource_nghif"), SubResource("Resource_u0q3w"), SubResource("Resource_usi1q"), SubResource("Resource_1atbn"), SubResource("Resource_0hdut"), SubResource("Resource_xfu56"), SubResource("Resource_5b0bu"), SubResource("Resource_mnt2g"), SubResource("Resource_4nrfb"), SubResource("Resource_offe5"), SubResource("Resource_ewuq6"), SubResource("Resource_pwpkm"), SubResource("Resource_j4j60"), SubResource("Resource_baync"), SubResource("Resource_f1jlk"), SubResource("Resource_afwro"), SubResource("Resource_whrgt"), SubResource("Resource_y3mud"), SubResource("Resource_c6uwx"), SubResource("Resource_mfwb0"), SubResource("Resource_1cqc1"), SubResource("Resource_6ne7o"), SubResource("Resource_fan61"), SubResource("Resource_ykn1k"), SubResource("Resource_gvyhg"), SubResource("Resource_82f7j"), SubResource("Resource_envqj"), SubResource("Resource_vw0q8"), SubResource("Resource_dsi33"), SubResource("Resource_0vcor"), SubResource("Resource_spy8c"), SubResource("Resource_a0ont"), SubResource("Resource_luejg"), SubResource("Resource_465oh"), SubResource("Resource_cktqy"), SubResource("Resource_e65ya"), SubResource("Resource_6glwq"), SubResource("Resource_1y4vj"), SubResource("Resource_sm0d8"), SubResource("Resource_aqbuq"), SubResource("Resource_sulbl"), SubResource("Resource_mguer"), SubResource("Resource_7wvtp"), SubResource("Resource_8snhk"), SubResource("Resource_jykb4"), SubResource("Resource_2geg1"), SubResource("Resource_rjago"), SubResource("Resource_bhre5"), SubResource("Resource_umrnk"), SubResource("Resource_o3wl6"), SubResource("Resource_h6sio"), SubResource("Resource_kl3a7"), SubResource("Resource_vqi23"), SubResource("Resource_8gq4c"), SubResource("Resource_4wa6a"), SubResource("Resource_lpmxi"), SubResource("Resource_6ypp2"), SubResource("Resource_1suhq"), SubResource("Resource_bq5a2"), SubResource("Resource_tgrd4"), SubResource("Resource_s220h"), SubResource("Resource_j2ufo"), SubResource("Resource_wwap4"), SubResource("Resource_fvvfx"), SubResource("Resource_qscet"), SubResource("Resource_sss63"), SubResource("Resource_cmq2f"), SubResource("Resource_6q8nl"), SubResource("Resource_jmiaf"), SubResource("Resource_smuew"), SubResource("Resource_celgt"), SubResource("Resource_6aeqv"), SubResource("Resource_fl1xi"), SubResource("Resource_hsnh8"), SubResource("Resource_22vgn"), SubResource("Resource_ks5jv"), SubResource("Resource_mjcvo"), SubResource("Resource_vcadv"), SubResource("Resource_1hvuc"), SubResource("Resource_oc0o7"), SubResource("Resource_qgyf1"), SubResource("Resource_qi4ds"), SubResource("Resource_64ong"), SubResource("Resource_vmf8s"), SubResource("Resource_015eh"), SubResource("Resource_wnpq7"), SubResource("Resource_upm4p"), SubResource("Resource_8dbuf"), SubResource("Resource_a2j1v"), SubResource("Resource_2m0tr"), SubResource("Resource_wp2ud"), SubResource("Resource_1ncbq"), SubResource("Resource_rkib2"), SubResource("Resource_pvo3x"), SubResource("Resource_gbnm7"), SubResource("Resource_pfdp7"), SubResource("Resource_wjxja"), SubResource("Resource_hdfaf"), SubResource("Resource_jhlsp"), SubResource("Resource_vdvs1"), SubResource("Resource_a6qy6"), SubResource("Resource_ah8a4"), SubResource("Resource_psy84"), SubResource("Resource_7ffpg"), SubResource("Resource_6itf5"), SubResource("Resource_wj02w"), SubResource("Resource_axp1f"), SubResource("Resource_rqfkp"), SubResource("Resource_x5myc"), SubResource("Resource_cu68u"), SubResource("Resource_bhh0s"), SubResource("Resource_ady6n"), SubResource("Resource_66876"), SubResource("Resource_p7qi4"), SubResource("Resource_2lk02"), SubResource("Resource_46wf4"), SubResource("Resource_cgwcm"), SubResource("Resource_6qahk"), SubResource("Resource_5f4l3"), SubResource("Resource_oj71b"), SubResource("Resource_0k64h"), SubResource("Resource_5ur8j"), SubResource("Resource_qgefy"), SubResource("Resource_wo8lq"), SubResource("Resource_gktia"), SubResource("Resource_feuwe"), SubResource("Resource_n3t6k"), SubResource("Resource_13krw"), SubResource("Resource_dlk6o"), SubResource("Resource_xqlav"), SubResource("Resource_mnxkq"), SubResource("Resource_m3was"), SubResource("Resource_v18yr"), SubResource("Resource_3qvsg"), SubResource("Resource_xixv2"), SubResource("Resource_a37fb"), SubResource("Resource_3njag"), SubResource("Resource_hhryl"), SubResource("Resource_m33ik"), SubResource("Resource_q5nmc"), SubResource("Resource_0ut5n"), SubResource("Resource_wb2xx"), SubResource("Resource_wlsvd"), SubResource("Resource_dtm8t"), SubResource("Resource_qevcf"), SubResource("Resource_oybmu"), SubResource("Resource_spx06"), SubResource("Resource_eglw8"), SubResource("Resource_day5q"), SubResource("Resource_gmfmm"), SubResource("Resource_osg3l"), SubResource("Resource_g72fv"), SubResource("Resource_1pv1b"), SubResource("Resource_d3sfr"), SubResource("Resource_wrg5o"), SubResource("Resource_xd6ny"), SubResource("Resource_ydgmf"), SubResource("Resource_fgcks"), SubResource("Resource_6g2v1"), SubResource("Resource_qo5q2"), SubResource("Resource_rxote"), SubResource("Resource_rwkgs"), SubResource("Resource_tko36"), SubResource("Resource_moi8w"), SubResource("Resource_ovukj"), SubResource("Resource_v5qrh"), SubResource("Resource_jvxck"), SubResource("Resource_w8wj8"), SubResource("Resource_rj5fi"), SubResource("Resource_s3soo"), SubResource("Resource_18ts6"), SubResource("Resource_rbuaa"), SubResource("Resource_3go5u"), SubResource("Resource_63qoq"), SubResource("Resource_37c4l"), SubResource("Resource_lskdq"), SubResource("Resource_067m0"), SubResource("Resource_y4omn"), SubResource("Resource_8171k"), SubResource("Resource_i10h7"), SubResource("Resource_yevi8"), SubResource("Resource_tduvx"), SubResource("Resource_2qatg"), SubResource("Resource_8efbo"), SubResource("Resource_r1eqt"), SubResource("Resource_ia78w"), SubResource("Resource_mlt57"), SubResource("Resource_seaky"), SubResource("Resource_nl4u0"), SubResource("Resource_marrt"), SubResource("Resource_qmtb7"), SubResource("Resource_xgsfr"), SubResource("Resource_bdhn6"), SubResource("Resource_xqsn4"), SubResource("Resource_uqms6"), SubResource("Resource_djb3u"), SubResource("Resource_g4vei"), SubResource("Resource_wtc7k"), SubResource("Resource_hae63"), SubResource("Resource_sffl7"), SubResource("Resource_08ctu"), SubResource("Resource_ycyw1"), SubResource("Resource_b2hp7"), SubResource("Resource_w2tuj"), SubResource("Resource_cfdeb"), SubResource("Resource_syldj"), SubResource("Resource_twgjy"), SubResource("Resource_g8374"), SubResource("Resource_a8lwu"), SubResource("Resource_p1lye"), SubResource("Resource_r7xaq"), SubResource("Resource_8g01c"), SubResource("Resource_yhu68"), SubResource("Resource_hr860"), SubResource("Resource_2jvhf"), SubResource("Resource_ppf0v"), SubResource("Resource_ndne0"), SubResource("Resource_4b0ox"), SubResource("Resource_53b8i"), SubResource("Resource_2ywib"), SubResource("Resource_xqgi8"), SubResource("Resource_3vclg"), SubResource("Resource_banku"), SubResource("Resource_m1urr"), SubResource("Resource_qt3db"), SubResource("Resource_b2lly"), SubResource("Resource_wxfit"), SubResource("Resource_rybkn"), SubResource("Resource_5lcnj"), SubResource("Resource_uvboh"), SubResource("Resource_ytlyw"), SubResource("Resource_0dnox"), SubResource("Resource_euaf1"), SubResource("Resource_x1os5"), SubResource("Resource_5fr54"), SubResource("Resource_rv6dd"), SubResource("Resource_tghv5"), SubResource("Resource_yaqv1"), SubResource("Resource_qbvq2"), SubResource("Resource_pgq22"), SubResource("Resource_go265"), SubResource("Resource_s6254"), SubResource("Resource_mh28l"), SubResource("Resource_t0efv"), SubResource("Resource_na3hj"), SubResource("Resource_ckg5d"), SubResource("Resource_l20nr"), SubResource("Resource_1vd55"), SubResource("Resource_kq3hr"), SubResource("Resource_0ubdc"), SubResource("Resource_rj18p"), SubResource("Resource_onqbd"), SubResource("Resource_crgrq"), SubResource("Resource_prud8"), SubResource("Resource_ht3ym"), SubResource("Resource_jo55m"), SubResource("Resource_qkwbl"), SubResource("Resource_jyec0"), SubResource("Resource_d8kic"), SubResource("Resource_rxydr"), SubResource("Resource_had34"), SubResource("Resource_hpnf1"), SubResource("Resource_ex687"), SubResource("Resource_8u8qq"), SubResource("Resource_283wp"), SubResource("Resource_4j1q1"), SubResource("Resource_01emv"), SubResource("Resource_h2lei"), SubResource("Resource_21tu6"), SubResource("Resource_wnm7g"), SubResource("Resource_tkj8b"), SubResource("Resource_xeacy"), SubResource("Resource_8eosv"), SubResource("Resource_vo17r"), SubResource("Resource_pwj5e"), SubResource("Resource_vtm7m"), SubResource("Resource_5m4qt"), SubResource("Resource_gpvhj"), SubResource("Resource_lyb7l"), SubResource("Resource_ugthw"), SubResource("Resource_n8gqu")])
-sfx_events = Array[ExtResource("6_y6dhm")]([SubResource("Resource_3tlvu"), SubResource("Resource_2whti"), SubResource("Resource_w7cum"), SubResource("Resource_qac11"), SubResource("Resource_vfv10"), SubResource("Resource_co8db")])
+voice_lines = Array[ExtResource("11_8teb6")]([SubResource("Resource_vbxia"), SubResource("Resource_o2kon"), SubResource("Resource_ysm6n"), SubResource("Resource_55yof"), SubResource("Resource_fsg85"), SubResource("Resource_sfg06"), SubResource("Resource_harm6"), SubResource("Resource_rb4ec"), SubResource("Resource_sv8wj"), SubResource("Resource_f4018"), SubResource("Resource_dku3x"), SubResource("Resource_0cbil"), SubResource("Resource_1pldq"), SubResource("Resource_rupoa"), SubResource("Resource_4rg3m"), SubResource("Resource_w6r4m"), SubResource("Resource_d04fc"), SubResource("Resource_gksji"), SubResource("Resource_dws3n"), SubResource("Resource_c40tk"), SubResource("Resource_qrybf"), SubResource("Resource_wt1kj"), SubResource("Resource_vkhot"), SubResource("Resource_w65qd"), SubResource("Resource_1700f"), SubResource("Resource_0o320"), SubResource("Resource_b4w7d"), SubResource("Resource_kkjxg"), SubResource("Resource_ehgqt"), SubResource("Resource_h1olu"), SubResource("Resource_onaek"), SubResource("Resource_mvo0t"), SubResource("Resource_jl2ic"), SubResource("Resource_c2kwt"), SubResource("Resource_ajf5a"), SubResource("Resource_h6hxe"), SubResource("Resource_busp3"), SubResource("Resource_plj4k"), SubResource("Resource_70w5p"), SubResource("Resource_5shiy"), SubResource("Resource_begl3"), SubResource("Resource_exwu3"), SubResource("Resource_1v47s"), SubResource("Resource_et1ar"), SubResource("Resource_tbuy3"), SubResource("Resource_4dqo3"), SubResource("Resource_13jqh"), SubResource("Resource_iqdvq"), SubResource("Resource_ywygl"), SubResource("Resource_lo0b3"), SubResource("Resource_l3kh2"), SubResource("Resource_ryind"), SubResource("Resource_8l4h2"), SubResource("Resource_cahjo"), SubResource("Resource_agykb"), SubResource("Resource_yw53e"), SubResource("Resource_pi3b4"), SubResource("Resource_1kvyp"), SubResource("Resource_h8apy"), SubResource("Resource_0ims6"), SubResource("Resource_6kf10"), SubResource("Resource_dvg62"), SubResource("Resource_l2mou"), SubResource("Resource_e40d6"), SubResource("Resource_jhjfj"), SubResource("Resource_2lc3l"), SubResource("Resource_731wx"), SubResource("Resource_i3php"), SubResource("Resource_uq6dk"), SubResource("Resource_5vn71"), SubResource("Resource_e2g5f"), SubResource("Resource_05dek"), SubResource("Resource_6yfqe"), SubResource("Resource_qlbb2"), SubResource("Resource_2qfan"), SubResource("Resource_qx7is"), SubResource("Resource_uvfuf"), SubResource("Resource_kpbv4"), SubResource("Resource_5cdpl"), SubResource("Resource_rkoo1"), SubResource("Resource_4w4na"), SubResource("Resource_umckj"), SubResource("Resource_tjn7p"), SubResource("Resource_pa44n"), SubResource("Resource_shqvw"), SubResource("Resource_1sks0"), SubResource("Resource_p1rqc"), SubResource("Resource_ylvpc"), SubResource("Resource_kmhyc"), SubResource("Resource_3vyfk"), SubResource("Resource_7l5el"), SubResource("Resource_sgffb"), SubResource("Resource_dreoh"), SubResource("Resource_mwdm0"), SubResource("Resource_ao1na"), SubResource("Resource_adm7y"), SubResource("Resource_vbule"), SubResource("Resource_keqn2"), SubResource("Resource_h145k"), SubResource("Resource_5wj1v"), SubResource("Resource_fddsi"), SubResource("Resource_6mb1v"), SubResource("Resource_6f6xf"), SubResource("Resource_n1g7d"), SubResource("Resource_7w72q"), SubResource("Resource_f7d5t"), SubResource("Resource_78shb"), SubResource("Resource_lfuvt"), SubResource("Resource_qsgdd"), SubResource("Resource_kjdde"), SubResource("Resource_4ukh4"), SubResource("Resource_bv3ys"), SubResource("Resource_4vc68"), SubResource("Resource_ntq2u"), SubResource("Resource_4pxg4"), SubResource("Resource_j8ptq"), SubResource("Resource_navst"), SubResource("Resource_k01pn"), SubResource("Resource_bqdyv"), SubResource("Resource_nghif"), SubResource("Resource_u0q3w"), SubResource("Resource_usi1q"), SubResource("Resource_1atbn"), SubResource("Resource_0hdut"), SubResource("Resource_xfu56"), SubResource("Resource_5b0bu"), SubResource("Resource_mnt2g"), SubResource("Resource_4nrfb"), SubResource("Resource_offe5"), SubResource("Resource_ewuq6"), SubResource("Resource_pwpkm"), SubResource("Resource_j4j60"), SubResource("Resource_baync"), SubResource("Resource_f1jlk"), SubResource("Resource_afwro"), SubResource("Resource_whrgt"), SubResource("Resource_y3mud"), SubResource("Resource_c6uwx"), SubResource("Resource_mfwb0"), SubResource("Resource_1cqc1"), SubResource("Resource_6ne7o"), SubResource("Resource_fan61"), SubResource("Resource_ykn1k"), SubResource("Resource_gvyhg"), SubResource("Resource_82f7j"), SubResource("Resource_envqj"), SubResource("Resource_vw0q8"), SubResource("Resource_dsi33"), SubResource("Resource_0vcor"), SubResource("Resource_spy8c"), SubResource("Resource_a0ont"), SubResource("Resource_luejg"), SubResource("Resource_465oh"), SubResource("Resource_cktqy"), SubResource("Resource_e65ya"), SubResource("Resource_6glwq"), SubResource("Resource_1y4vj"), SubResource("Resource_sm0d8"), SubResource("Resource_aqbuq"), SubResource("Resource_sulbl"), SubResource("Resource_mguer"), SubResource("Resource_7wvtp"), SubResource("Resource_8snhk"), SubResource("Resource_jykb4"), SubResource("Resource_2geg1"), SubResource("Resource_rjago"), SubResource("Resource_bhre5"), SubResource("Resource_umrnk"), SubResource("Resource_o3wl6"), SubResource("Resource_h6sio"), SubResource("Resource_kl3a7"), SubResource("Resource_vqi23"), SubResource("Resource_8gq4c"), SubResource("Resource_4wa6a"), SubResource("Resource_lpmxi"), SubResource("Resource_6ypp2"), SubResource("Resource_1suhq"), SubResource("Resource_bq5a2"), SubResource("Resource_tgrd4"), SubResource("Resource_s220h"), SubResource("Resource_j2ufo"), SubResource("Resource_wwap4"), SubResource("Resource_fvvfx"), SubResource("Resource_qscet"), SubResource("Resource_sss63"), SubResource("Resource_cmq2f"), SubResource("Resource_6q8nl"), SubResource("Resource_jmiaf"), SubResource("Resource_smuew"), SubResource("Resource_celgt"), SubResource("Resource_6aeqv"), SubResource("Resource_fl1xi"), SubResource("Resource_hsnh8"), SubResource("Resource_22vgn"), SubResource("Resource_ks5jv"), SubResource("Resource_mjcvo"), SubResource("Resource_vcadv"), SubResource("Resource_1hvuc"), SubResource("Resource_oc0o7"), SubResource("Resource_qgyf1"), SubResource("Resource_qi4ds"), SubResource("Resource_64ong"), SubResource("Resource_vmf8s"), SubResource("Resource_015eh"), SubResource("Resource_wnpq7"), SubResource("Resource_upm4p"), SubResource("Resource_8dbuf"), SubResource("Resource_a2j1v"), SubResource("Resource_2m0tr"), SubResource("Resource_wp2ud"), SubResource("Resource_1ncbq"), SubResource("Resource_rkib2"), SubResource("Resource_pvo3x"), SubResource("Resource_gbnm7"), SubResource("Resource_pfdp7"), SubResource("Resource_wjxja"), SubResource("Resource_hdfaf"), SubResource("Resource_jhlsp"), SubResource("Resource_vdvs1"), SubResource("Resource_a6qy6"), SubResource("Resource_ah8a4"), SubResource("Resource_psy84"), SubResource("Resource_7ffpg"), SubResource("Resource_6itf5"), SubResource("Resource_wj02w"), SubResource("Resource_axp1f"), SubResource("Resource_rqfkp"), SubResource("Resource_x5myc"), SubResource("Resource_cu68u"), SubResource("Resource_bhh0s"), SubResource("Resource_ady6n"), SubResource("Resource_66876"), SubResource("Resource_p7qi4"), SubResource("Resource_2lk02"), SubResource("Resource_46wf4"), SubResource("Resource_cgwcm"), SubResource("Resource_6qahk"), SubResource("Resource_5f4l3"), SubResource("Resource_oj71b"), SubResource("Resource_0k64h"), SubResource("Resource_5ur8j"), SubResource("Resource_qgefy"), SubResource("Resource_wo8lq"), SubResource("Resource_gktia"), SubResource("Resource_feuwe"), SubResource("Resource_n3t6k"), SubResource("Resource_13krw"), SubResource("Resource_dlk6o"), SubResource("Resource_xqlav"), SubResource("Resource_mnxkq"), SubResource("Resource_m3was"), SubResource("Resource_v18yr"), SubResource("Resource_3qvsg"), SubResource("Resource_xixv2"), SubResource("Resource_a37fb"), SubResource("Resource_3njag"), SubResource("Resource_hhryl"), SubResource("Resource_m33ik"), SubResource("Resource_q5nmc"), SubResource("Resource_0ut5n"), SubResource("Resource_wb2xx"), SubResource("Resource_wlsvd"), SubResource("Resource_dtm8t"), SubResource("Resource_qevcf"), SubResource("Resource_oybmu"), SubResource("Resource_spx06"), SubResource("Resource_eglw8"), SubResource("Resource_day5q"), SubResource("Resource_gmfmm"), SubResource("Resource_osg3l"), SubResource("Resource_g72fv"), SubResource("Resource_1pv1b"), SubResource("Resource_d3sfr"), SubResource("Resource_wrg5o"), SubResource("Resource_xd6ny"), SubResource("Resource_ydgmf"), SubResource("Resource_fgcks"), SubResource("Resource_6g2v1"), SubResource("Resource_qo5q2"), SubResource("Resource_rxote"), SubResource("Resource_rwkgs"), SubResource("Resource_tko36"), SubResource("Resource_moi8w"), SubResource("Resource_ovukj"), SubResource("Resource_v5qrh"), SubResource("Resource_jvxck"), SubResource("Resource_w8wj8"), SubResource("Resource_rj5fi"), SubResource("Resource_s3soo"), SubResource("Resource_18ts6"), SubResource("Resource_rbuaa"), SubResource("Resource_3go5u"), SubResource("Resource_63qoq"), SubResource("Resource_37c4l"), SubResource("Resource_lskdq"), SubResource("Resource_067m0"), SubResource("Resource_y4omn"), SubResource("Resource_8171k"), SubResource("Resource_i10h7"), SubResource("Resource_yevi8"), SubResource("Resource_tduvx"), SubResource("Resource_2qatg"), SubResource("Resource_8efbo"), SubResource("Resource_r1eqt"), SubResource("Resource_ia78w"), SubResource("Resource_mlt57"), SubResource("Resource_seaky"), SubResource("Resource_nl4u0"), SubResource("Resource_marrt"), SubResource("Resource_qmtb7"), SubResource("Resource_xgsfr"), SubResource("Resource_bdhn6"), SubResource("Resource_xqsn4"), SubResource("Resource_uqms6"), SubResource("Resource_djb3u"), SubResource("Resource_g4vei"), SubResource("Resource_wtc7k"), SubResource("Resource_hae63"), SubResource("Resource_sffl7"), SubResource("Resource_08ctu"), SubResource("Resource_ycyw1"), SubResource("Resource_b2hp7"), SubResource("Resource_w2tuj"), SubResource("Resource_cfdeb"), SubResource("Resource_syldj"), SubResource("Resource_twgjy"), SubResource("Resource_g8374"), SubResource("Resource_a8lwu"), SubResource("Resource_p1lye"), SubResource("Resource_r7xaq"), SubResource("Resource_8g01c"), SubResource("Resource_yhu68"), SubResource("Resource_hr860"), SubResource("Resource_2jvhf"), SubResource("Resource_ppf0v"), SubResource("Resource_ndne0"), SubResource("Resource_4b0ox"), SubResource("Resource_53b8i"), SubResource("Resource_2ywib"), SubResource("Resource_xqgi8"), SubResource("Resource_3vclg"), SubResource("Resource_banku"), SubResource("Resource_m1urr"), SubResource("Resource_qt3db"), SubResource("Resource_b2lly"), SubResource("Resource_wxfit"), SubResource("Resource_rybkn"), SubResource("Resource_5lcnj"), SubResource("Resource_uvboh"), SubResource("Resource_ytlyw"), SubResource("Resource_0dnox"), SubResource("Resource_euaf1"), SubResource("Resource_x1os5"), SubResource("Resource_5fr54"), SubResource("Resource_rv6dd"), SubResource("Resource_tghv5"), SubResource("Resource_yaqv1"), SubResource("Resource_qbvq2"), SubResource("Resource_pgq22"), SubResource("Resource_go265"), SubResource("Resource_s6254"), SubResource("Resource_mh28l"), SubResource("Resource_t0efv"), SubResource("Resource_na3hj"), SubResource("Resource_ckg5d"), SubResource("Resource_l20nr"), SubResource("Resource_1vd55"), SubResource("Resource_kq3hr"), SubResource("Resource_0ubdc"), SubResource("Resource_rj18p"), SubResource("Resource_onqbd"), SubResource("Resource_crgrq"), SubResource("Resource_prud8"), SubResource("Resource_ht3ym"), SubResource("Resource_jo55m"), SubResource("Resource_qkwbl"), SubResource("Resource_jyec0"), SubResource("Resource_d8kic"), SubResource("Resource_rxydr"), SubResource("Resource_had34"), SubResource("Resource_hpnf1"), SubResource("Resource_ex687"), SubResource("Resource_8u8qq"), SubResource("Resource_283wp"), SubResource("Resource_4j1q1"), SubResource("Resource_01emv"), SubResource("Resource_h2lei"), SubResource("Resource_21tu6"), SubResource("Resource_wnm7g"), SubResource("Resource_tkj8b"), SubResource("Resource_xeacy"), SubResource("Resource_8eosv"), SubResource("Resource_vo17r"), SubResource("Resource_pwj5e"), SubResource("Resource_vtm7m"), SubResource("Resource_5m4qt"), SubResource("Resource_gpvhj"), SubResource("Resource_lyb7l"), SubResource("Resource_ugthw"), SubResource("Resource_n8gqu"), SubResource("Resource_2kqdd"), SubResource("Resource_fmg1u"), SubResource("Resource_hscqp"), SubResource("Resource_pd5ga"), SubResource("Resource_ne458"), SubResource("Resource_7ilyr")])
+sfx_events = Array[ExtResource("6_y6dhm")]([SubResource("Resource_3tlvu"), SubResource("Resource_2whti"), SubResource("Resource_w7cum"), SubResource("Resource_qac11"), SubResource("Resource_vfv10")])
 questions = Array[ExtResource("4_lus33")]([SubResource("Resource_gicda"), SubResource("Resource_4cx8q"), SubResource("Resource_5yoox"), SubResource("Resource_371i4"), SubResource("Resource_qo7by"), SubResource("Resource_22x4v")])
 truth = "五年前，叶青偷偷录下了台长邵国栋收受海城化工厂二十万元、压下渔村孩子患白血病报道的谈话。她打算在直播里播出这盘录音带。台风夜，邵国栋在天台上抢夺录音带，把她的手从栏杆上掰开。当时的男友、节目编辑周凯上天台时正好看见，邵国栋用导播的位子买下了他的沉默，叶青被定为“为情自杀”。
 录音带其实早已交给了录音师老潘。老潘把它藏在唱片库里叶青最喜欢的那张《淡淡幽情》的封套里，一藏就是五年。电台要合并，唱片库下周清空，老潘决定动手：他在天台水箱间接了一部旧电话，用自制的变声器化名“阿默”，每晚打进热线；实习生唐果负责把这通电话转进直播。
 “阿默”的故事让周凯崩溃了，他决定在最后一期节目里说出真相。邵国栋在机房发现了变声器，把周凯约上天台“先谈谈”，趁着台风把他推了下去，想伪装成“跟叶青一样，为情所困”。
 邵国栋声称自己一直在办公室给市里打电话报灾情，可十一点以后台风刮断了全部外线，总机一个电话都没有接出去过；他的西装肩膀也被雨淋透了。
 真凶：邵台长。阿默：老潘。转接电话的人：唐果。录音带藏在唱片库的唱片封套里。周凯原本打算在直播里说出真相。"
+truth_beats = Array[ExtResource("10_bo0wp")]([SubResource("Resource_co8db"), SubResource("Resource_yr20t"), SubResource("Resource_kvuth"), SubResource("Resource_07nwc"), SubResource("Resource_g253b"), SubResource("Resource_kpndf"), SubResource("Resource_p6d2h")])
 cover = "tape"

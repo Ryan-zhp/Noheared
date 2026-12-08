@@ -1155,6 +1155,7 @@
      "room": "天台"
     }
    ],
+   "description": "海城电台的台长，合并前仍在台里坐镇，风雨夜尤其挂心楼里的安全。",
    "voice_prompt": "tools/voice_prompts/case7/A.wav",
    "voice_prompt_text": "但这些年经营不善，债务越来越多。我已经决定把酒店卖给一家地产公司。"
   },
@@ -1516,6 +1517,7 @@
      "room": "直播间"
     }
    ],
+   "description": "《夜半有声》的主持人，在最后一期直播中照常守着话筒，等听众来电。",
    "voice_prompt": "tools/voice_prompts/case7/E.wav",
    "voice_prompt_text": "赵老板，久仰大名。这座酒店的建筑风格真是令人叹为观止。"
   },
@@ -1778,6 +1780,7 @@
      "room": "天台"
     }
    ],
+   "description": "节目的导播，负责给直播间发提示，也要决定热线什么时候切进来。",
    "voice_prompt": "tools/voice_prompts/case7/H.wav",
    "voice_prompt_text": "但是...今晚的酒杯不是大家一起碰杯的吗？你就不怕别人误用他的杯子？"
   },
@@ -2337,6 +2340,7 @@
      "room": "机房"
     }
    ],
+   "description": "电台的老录音师，熟悉唱片库，深夜也在机房和总机值守。",
    "voice_prompt": "tools/voice_prompts/case6/C.wav",
    "voice_prompt_text": "请不要随意指控。事发时，每个人都有不在场证明。"
   },
@@ -2617,6 +2621,7 @@
      "room": "天台"
     }
    ],
+   "description": "在导播间跟班的实习生，正在学推子和节目热线的操作。",
    "voice_prompt": "tools/voice_prompts/case6/H.wav",
    "voice_prompt_text": "叔叔好！好久不见，您看起来还是那么精神。"
   },
@@ -3149,6 +3154,7 @@
      "room": "天台"
     }
    ],
+   "description": "在台里值了十二年班，钥匙、窗户和楼里的水电都要留神。",
    "voice_prompt": "tools/voice_prompts/case6/D.wav",
    "voice_prompt_text": "今晚的主菜是红酒炖羊排，我已经准备就绪。"
   },
@@ -3663,6 +3669,7 @@
      "room": "天台"
     }
    ],
+   "description": "《海城异闻录》的作者，受邀参加最后一期深夜节目。",
    "voice_prompt": "tools/voice_prompts/case7/F.wav",
    "voice_prompt_text": "我发现永夜酒店在过去五年里，有三起离奇的死亡事件都被认定为意外。"
   }
@@ -6957,15 +6964,15 @@
    "loudness": 1.0
   },
   {
-   "time": 680.0,
-   "duration": 6.0,
-   "audio": "audio/sfx_thunder.ogg",
-   "label": "雷声",
+   "time": 704.0,
+   "duration": 4.2,
+   "audio": "audio/sfx_phone.ogg",
+   "label": "值班室内线铃",
    "position": [
-    425.0,
-    630.0
+    725.0,
+    395.0
    ],
-   "loudness": 1.0
+   "loudness": 0.75
   },
   {
    "time": 885.0,
@@ -6997,17 +7004,6 @@
    "position": [
     425.0,
     630.0
-   ],
-   "loudness": 1.0
-  },
-  {
-   "time": 1491.449,
-   "duration": 6.0,
-   "audio": "audio/sfx_thunder.ogg",
-   "label": "雷声",
-   "position": [
-    550.0,
-    265.0
    ],
    "loudness": 1.0
   }
@@ -7069,6 +7065,36 @@
    "prompt": "杀害周凯的凶手是谁？",
    "options": [],
    "answer": "邵台长"
+  }
+ ],
+ "truth_beats": [
+  {
+   "t": 750.4,
+   "text": "水箱间的电话接的是内线，不是外线。"
+  },
+  {
+   "t": 780.0,
+   "text": "开播前的试音：阿默的声音从哪里来？"
+  },
+  {
+   "t": 891.72,
+   "text": "导播间是谁把二号线推上了直播？"
+  },
+  {
+   "t": 1061.85,
+   "text": "循着唱片名找叶青留下的那盘录音。"
+  },
+  {
+   "t": 1163.95,
+   "text": "天台上，周凯说自己想在最后一首歌前做什么。"
+  },
+  {
+   "t": 1231.95,
+   "text": "比较五年前和今晚：谁在天台上，谁只听见了一声叫？"
+  },
+  {
+   "t": 1373.969,
+   "text": "把台长报灾情的说法与总机当晚的记录对照。"
   }
  ]
 }
