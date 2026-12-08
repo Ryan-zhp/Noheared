@@ -12,6 +12,10 @@ var case_data: CaseData
 var transcript: Transcript
 var save: SaveGame
 
+var _map: CaseMap
+var _who := OptionButton.new()
+var _where := OptionButton.new()
+var _search := LineEdit.new()
 var _notes: VBoxContainer
 var _notes_scroll: ScrollContainer
 var _note_times: Array[float] = []
@@ -24,7 +28,8 @@ var _result: Label
 var _names: Callable
 
 
-func setup(data: CaseData, notes: Transcript, save_game: SaveGame, names: Callable) -> void:
+func setup(data: CaseData, notes: Transcript, save_game: SaveGame, names: Callable, case_map: CaseMap) -> void:
+	_map = case_map
 	case_data = data
 	transcript = notes
 	save = save_game
@@ -41,6 +46,26 @@ func setup(data: CaseData, notes: Transcript, save_game: SaveGame, names: Callab
 
 func _build_notes() -> Control:
 	var col := VBoxContainer.new()
+	var filters := HBoxContainer.new()
+	col.add_child(filters)
+	for option: OptionButton in [_who, _where]:
+		option.fit_to_longest_item = false
+		option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		filters.add_child(option)
+		option.item_selected.connect(func(_i: int) -> void: refresh_notes())
+	_who.add_item(tr("NOTES_ALL_PEOPLE"))
+	for c in case_data.characters:
+		_who.add_item(tr("DOT_LABEL") % c.label)
+		_who.set_item_metadata(_who.item_count - 1, c.id)
+	_where.add_item(tr("NOTES_ALL_ROOMS"))
+	for room in _map.get_rooms():
+		_where.add_item(room.room_name)
+		_where.set_item_metadata(_where.item_count - 1, room.room_name)
+	_search.placeholder_text = tr("NOTES_SEARCH")
+	_search.clear_button_enabled = true
+	_search.text_changed.connect(func(_s: String) -> void: refresh_notes())
+	_search.text_submitted.connect(func(_s: String) -> void: _search.release_focus())
+	col.add_child(_search)
 	col.add_child(_hint(tr("NOTES_HINT")))
 	_notes_scroll = ScrollContainer.new()
 	_notes_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -59,6 +84,7 @@ func refresh_notes() -> void:
 	var bar := _notes_scroll.get_v_scroll_bar()
 	var scroll_to_end := bar.value >= bar.max_value - _notes_scroll.size.y - 4
 	for child in _notes.get_children():
+		_notes.remove_child(child)
 		child.queue_free()
 	_note_times.clear()
 	var entries := transcript.entries(case_data)
@@ -66,6 +92,8 @@ func refresh_notes() -> void:
 		_notes.add_child(_hint(tr("NOTES_EMPTY")))
 		return
 	for e in entries:
+		if not _matches_filters(e):
+			continue
 		var stamp := (
 			"[font_size=12][color=#%s]%s[/color][/font_size]  "
 			% [UiTheme.ACCENT.to_html(false), UiTheme.format_time(e.time)]
@@ -85,8 +113,36 @@ func refresh_notes() -> void:
 			body = "[color=#%s]%s%s[/color]" % [UiTheme.ACCENT.to_html(false), tr("SFX_PREFIX"), ev.label]
 		_notes.add_child(_note_entry(stamp + body, accent, e.time))
 		_note_times.append(e.time)
+	if _note_times.is_empty():
+		_notes.add_child(_hint(tr("NOTES_NO_MATCH")))
 	if scroll_to_end:
 		bar.set_deferred("value", bar.max_value)
+
+
+func _matches_filters(entry: Dictionary) -> bool:
+	var who: StringName
+	var room: Room
+	var text: String
+	if entry.kind == "line":
+		var line := case_data.voice_lines[entry.index]
+		who = line.speaker
+		text = line.text
+	else:
+		var ev := case_data.sfx_events[entry.index]
+		who = ev.attach_to
+		text = ev.label
+		if who == &"":
+			room = _map.room_at(ev.position)
+	if who != &"":
+		room = Transcript.room_at(_map, case_data.get_character(who), entry.time)
+		text += " " + str(_names.call(who))
+	if _who.selected > 0 and who != _who.get_selected_metadata():
+		return false
+	if _where.selected > 0 and (not room or room.room_name != _where.get_selected_metadata()):
+		return false
+	if room:
+		text += " " + room.room_name
+	return text.containsn(_search.text.strip_edges())
 
 
 func _note_entry(bbcode: String, accent: Color, t: float) -> Control:
@@ -244,6 +300,7 @@ func show_result(r: Scoring.Result) -> void:
 func _hint(text: String) -> Label:
 	var l := Label.new()
 	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
 	l.add_theme_font_size_override("font_size", 13)
 	return l

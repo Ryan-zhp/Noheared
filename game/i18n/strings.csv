@@ -37,7 +37,7 @@ SPEED,速度 ×%s,Speed ×%s
 TAB_NOTES,笔记,Notes
 TAB_PEOPLE,人物,People
 TAB_QUESTIONS,问题,Questions
-NOTES_EMPTY,还没有听清任何内容。,Nothing heard clearly yet.
+NOTES_EMPTY,播放录音，走进说话人所在的房间。听清的台词和听见的声音会记在这里；点击条目可回到现场。,Play the recording and walk into the speaker’s room. Clear dialogue and audible sounds appear here. Select an entry to revisit it.
 NOTES_HINT,点击条目跳转到该时刻,Click an entry to jump to that moment
 PEOPLE_HINT,对照名单为编号指认身份,Match tokens to the roster
 ROSTER,查看名单,Roster
@@ -65,3 +65,7 @@ SETTINGS_SFX,音效,Sound effects
 SETTINGS_STEPS,脚步,Footsteps
 SETTINGS_FONT,字幕字号,Subtitle size
 SETTINGS_LANGUAGE,界面语言（重启生效）,Language (after restart)
+NOTES_ALL_PEOPLE,全部人物,All people
+NOTES_ALL_ROOMS,全部房间,All rooms
+NOTES_SEARCH,搜索台词、声音或地点,Search dialogue or sounds or places
+NOTES_NO_MATCH,没有匹配的笔记。试试清空搜索或切换筛选。,No matching notes. Clear the search or change a filter.

@@ -45,3 +45,8 @@ func load_dict(data: Dictionary) -> void:
 	for i: Variant in data.get("sfx", []):
 		heard_sfx[int(i)] = true
 	changed.emit()
+
+
+## 音源在事件起点的房间，不依赖当前棋子位置。
+static func room_at(map: CaseMap, c: CharacterData, t: float) -> Room:
+	return map.room_for_pose(c, TrackMath.sample(c.track, t)) if c and not c.track.is_empty() else null

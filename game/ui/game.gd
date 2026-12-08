@@ -201,7 +201,7 @@ func _build_hud() -> void:
 	_side.set_anchors_and_offsets_preset(Control.PRESET_RIGHT_WIDE)
 	_side.offset_left = -SIDE_WIDTH
 	root.add_child(_side)
-	_side.setup(case_data, transcript, save, _display_name)
+	_side.setup(case_data, transcript, save, _display_name, map)
 	_side.seek_requested.connect(clock.seek)
 	_side.person_selected.connect(_select_person)
 	_side.identity_changed.connect(_on_identity_changed)
@@ -240,7 +240,11 @@ func _display_name(character_id: StringName) -> String:
 
 func _process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if get_window().has_focus() and not (_recap and _recap.visible):
+	if (
+		not get_viewport().gui_get_focus_owner() is LineEdit
+		and get_window().has_focus()
+		and not (_recap and _recap.visible)
+	):
 		listener.step(direction, Input.is_action_pressed("move_run"), delta)
 	listener.modulate.a = 1.0 if listener.floor_index == map.current_floor else 0.0
 	_update_camera(minf(delta * CAMERA_FOLLOW, 1.0))
@@ -253,6 +257,14 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	var focus := get_viewport().gui_get_focus_owner()
+	if focus is LineEdit:
+		if event is InputEventKey:
+			if event.is_action_pressed("ui_cancel"):
+				focus.release_focus()
+			return
+		if event is InputEventMouseButton and event.pressed and _map_area().has_point(event.position):
+			focus.release_focus()
 	if event.is_action_pressed("toggle_play"):
 		clock.toggle()
 	elif event.is_action_pressed("seek_back"):
