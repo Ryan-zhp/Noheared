@@ -61,9 +61,11 @@ UI 改动需要截图自查：临时写一个 `extends SceneTree` 的脚本，�
 
 提交：`feat!: rename the game to Earwitness and migrate old saves`
 
+补充：CI 导出产物改名为 `earwitness-${{ matrix.preset }}`，并在 0.1 中纳入工作流目录。（已完成，提交 `688bb8b`）
+
 ---
 
-## 阶段 2：地图可读性
+## 阶段 2：地图可读性（已完成，提交 `14b770d`）
 
 只改代码，不需要新素材。
 
