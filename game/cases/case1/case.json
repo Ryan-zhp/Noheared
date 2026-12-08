@@ -1171,6 +1171,7 @@
      "room": "总经理室"
     }
    ],
+   "description": "宏远公司的代理总经理，董事会开会前还在办公室处理公务。",
    "voice_prompt": "tools/voice_prompts/case6/A.wav",
    "voice_prompt_text": "托你的福，还死不了。倒是你，医学研究做得怎么样了？"
   },
@@ -1532,6 +1533,7 @@
      "room": "副总室"
     }
    ],
+   "description": "公司副总，今晚的线上通气会由他代表管理层发言。",
    "voice_prompt": "tools/voice_prompts/case6/C.wav",
    "voice_prompt_text": "请不要随意指控。事发时，每个人都有不在场证明。"
   },
@@ -1974,6 +1976,7 @@
      "room": "会议室"
     }
    ],
+   "description": "周启明的太太。今晚独自来到公司，在前台以自己的名字登记。",
    "voice_prompt": "tools/voice_prompts/case6/B.wav",
    "voice_prompt_text": "爱？我早就没有了。当年是被迫嫁进来的。"
   },
@@ -2785,6 +2788,7 @@
      "room": "副总室"
     }
    ],
+   "description": "在宏远经手财务工作，也负责测试通气会的麦克风。",
    "voice_prompt": "tools/voice_prompts/case7/C.wav",
    "voice_prompt_text": "而那个男人呢？他把我姐当什么？情妇？工具？用完就扔？"
   },
@@ -3119,6 +3123,7 @@
      "room": "档案室"
     }
    ],
+   "description": "与宏远有生意往来的客人，应约等周启明谈报价。",
    "voice_prompt": "tools/voice_prompts/case6/D.wav",
    "voice_prompt_text": "今晚的主菜是红酒炖羊排，我已经准备就绪。"
   },
@@ -3714,6 +3719,7 @@
      "room": "副总室"
     }
    ],
+   "description": "宏远的前台，访客出入和办公用品领用都要经她登记。",
    "voice_prompt": "tools/voice_prompts/case6/E.wav",
    "voice_prompt_text": "管家先生，老爷和夫人最近是不是吵架了？我看夫人总是闷闷不乐。"
   }
@@ -5478,7 +5484,30 @@
    "tts": "cosyvoice"
   }
  ],
- "sfx": [],
+ "sfx": [
+  {
+   "time": 552.0,
+   "duration": 1.6,
+   "audio": "audio/sfx_thud.ogg",
+   "label": "门扇合拢",
+   "position": [
+    930.0,
+    130.0
+   ],
+   "loudness": 0.75
+  },
+  {
+   "time": 582.8,
+   "duration": 1.6,
+   "audio": "audio/sfx_impact.ogg",
+   "label": "重物撞击",
+   "position": [
+    930.0,
+    130.0
+   ],
+   "loudness": 0.95
+  }
+ ],
  "questions": [
   {
    "id": "q1",
@@ -5540,6 +5569,32 @@
     "合同利益归他"
    ],
    "answer": "他已用受贿证据换到晋升推荐"
+  }
+ ],
+ "truth_beats": [
+  {
+   "t": 69.32,
+   "text": "副总室：听宋晚说出U盘里存的是什么。"
+  },
+  {
+   "t": 113.28,
+   "text": "前台：小唐把离开的时间记在谁的名下？"
+  },
+  {
+   "t": 451.134,
+   "text": "留意沈衡刻意重复同一句开场白的语速。"
+  },
+  {
+   "t": 529.88,
+   "text": "会议室：提问之后，话音却从头开始。"
+  },
+  {
+   "t": 578.52,
+   "text": "总经理室里周启明喊的名字，和线上发言的人相同。"
+  },
+  {
+   "t": 644.329,
+   "text": "发现人已倒下之后，刘远动的是合同。"
   }
  ]
 }
