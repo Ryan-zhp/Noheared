@@ -7,7 +7,7 @@ signal exit_requested
 const SIDE_WIDTH := 400.0
 const TOP_HEIGHT := 56.0
 const BOTTOM_HEIGHT := 76.0
-const FIT_PADDING := 0.9
+const FIT_PADDING := 0.96
 const AUTOSAVE_INTERVAL := 10.0
 const ZOOM_STEP := 1.15
 const ZOOM_MAX := 3.0
@@ -28,6 +28,7 @@ var save: SaveGame
 
 var _world: Node2D
 var _camera: Camera2D
+var _top: PanelContainer
 var _floor_tabs: TabBar
 var _side: SidePanel
 var _bar: TimelineBar
@@ -77,6 +78,8 @@ func _ready() -> void:
 	listener.floor_changed.connect(_select_floor)
 	_restore()
 	get_viewport().size_changed.connect(_fit_camera)
+	_top.resized.connect(_fit_camera)
+	_bar.resized.connect(_fit_camera)
 	_fit_camera()
 
 
@@ -122,19 +125,19 @@ func _build_hud() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
 
-	var top := PanelContainer.new()
-	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	top.offset_bottom = TOP_HEIGHT
-	top.offset_right = -SIDE_WIDTH
+	_top = PanelContainer.new()
+	_top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_top.offset_bottom = TOP_HEIGHT
+	_top.offset_right = -SIDE_WIDTH
 	var top_style := UiTheme.box(UiTheme.BG, Color(0, 0, 0, 0), 12)
 	top_style.set_corner_radius_all(0)
 	top_style.border_color = UiTheme.LINE
 	top_style.border_width_bottom = 1
-	top.add_theme_stylebox_override("panel", top_style)
-	root.add_child(top)
+	_top.add_theme_stylebox_override("panel", top_style)
+	root.add_child(_top)
 	var top_row := HBoxContainer.new()
 	top_row.add_theme_constant_override("separation", 14)
-	top.add_child(top_row)
+	_top.add_child(top_row)
 	var back := Button.new()
 	back.text = tr("BACK")
 	back.focus_mode = Control.FOCUS_NONE
@@ -162,18 +165,21 @@ func _build_hud() -> void:
 	_floor_tabs.visible = map.floor_count() > 1
 	_floor_tabs.tab_changed.connect(_select_floor)
 	top_row.add_child(_floor_tabs)
-	var help := Label.new()
-	help.text = tr("HELP_HINT")
-	help.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	help.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
-	help.add_theme_font_size_override("font_size", 12)
-	help.clip_text = true
-	top_row.add_child(help)
 	_location = Label.new()
+	_location.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_location.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_location.add_theme_color_override("font_color", UiTheme.ACCENT)
 	_location.add_theme_font_size_override("font_size", 15)
 	top_row.add_child(_location)
+	var help := Button.new()
+	help.text = "?"
+	help.tooltip_text = tr("HELP_HINT")
+	var instructions := AcceptDialog.new()
+	instructions.title = tr("HELP_TITLE")
+	instructions.dialog_text = tr("HELP_HINT")
+	root.add_child(instructions)
+	help.pressed.connect(func() -> void: instructions.popup_centered())
+	top_row.add_child(help)
 
 	var side_bg := ColorRect.new()
 	side_bg.color = Color(UiTheme.BG, 1.0)
@@ -323,13 +329,16 @@ func _fit_camera() -> void:
 	if bounds.size.x <= 0.0 or bounds.size.y <= 0.0:
 		return
 	var area := _map_area()
+	if not area.has_area():
+		return
 	_fit_zoom = minf(area.size.x / bounds.size.x, area.size.y / bounds.size.y) * FIT_PADDING
 	_update_camera(1.0)
 
 
 func _map_area() -> Rect2:
 	var vp := get_viewport().get_visible_rect().size
-	return Rect2(0, TOP_HEIGHT, vp.x - SIDE_WIDTH, vp.y - TOP_HEIGHT - BOTTOM_HEIGHT)
+	var top_edge := _top.get_global_rect().end.y
+	return Rect2(0, top_edge, vp.x - SIDE_WIDTH, _bar.get_global_rect().position.y - top_edge)
 
 
 ## 不缩放时显示整层；放大后镜头跟着监听者。`blend` 为 1 时直接到位。
@@ -346,6 +355,14 @@ func _update_camera(blend: float) -> void:
 	var target := focus - (_map_area().get_center() - vp * 0.5) / z
 	_camera.zoom = _camera.zoom.lerp(Vector2(z, z), blend)
 	_camera.position = _camera.position.lerp(target, blend)
+	var pixels := _camera.zoom.x * get_viewport().get_stretch_transform().x.length()
+	if not is_equal_approx(pixels, actors.pixels_per_unit):
+		actors.pixels_per_unit = pixels
+		actors.layout_at(clock.time)
+		for room in map.get_rooms():
+			room.set_label_zoom(pixels)
+		for stair in map.get_stairs():
+			stair.set_label_zoom(pixels)
 
 
 func _update_markers() -> void:

@@ -2,7 +2,8 @@ class_name ActorSystem
 extends Node2D
 ## 每帧按时间轴采样所有角色的位置。位置只取决于 t，倒退、拖动都与剧本一致。
 
-const PICK_RADIUS := 18.0
+## 两侧边框与右下角编号之间的留白（屏幕像素）。
+const TOKEN_GAP := 10.0
 
 var case_data: CaseData
 var map: CaseMap
@@ -10,6 +11,8 @@ var clock: TimelineClock
 
 var dots: Dictionary = {}
 
+var pixels_per_unit := 1.0
+var _ordered: Array[ActorDot] = []
 var _poses: Dictionary = {}
 var _rooms: Dictionary = {}
 
@@ -26,6 +29,8 @@ func setup(data: CaseData, case_map: CaseMap, timeline: TimelineClock) -> void:
 		dot.name = "Actor_%s" % c.id
 		add_child(dot)
 		dots[c.id] = dot
+		_ordered.append(dot)
+	_ordered.sort_custom(func(a: ActorDot, b: ActorDot) -> bool: return a.character.id < b.character.id)
 	update_at(clock.time)
 
 
@@ -44,6 +49,57 @@ func update_at(t: float) -> void:
 		dot.position = pose.position
 		dot.visible = map.current_floor < 0 or room == null or room.floor_index == map.current_floor
 
+	layout_at(t)
+
+
+## 每次从当前采样重新分组。只合并同房间的碰撞组；合并后再查一遍，
+## 避免散开的棋子挡住相邻的一组。每次合并都使组数减少。
+func layout_at(t: float) -> void:
+	var centers: Dictionary[ActorDot, Vector2] = {}
+	var groups: Dictionary[ActorDot, Array] = {}
+	for dot in _ordered:
+		centers[dot] = dot.position
+		groups[dot] = [dot]
+	while _merge_overlapping(centers, groups):
+		pass
+	for dot in _ordered:
+		dot.set_display(centers[dot], pixels_per_unit, t)
+
+
+func _merge_overlapping(centers: Dictionary[ActorDot, Vector2], groups: Dictionary[ActorDot, Array]) -> bool:
+	for i in _ordered.size():
+		var a := _ordered[i]
+		var room := get_room(a.character.id)
+		if not a.visible or not room:
+			continue
+		for j in range(i + 1, _ordered.size()):
+			var b := _ordered[j]
+			if get_room(b.character.id) != room or is_same(groups[a], groups[b]):
+				continue
+			if centers[a].distance_to(centers[b]) * pixels_per_unit >= a.radius() + b.radius() + TOKEN_GAP:
+				continue
+			var members := groups[a] + groups[b]
+			members.sort_custom(func(x: ActorDot, y: ActorDot) -> bool: return x.character.id < y.character.id)
+			_spread(members, centers, groups)
+			return true
+	return false
+
+
+func _spread(members: Array, centers: Dictionary[ActorDot, Vector2], groups: Dictionary[ActorDot, Array]) -> void:
+	var center := Vector2.ZERO
+	var largest := 0.0
+	for dot: ActorDot in members:
+		center += dot.position
+		largest = maxf(largest, dot.radius())
+	center /= members.size()
+	var step := TAU / members.size()
+	var arm := (largest + TOKEN_GAP * 0.5) / (sin(step * 0.5) * pixels_per_unit)
+	var first: ActorDot = members[0]
+	var direction := (first.position - center).angle() if first.position != center else PI
+	for i in members.size():
+		centers[members[i]] = center + Vector2.from_angle(direction + step * i) * arm
+		groups[members[i]] = members
+
 
 func get_pose(character_id: StringName) -> TrackMath.Pose:
 	return _poses.get(character_id)
@@ -60,12 +116,12 @@ func get_room_name(character_id: StringName) -> StringName:
 
 func dot_at(map_point: Vector2) -> ActorDot:
 	var best: ActorDot = null
-	var best_d := PICK_RADIUS
+	var best_d := INF
 	for dot: ActorDot in dots.values():
-		if not dot.visible:
+		if not dot.visible or not dot.hit_at(map_point):
 			continue
-		var d := dot.position.distance_to(map_point)
-		if d <= best_d:
+		var d := dot.display_center.distance_squared_to(map_point)
+		if d < best_d:
 			best = dot
 			best_d = d
 	return best

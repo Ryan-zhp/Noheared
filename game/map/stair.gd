@@ -32,6 +32,13 @@ var hovered_end: int = -1:
 			hovered_end = value
 			queue_redraw()
 
+var _label_zoom := 1.0
+
+
+func set_label_zoom(zoom: float) -> void:
+	_label_zoom = zoom
+	queue_redraw()
+
 
 func _ready() -> void:
 	z_index = 1
@@ -96,9 +103,13 @@ func _draw_end(at: Vector2, destination: String, rise: int, label_below: bool, h
 	draw_line(tip, tip + back.rotated(-0.6) * 6.0, MapStyle.AMBER, 2.0, true)
 	var font := ThemeDB.fallback_font
 	var arrow := "⇅ " if rise == 0 else ("▲ " if going_up else "▼ ")
-	var label_pos := Vector2(rect.position.x - 40, rect.end.y + 14 if label_below else rect.position.y - 5)
+	var anchor := Vector2(at.x, rect.end.y if label_below else rect.position.y)
+	draw_set_transform(anchor, 0.0, Vector2.ONE / _label_zoom)
 	var text := arrow + destination
-	var width := ICON_SIZE.x + 80
+	var size_px := MapStyle.STAIR_FONT_PX
+	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
+	var baseline := Vector2(-width * 0.5, font.get_ascent(size_px) + 2 if label_below else -5)
 	var label_color := Color.WHITE if hot else MapStyle.AMBER
-	draw_string_outline(font, label_pos, text, HORIZONTAL_ALIGNMENT_CENTER, width, 11, 4, MapStyle.LABEL_OUTLINE)
-	draw_string(font, label_pos, text, HORIZONTAL_ALIGNMENT_CENTER, width, 11, label_color)
+	draw_string_outline(font, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, 4, MapStyle.LABEL_OUTLINE)
+	draw_string(font, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, label_color)
+	draw_set_transform(Vector2.ZERO)

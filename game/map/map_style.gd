@@ -13,6 +13,9 @@ const DOOR_KNOB := Color(0.85, 0.68, 0.32)
 const WALL_SHADE := Color(0, 0, 0, 0.32)
 const RAILING := Color(0.32, 0.25, 0.18)
 const LABEL := Color(0.94, 0.91, 0.83)
+const LABEL_PLATE := Color(0.04, 0.05, 0.06, 0.76)
+const ROOM_FONT_PX := 16
+const STAIR_FONT_PX := 14
 const LABEL_OUTLINE := Color(0, 0, 0, 0.65)
 const DOOR_FLOOR := Color(0.30, 0.22, 0.15)
 const DOOR_FLOOR_TINT := Color(0.85, 0.80, 0.75)
@@ -25,6 +28,6 @@ const RAILING_WIDTH := 3.0
 const FLOOR_TILE := 96.0
 
 ## 按与监听者所在房间的声学距离（0 = 同一房间）取 [亮度, 暖色]，超出数组的用最后一项。
-const LIGHT_LEVELS: Array[Vector2] = [Vector2(1.0, 1.0), Vector2(0.8, 0.0), Vector2(0.5, 0.0), Vector2(0.3, 0.0)]
+const LIGHT_LEVELS: Array[Vector2] = [Vector2(1.0, 1.0), Vector2(0.8, 0.0), Vector2(0.66, 0.0), Vector2(0.55, 0.0)]
 ## 灯光过渡速度（每秒）。
 const LIGHT_FADE := 4.0

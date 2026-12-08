@@ -2,9 +2,9 @@ class_name ActorDot
 extends Node2D
 ## 地图上代表一名角色的棋子。未指认时是灰色剪影，指认后换成所指认身份的头像徽章，下面挂名字缎带。
 
-const RADIUS := 14.0
+const RADIUS := 18.0
 ## 头像徽章比剪影大一圈，方便看清脸。
-const PORTRAIT_RADIUS := 17.0
+const PORTRAIT_RADIUS := 22.0
 const RIPPLE_PERIOD := 1.2
 const RIPPLE_REACH := 34.0
 const PAWN_BG := Color(0.15, 0.16, 0.18)
@@ -29,29 +29,54 @@ var selected: bool = false:
 		selected = value
 		queue_redraw()
 ## Acoustics.Clarity：NONE 表示没在说话（或完全听不到）。
-var speaking: int = Acoustics.Clarity.NONE
+var speaking: int = Acoustics.Clarity.NONE:
+	set(value):
+		if value != speaking:
+			queue_redraw()
+		speaking = value
 
+## 地图坐标中的绘制中心；position 永远是实际轨迹位置。
+var display_center: Vector2:
+	get:
+		return position + _display_offset
+
+var _pixels_per_unit := 1.0
+var _display_offset := Vector2.ZERO
 var _phase: float = 0.0
+
+
+func set_display(center: Vector2, zoom: float, t: float) -> void:
+	var phase := fmod(t, RIPPLE_PERIOD) if speaking != Acoustics.Clarity.NONE or selected else 0.0
+	if center - position != _display_offset or zoom != _pixels_per_unit or phase != _phase:
+		queue_redraw()
+	_display_offset = center - position
+	_pixels_per_unit = zoom
+	_phase = phase
 
 
 func _ready() -> void:
 	z_index = 5
 
 
-func _process(delta: float) -> void:
-	if speaking != Acoustics.Clarity.NONE or selected:
-		_phase = fmod(_phase + delta, RIPPLE_PERIOD)
-		queue_redraw()
-	elif _phase != 0.0:
-		_phase = 0.0
-		queue_redraw()
-
-
 func radius() -> float:
 	return PORTRAIT_RADIUS if portrait else RADIUS
 
 
+func hit_at(map_point: Vector2) -> bool:
+	var local_px := (map_point - display_center) * _pixels_per_unit
+	return local_px.length() <= radius() + 3.0 or local_px.distance_to(_badge_center()) <= _badge_radius() + 1.2
+
+
+func _badge_center() -> Vector2:
+	return Vector2.ONE * radius() * 0.74
+
+
+func _badge_radius() -> float:
+	return 11.0 if character and character.label.length() > 1 else 9.0
+
+
 func _draw() -> void:
+	draw_set_transform(_display_offset, 0.0, Vector2.ONE / _pixels_per_unit)
 	var color := character.color if character else Color.WHITE
 	var r := radius()
 	if speaking != Acoustics.Clarity.NONE:
@@ -81,7 +106,7 @@ func _draw() -> void:
 		for i in 4:
 			var a := spin + i * TAU / 4.0
 			draw_arc(Vector2.ZERO, r + 6.0, a, a + TAU / 8.0, 8, MapStyle.AMBER, 2.5, true)
-	_draw_badge(r, color)
+	_draw_badge(color)
 	if assigned_name != "":
 		_draw_ribbon(r, color)
 
@@ -105,15 +130,15 @@ func _draw_portrait(r: float) -> void:
 
 
 ## 编号小圆牌挂在右下，指认前后都在，方便和人物列表对照。
-func _draw_badge(r: float, color: Color) -> void:
+func _draw_badge(color: Color) -> void:
 	var font := ThemeDB.fallback_font
 	var label := character.label if character else "?"
-	var at := Vector2(r, r) * 0.74
-	var br := 7.5 if label.length() < 2 else 8.5
+	var at := _badge_center()
+	var br := _badge_radius()
 	draw_circle(at, br + 1.2, MapStyle.INK)
 	draw_circle(at, br, color)
 	var text_color := MapStyle.INK if color.get_luminance() > 0.6 else Color.WHITE
-	draw_string(font, at + Vector2(-br, 4), label, HORIZONTAL_ALIGNMENT_CENTER, br * 2.0, 11, text_color)
+	draw_string(font, at + Vector2(-br, 5), label, HORIZONTAL_ALIGNMENT_CENTER, br * 2.0, 15, text_color)
 
 
 func _draw_ribbon(r: float, color: Color) -> void:

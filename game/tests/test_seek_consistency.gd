@@ -41,8 +41,38 @@ func test_game_state_after_seek_matches_sequential_playback() -> void:
 func _snapshot(game: Game) -> Dictionary:
 	var positions := {}
 	for c in game.case_data.characters:
-		positions[String(c.id)] = [game.actors.get_pose(c.id).position, game.actors.get_room_name(c.id)]
+		positions[String(c.id)] = [
+			game.actors.get_pose(c.id).position, game.actors.get_room_name(c.id), game.actors.dots[c.id].display_center
+		]
 	var lines := []
 	for a in game.scheduler.active_lines:
 		lines.append([a.index, a.clarity])
 	return {"positions": positions, "lines": lines}
+
+
+func test_overlapping_tokens_spread_and_pick_without_moving_tracks() -> void:
+	var map: CaseMap = auto_free(TestFixtures.make_map())
+	var data := TestFixtures.make_case()
+	var clock: TimelineClock = auto_free(TimelineClock.new(60.0))
+	var actors: ActorSystem = auto_free(ActorSystem.new())
+	var origin := Vector2(50, 50)
+	data.get_character(&"S").track = [TrackKey.make(0.0, origin)]
+	actors.setup(data, map, clock)
+	var sitter: ActorDot = actors.dots[&"S"]
+	var walker: ActorDot = actors.dots[&"W"]
+	sitter.portrait = GradientTexture2D.new()
+	for zoom: float in [0.5, 2.0]:
+		actors.pixels_per_unit = zoom
+		actors.update_at(0.0)
+		var at_start := sitter.display_center
+		assert_vector(sitter.position).is_equal(origin)
+		assert_vector(walker.position).is_equal(origin)
+		assert_float(sitter.display_center.distance_to(walker.display_center) * zoom).is_greater(40.0)
+		for dot: ActorDot in [sitter, walker]:
+			assert_object(actors.dot_at(dot.display_center)).is_same(dot)
+			assert_object(actors.dot_at(dot.display_center + Vector2.UP * dot.radius() / zoom)).is_same(dot)
+		actors.update_at(20.0)
+		assert_vector(sitter.display_center).is_equal(origin)
+		assert_vector(walker.display_center).is_equal(Vector2(150, 50))
+		actors.update_at(0.0)
+		assert_vector(sitter.display_center).is_equal(at_start)

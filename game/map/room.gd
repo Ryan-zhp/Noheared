@@ -29,7 +29,13 @@ var highlighted: bool = false:
 			highlighted = value
 			queue_redraw()
 
-var _label: Node2D
+var _label: RoomLabel
+
+
+func set_label_zoom(zoom: float) -> void:
+	if _label:
+		_label.scale = Vector2.ONE / zoom
+		_label.queue_redraw()
 
 
 func _ready() -> void:
@@ -145,9 +151,12 @@ class RoomLabel:
 		var room := get_parent() as Room
 		var b := room.get_bounds()
 		b.position -= room.position
-		var font := UiTheme.serif_font()
+		var font := ThemeDB.fallback_font
 		var color := MapStyle.AMBER if room.highlighted else MapStyle.LABEL
-		var at := b.position + Vector2(10, 22)
-		var width := b.size.x - 20
-		draw_string_outline(font, at, room.room_name, HORIZONTAL_ALIGNMENT_LEFT, width, 14, 5, MapStyle.LABEL_OUTLINE)
-		draw_string(font, at, room.room_name, HORIZONTAL_ALIGNMENT_LEFT, width, 14, color)
+		# 锚点随地图缩放，底板和文字使用屏幕像素。
+		var at := (b.position + Vector2(8, 7)) / scale
+		var size_px := MapStyle.ROOM_FONT_PX
+		var text_size := font.get_string_size(room.room_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px)
+		draw_rect(Rect2(at, text_size + Vector2(10, 2)), MapStyle.LABEL_PLATE)
+		var baseline := at + Vector2(5, 1 + font.get_ascent(size_px))
+		draw_string(font, baseline, room.room_name, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, color)
