@@ -101,9 +101,9 @@ UI 改动需要截图自查：临时写一个 `extends SceneTree` 的脚本，�
 
 ---
 
-## 阶段 3：推理线索和反馈
+## 阶段 3：推理线索和反馈（已完成，提交 `ca63c1d`、`255b603`、`ea6f51f`）
 
-### 3.1 人物简介（数据链路）
+### 3.1 人物简介（数据链路）（已完成，提交 `ca63c1d`）
 
 - `game/core/data/character_data.gd` 加 `@export_multiline var description: String = ""`。
 - `game/core/io/case_json.gd` 读写角色的 `description`。
@@ -114,7 +114,7 @@ UI 改动需要截图自查：临时写一个 `extends SceneTree` 的脚本，�
 
 注意：简介要写成**名单上的身份信息**（职业、和案子的关系、一两句特征），玩家要拿它和地图上的编号对应，所以不能写出编号或泄露凶手。
 
-### 3.2 人物页改成卡片
+### 3.2 人物页改成卡片（已完成，提交 `255b603`）
 
 文件：`game/ui/hud/side_panel.gd`。
 
@@ -122,7 +122,7 @@ UI 改动需要截图自查：临时写一个 `extends SceneTree` 的脚本，�
 - 再加一个「名单」区，列出所有身份和简介，这就是玩家推理用的线索表。
 - 点卡片时地图上对应的棋子高亮；点地图上的棋子时滚动到对应卡片（`highlight_person` 已有）。
 
-### 3.3 提交答案与评分
+### 3.3 提交答案与评分（已完成，提交 `255b603`）
 
 文件：`game/core/progress/scoring.gd`、`game/ui/game.gd`、`side_panel.gd`、`save_game.gd`。
 
@@ -131,7 +131,7 @@ UI 改动需要截图自查：临时写一个 `extends SceneTree` 的脚本，�
 - 按 0.3 的决定：A 在存档里记录提交次数，破案时按次数给评级（例如 1 次 S、2–3 次 A、更多 B），显示在结果和档案室里；或者 B 答错后锁定 30 秒。
 - 更新 `tests/` 里和评分有关的测试，新增「身份没全对不算破案」的用例。
 
-### 3.4 破案复盘
+### 3.4 破案复盘（已完成，提交 `ea6f51f`）
 
 - `case.json` 加可选字段 `truth_beats: [{"t": 秒, "text": "..."}]`，`CaseData`、`CaseJson`、`compose_case.py` 一起支持（剧本里用一个 `## 复盘` 段，每行 `mm:ss 文字`）。
 - 破案后不再弹出纯文字对话框，改成一个复盘面板：先显示 `truth` 全文，下面按时间列出 `truth_beats`，点一条就关掉面板并跳到那个时刻。
