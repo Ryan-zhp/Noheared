@@ -19,6 +19,11 @@ var markers: Array[Dictionary] = []:
 		markers = value
 		queue_redraw()
 
+var annotations: Array[Dictionary] = []:
+	set(value):
+		annotations = value
+		queue_redraw()
+
 var _dragging: bool = false
 var _hover_x: float = -1.0
 
@@ -37,13 +42,35 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		_dragging = event.pressed
 		if event.pressed:
-			_emit_seek(event.position.x)
+			var note := _annotation_at(event.position)
+			if not note.is_empty():
+				_dragging = false
+				seek_requested.emit(note.time)
+			else:
+				_emit_seek(event.position.x)
 		accept_event()
 	elif event is InputEventMouseMotion:
 		_hover_x = event.position.x
 		if _dragging:
 			_emit_seek(event.position.x)
 		queue_redraw()
+
+
+func _annotation_at(point: Vector2) -> Dictionary:
+	var best := {}
+	var distance := 9.0
+	if point.y > 16:
+		return best
+	for note in annotations:
+		var dx := absf(_time_to_x(note.time) - point.x)
+		if dx < distance:
+			best = note
+			distance = dx
+	return best
+
+
+func _get_tooltip(at_position: Vector2) -> String:
+	return str(_annotation_at(at_position).get("text", ""))
 
 
 func _emit_seek(x: float) -> void:
@@ -79,6 +106,11 @@ func _draw() -> void:
 		draw_rect(Rect2(mx - 1.0, y + 5.0, 2.0, 7.0), Color(m.color, 0.9))
 	draw_line(Vector2(px, 2), Vector2(px, size.y - 2), UiTheme.ACCENT, 2.0)
 	draw_colored_polygon(PackedVector2Array([Vector2(px - 5, 0), Vector2(px + 5, 0), Vector2(px, 6)]), UiTheme.ACCENT)
+	for note in annotations:
+		var x := _time_to_x(note.time)
+		var ink := Color("f9d988")
+		draw_line(Vector2(x, 3), Vector2(x, 16), ink, 2)
+		draw_colored_polygon(PackedVector2Array([Vector2(x, 2), Vector2(x + 8, 5), Vector2(x, 9)]), ink)
 	if _hover_x >= 0.0:
 		var label := UiTheme.format_time(_x_to_time(_hover_x))
 		draw_line(Vector2(_hover_x, y - 8), Vector2(_hover_x, y + 8), Color(1, 1, 1, 0.4), 1.0)

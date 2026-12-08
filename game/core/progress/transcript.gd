@@ -21,7 +21,7 @@ func add_sfx(index: int) -> void:
 
 
 ## 返回 [{time, kind: "line"/"sfx", index}]，按时间排序。
-func entries(case_data: CaseData) -> Array[Dictionary]:
+func entries(case_data: CaseData, annotations: Array[Dictionary] = []) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for i: int in heard_lines:
 		if i < case_data.voice_lines.size():
@@ -29,6 +29,8 @@ func entries(case_data: CaseData) -> Array[Dictionary]:
 	for i: int in heard_sfx:
 		if i < case_data.sfx_events.size():
 			out.append({"time": case_data.sfx_events[i].time, "kind": "sfx", "index": i})
+	for i in annotations.size():
+		out.append({"time": annotations[i].time, "kind": "note", "index": i})
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.time < b.time)
 	return out
 

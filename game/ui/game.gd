@@ -35,6 +35,7 @@ var _bar: TimelineBar
 var _recap: SolutionRecap
 var _subtitles: SubtitleView
 var _location: Label
+var _overlay: AnnotationOverlay
 var _selected: ActorDot
 var _autosave_left: float = AUTOSAVE_INTERVAL
 var _fit_zoom: float = 1.0
@@ -215,6 +216,14 @@ func _build_hud() -> void:
 	root.add_child(_bar)
 	_bar.setup(clock)
 
+	_overlay = AnnotationOverlay.new()
+	_overlay.clock = clock
+	_overlay.save = save
+	_overlay.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_overlay.offset_top = TOP_HEIGHT + 8
+	_overlay.offset_bottom = TOP_HEIGHT + 124
+	_overlay.offset_right = -SIDE_WIDTH
+	root.add_child(_overlay)
 	_subtitles = SubtitleView.new()
 	_subtitles.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	_subtitles.anchor_left = 0.0
@@ -271,6 +280,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		clock.skip(-5.0)
 	elif event.is_action_pressed("seek_forward"):
 		clock.skip(5.0)
+	elif event.is_action_pressed("add_annotation"):
+		_prompt_annotation()
 	elif event.is_action_pressed("cycle_speed"):
 		clock.cycle_speed()
 	elif event is InputEventMouseButton and event.pressed:
@@ -386,6 +397,36 @@ func _update_camera(blend: float) -> void:
 			stair.set_label_zoom(pixels)
 
 
+func _prompt_annotation() -> void:
+	clock.pause()
+	var at := clock.time
+	var dialog := ConfirmationDialog.new()
+	dialog.title = "%s · %s" % [tr("ANNOTATION"), UiTheme.format_time(at)]
+	dialog.exclusive = true
+	dialog.theme = ui_theme
+	var input := LineEdit.new()
+	input.placeholder_text = tr("ANNOTATION_HINT")
+	input.max_length = 120
+	dialog.add_child(input)
+	add_child(dialog)
+	dialog.register_text_enter(input)
+	dialog.confirmed.connect(
+		func() -> void:
+			if save.add_annotation(at, input.text):
+				_side.refresh_notes()
+				_update_markers()
+				_overlay.queue_redraw()
+				_save()
+	)
+	dialog.visibility_changed.connect(
+		func() -> void:
+			if not dialog.visible:
+				dialog.queue_free()
+	)
+	dialog.popup_centered(Vector2i(520, 0))
+	input.grab_focus()
+
+
 func _update_markers() -> void:
 	var markers: Array[Dictionary] = []
 	for i: int in transcript.heard_lines:
@@ -395,6 +436,7 @@ func _update_markers() -> void:
 	for i: int in transcript.heard_sfx:
 		markers.append({"time": case_data.sfx_events[i].time, "color": Color(0.95, 0.8, 0.5)})
 	_bar.scrubber.markers = markers
+	_bar.scrubber.annotations = save.annotations
 
 
 func _select_person(id: StringName) -> void:

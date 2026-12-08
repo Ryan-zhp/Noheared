@@ -14,11 +14,20 @@ var identities: Dictionary = {}
 ## 问题 id -> 玩家选择的答案
 var answers: Dictionary = {}
 var transcript: Dictionary = {}
+var annotations: Array[Dictionary] = []
 var best_score: float = 0.0
 var solved: bool = false
 var submissions: int = 0
 ## 只在首次破案时记录；旧的已结案存档没有历史次数，保留未评级状态。
 var grade: String = ""
+
+
+func add_annotation(t: float, raw: String) -> bool:
+	var text := raw.strip_edges().left(120)
+	if text.is_empty() or not is_finite(t) or t < 0:
+		return false
+	annotations.append({"time": t, "text": text})
+	return true
 
 
 func record_submission(result: Scoring.Result) -> void:
@@ -123,6 +132,7 @@ func to_dict() -> Dictionary:
 		"identities": identities,
 		"answers": answers,
 		"transcript": transcript,
+		"annotations": annotations,
 		"best_score": best_score,
 		"solved": solved,
 		"submissions": submissions,
@@ -139,6 +149,16 @@ func from_dict(d: Dictionary) -> void:
 	identities = d.get("identities", {})
 	answers = d.get("answers", {})
 	transcript = d.get("transcript", {})
+	annotations.clear()
+	var notes: Variant = d.get("annotations", [])
+	if notes is Array:
+		for note: Variant in notes:
+			if (
+				note is Dictionary
+				and (note.get("time") is float or note.get("time") is int)
+				and note.get("text") is String
+			):
+				add_annotation(note.time, note.text)
 	best_score = float(d.get("best_score", 0.0))
 	submissions = maxi(0, int(d.get("submissions", 0)))
 	grade = d.get("grade", "")

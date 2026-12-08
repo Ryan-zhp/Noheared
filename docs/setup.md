@@ -116,3 +116,5 @@ venv/bin/python -c "from modelscope import snapshot_download; snapshot_download(
 | 案件列表里没有新案件 | 只列出有 `case.tres` 的目录；运行导入 CLI（[自制剧本 · 导入](case-authoring.md#7-导入与校验)） |
 | CosyVoice 日志出现 `no frontend is avaliable` | 文本规范化模型下载失败，不影响使用；数字由脚本自己转成中文 |
 | 窗口被遮挡时截图脚本很慢 | Godot 在窗口不可见时降到 1 FPS，属正常 |
+
+调查快捷键：`N` 暂停并记录时间轴批注，回车保存、Esc 取消。在顶栏「?」可随时查看操作；旧案件存档没有批注时按空列表读取。

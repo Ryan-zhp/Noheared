@@ -87,7 +87,7 @@ func refresh_notes() -> void:
 		_notes.remove_child(child)
 		child.queue_free()
 	_note_times.clear()
-	var entries := transcript.entries(case_data)
+	var entries := transcript.entries(case_data, save.annotations)
 	if entries.is_empty():
 		_notes.add_child(_hint(tr("NOTES_EMPTY")))
 		return
@@ -108,6 +108,8 @@ func refresh_notes() -> void:
 				"[color=#%s][b]%s[/b][/color]\n%s"
 				% [accent.lightened(0.3).to_html(false), _names.call(line.speaker), line.text.replace("[", "[lb]")]
 			)
+		elif e.kind == "note":
+			body = "[b]%s[/b]  %s" % [tr("ANNOTATION"), str(save.annotations[e.index].text).replace("[", "[lb]")]
 		else:
 			var ev := case_data.sfx_events[e.index]
 			body = "[color=#%s]%s%s[/color]" % [UiTheme.ACCENT.to_html(false), tr("SFX_PREFIX"), ev.label]
@@ -127,6 +129,8 @@ func _matches_filters(entry: Dictionary) -> bool:
 		var line := case_data.voice_lines[entry.index]
 		who = line.speaker
 		text = line.text
+	elif entry.kind == "note":
+		text = save.annotations[entry.index].text
 	else:
 		var ev := case_data.sfx_events[entry.index]
 		who = ev.attach_to
@@ -142,7 +146,8 @@ func _matches_filters(entry: Dictionary) -> bool:
 		return false
 	if room:
 		text += " " + room.room_name
-	return text.containsn(_search.text.strip_edges())
+	var query := _search.text.strip_edges()
+	return query.is_empty() or text.containsn(query)
 
 
 func _note_entry(bbcode: String, accent: Color, t: float) -> Control:

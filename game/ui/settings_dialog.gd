@@ -40,6 +40,12 @@ func _ready() -> void:
 	fs.button_pressed = AppSettings.current.config.get_value("settings", "fullscreen", false)
 	fs.toggled.connect(func(on: bool) -> void: AppSettings.current.put("fullscreen", on))
 	grid.add_child(fs)
+	_label(grid, "ANNOTATION")
+	var overlay := CheckButton.new()
+	overlay.text = tr("SHOW_OVERLAY")
+	overlay.button_pressed = AppSettings.current.config.get_value("settings", "overlay", true)
+	overlay.toggled.connect(func(on: bool) -> void: AppSettings.current.put("overlay", on))
+	grid.add_child(overlay)
 	_label(grid, "SETTINGS_LANGUAGE")
 	var lang := OptionButton.new()
 	lang.add_item("中文")
@@ -75,5 +81,5 @@ func _slider(grid: GridContainer, key: String, low: int, high: int, initial: int
 	slider.value_changed.connect(
 		func(v: float) -> void:
 			value.text = format % v
-			AppSettings.current.put(key, int(v) if key == "font_size" else v / 100.0)
+			AppSettings.current.put(key, v if key == "font_size" else v / 100.0)
 	)

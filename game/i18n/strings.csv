@@ -27,9 +27,11 @@ HELP_TITLE,操作说明,Controls
 HELP_HINT,"WASD / 方向键：走动；Shift：快走
 点击房间前往，点击楼梯换层，点击棋子指认身份
 空格：播放 / 暂停；Q / E：倒退 / 快进 5 秒；R：倍速
+N：在当前时刻写批注；点击时间轴小旗回听
 地图上滚轮：缩放；点击时间轴或笔记：跳转","WASD / arrows: walk; Shift: hurry
 Click a room to walk there, stairs to change floor, or a token to identify it.
 Space: play / pause; Q / E: back / forward 5 seconds; R: change speed
+N: annotate this moment. Click a timeline flag to revisit it.
 Scroll over the map to zoom. Click the timeline or a note to seek."
 PLAY,▶ 播放,▶ Play
 PAUSE,⏸ 暂停,⏸ Pause
@@ -69,3 +71,6 @@ NOTES_ALL_PEOPLE,全部人物,All people
 NOTES_ALL_ROOMS,全部房间,All rooms
 NOTES_SEARCH,搜索台词、声音或地点,Search dialogue or sounds or places
 NOTES_NO_MATCH,没有匹配的笔记。试试清空搜索或切换筛选。,No matching notes. Clear the search or change a filter.
+ANNOTATION,批注,Annotation
+ANNOTATION_HINT,写下这个时刻的线索……,Write a clue about this moment…
+SHOW_OVERLAY,地图上显示飘字,Show over the map
