@@ -26,7 +26,7 @@ $G --headless --path . --script res://addons/case_editor/import_cli.gd    # 只�
 $G --headless -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ignoreHeadlessMode -a res://tests
 ```
 
-导入稳定性：在上述导入后记录生成文件，再运行一次 `import_cli.gd`，两次输出须逐字节一致；对未改源文件的案件，`git diff -- game/cases/` 中不应出现无关改动。
+导入稳定性（已完成，提交 `8b60688`）：在上述导入后记录生成文件，再运行一次 `import_cli.gd`，两次输出须逐字节一致；对未改源文件的案件，`git diff -- game/cases/` 中不应出现无关改动。
 
 改了剧本还要跑 `python3 tools/compose_case.py <case> --check` 和 `python3 tools/pacing.py <case>`，不能有节奏错误。
 
@@ -143,19 +143,33 @@ UI 改动需要截图自查：临时写一个 `extends SceneTree` 的脚本，�
 
 ---
 
-## 阶段 4：内容补全
+## 阶段 4：内容补全（已完成，逐案提交见下表）
 
 以数据和剧本为主。case1、2、3、8、9 改 `case.play`；case4–7 直接改 `case.json`。
 
-1. **所有案件写人物简介**（9 个案件，共 69 名角色）。依据各案件的台词和 `truth` 写，不要编造与剧情矛盾的信息。
-2. **case4–7 补 `truth`**（现在为空，破案时只显示默认的一句话）。通读台词和问题答案后写，150–300 字。
-3. **所有案件补 `truth_beats`**，每案 4–8 条关键时刻。
-4. **关键事件音效**。case1–7 没有任何音效事件；case8、9 已有 `sfx_knock` / `sfx_thud` / `sfx_thunder` / `sfx_phone` / `sfx_impact`（在 `game/cases/case8/audio/` 和 `case9/audio/` 里）。给每个案件的凶案和关键转折加 2–5 个音效（倒地、撞击、摔门、玻璃碎），音效文件复制进本案的 `audio/`，`loudness` 0.7–1.0，保证能穿墙把玩家引过去。用剧本的案件写 `~ 标签 文件 房间|角色 响度` 行。
-5. **（可选，看 0.3 的决定）重写 case4**：现在只有 12 分钟、53 句台词、3 道题。按 case1–3 的做法写 `case.play`，两层地图，20 分钟以上，`furnish.py` 摆家具，CosyVoice 配音（流程见 `docs/case-authoring.md` 第 12 节）。
+1. **所有案件写人物简介**（9 个案件，共 69 名角色）。依据各案件的台词和 `truth` 写，不要编造与剧情矛盾的信息。（已完成，提交号见下表。）
+2. **case4–7 补 `truth`**（现在为空，破案时只显示默认的一句话）。通读台词和问题答案后写，150–300 字。（已完成，提交号见下表 case4–7。）
+3. **所有案件补 `truth_beats`**，每案 4–8 条关键时刻。（已完成，提交号见下表。）
+4. **关键事件音效**。case1–7 没有任何音效事件；case8、9 已有 `sfx_knock` / `sfx_thud` / `sfx_thunder` / `sfx_phone` / `sfx_impact`（在 `game/cases/case8/audio/` 和 `case9/audio/` 里）。给每个案件的凶案和关键转折加 2–5 个音效（倒地、撞击、摔门、玻璃碎），音效文件复制进本案的 `audio/`，`loudness` 0.7–1.0，保证能穿墙把玩家引过去。用剧本的案件写 `~ 标签 文件 房间|角色 响度` 行。（已完成，提交号见下表。）
+5. **（可选，看 0.3 的决定）重写 case4**：现在只有 12 分钟、53 句台词、3 道题。按 case1–3 的做法写 `case.play`，两层地图，20 分钟以上，`furnish.py` 摆家具，CosyVoice 配音（流程见 `docs/case-authoring.md` 第 12 节）。（按 0.3 决定不执行；保留原案。）
 
 每改一个案件：编译（如果有剧本）、导入、跑测试。
 
-提交：`feat(cases): descriptions, solutions and key sound cues for all cases`；case4 单独提交。
+逐案提交（角色简介和复盘只改相应案件的源文件，再编译、导入；台词及配音不变）：
+
+| 案件 | 完成记录 |
+| --- | --- |
+| case1 · 办公室谜案 | 已完成，`bca7804` |
+| case2 · 剧院魅影 | 已完成，`6ee3368` |
+| case3 · 美术馆 | 已完成，`f440657` |
+| case4 · 豪宅密室谋杀案 | 已完成，`85c0cb3` |
+| case5 · 海神号谋杀案 | 已完成，`b20dd97` |
+| case6 · 血色晚宴 | 已完成，`d6a0668` |
+| case7 · 永夜酒店谋杀案 | 已完成，`1f33ab5` |
+| case8 · 白桦岭疗养院 | 已完成，`bf4d126` |
+| case9 · 午夜电台 | 已完成，`ce1903d` |
+
+核对说明：case6 的旧末题将夫人设为真凶，且选项里没有画家；录音 19:05 却是画家承认自己瞒着夫人下毒。现改问谁承认亲自下毒，以原声为准，保留对夫人动机的独立问题。case4 的录音是事后询问，书房闷响标为证词回声，并非新增案发现场对白。
 
 ---
 
