@@ -1,6 +1,9 @@
 class_name SettingsDialog
 extends AcceptDialog
 
+## 案件内容提供其他语言后重新开放；隐藏入口不覆盖原有 locale 偏好。
+const SHOW_LANGUAGE_PICKER := false
+
 
 static func open(parent: Control) -> void:
 	var dialog := SettingsDialog.new()
@@ -38,6 +41,11 @@ func _ready() -> void:
 	overlay.button_pressed = AppSettings.current.config.get_value("settings", "overlay", true)
 	overlay.toggled.connect(func(on: bool) -> void: AppSettings.current.put("overlay", on))
 	grid.add_child(overlay)
+	if SHOW_LANGUAGE_PICKER:
+		_add_language_picker(grid)
+
+
+func _add_language_picker(grid: GridContainer) -> void:
 	_label(grid, "SETTINGS_LANGUAGE")
 	var lang := OptionButton.new()
 	lang.add_item("中文")
