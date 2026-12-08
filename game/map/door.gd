@@ -5,11 +5,6 @@ extends Node2D
 ## 通道几何（`end_a` / `end_b` / `axis` / `half_width`）由 CaseMap.refresh() 根据两侧房间算出：
 ## 相邻房间共用一面墙时两端重合，房间之间有空隙时是一段走道。
 
-## 开着的门扇与墙的夹角。
-const OPEN_ANGLE := deg_to_rad(80.0)
-## 门洞比这个宽时画成双扇门。
-const DOUBLE_DOOR_WIDTH := 34.0
-
 @export var room_a: String = ""
 @export var room_b: String = ""
 @export var size: Vector2 = Vector2(24, 10):
@@ -84,19 +79,19 @@ func _draw() -> void:
 	var a := end_a - position
 	var b := end_b - position
 	var n := axis.orthogonal()
-	var hw := half_width
-	var cover := MapStyle.WALL_WIDTH * 0.5 + 1.0
-	var floor_poly := PackedVector2Array(
-		[a - axis * cover + n * hw, b + axis * cover + n * hw, b + axis * cover - n * hw, a - axis * cover - n * hw]
-	)
-	draw_colored_polygon(floor_poly, MapStyle.PASSAGE_PAPER)
-	for side: float in [-1.0, 1.0]:
-		draw_line(a - axis * cover + n * hw * side, b + axis * cover + n * hw * side, MapStyle.WALL, 1.7, true)
-	var sides := PackedFloat32Array([1.0, -1.0] if hw * 2.0 > DOUBLE_DOOR_WIDTH else [1.0])
-	for side in sides:
-		var hinge := a + n * hw * side
-		var closed := -n * side
-		var dir := closed if not open else closed * cos(OPEN_ANGLE) - axis * sin(OPEN_ANGLE)
-		var tip := hinge + dir * hw * 2.0 / sides.size()
-		draw_line(hinge, tip, MapStyle.INK, 2.0, true)
-		draw_circle(hinge, 1.7, MapStyle.INK)
+	# 只擦开墙笔画；非共墙的两室之间保留暗走道，不用一块亮色填满门洞。
+	var span := n * half_width
+	var passage := MapStyle.PASSAGE_INK
+	if passage_length() > MapStyle.WALL_WIDTH:
+		draw_line(
+			a + axis * MapStyle.WALL_WIDTH * 0.5,
+			b - axis * MapStyle.WALL_WIDTH * 0.5,
+			MapStyle.WALL.lerp(passage, 0.48),
+			2 * half_width
+		)
+	draw_line(a - span, a + span, passage, MapStyle.WALL_WIDTH)
+	if not a.is_equal_approx(b):
+		draw_line(b - span, b + span, passage, MapStyle.WALL_WIDTH)
+	var hinge := a + span
+	var leaf := -n if not open else (-n * 0.5 - axis * 0.866)
+	draw_line(hinge, hinge + leaf * 2.0 * half_width, MapStyle.INK, 1.5, true)

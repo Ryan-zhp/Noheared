@@ -385,7 +385,7 @@ func _apply_light() -> void:
 	for d in get_doors():
 		var la: Vector2 = _light.get(d.room_a, Vector2.ONE)
 		var lb: Vector2 = _light.get(d.room_b, Vector2.ONE)
-		d.set_light(maxf(la.x, lb.x), maxf(la.y, lb.y))
+		d.set_light(minf(la.x, lb.x), minf(la.y, lb.y))
 
 
 func room_light(room_name: String) -> Vector2:
