@@ -6,7 +6,8 @@ CASE_BEST,最佳 %d%%,Best %d%%
 CASE_SOLVED,已破案,Solved
 CASE_START,开始调查,Investigate
 CASE_NONE,没有找到案件。请先运行导入脚本。,No cases found. Run the import script first.
-CASE_FILE,档案 %02d,FILE %02d
+CASE_FILE,档案 %s,FILE %s
+CASE_TUTORIAL,教学,Tutorial
 CASE_CHARACTERS,%d 名角色,%d characters
 CASE_STAMP,已结案,CLOSED
 MENU_START,开始调查,Investigate

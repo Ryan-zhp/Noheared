@@ -18,6 +18,10 @@ extends Resource
 @export var cover: String = ""
 
 
+func is_tutorial() -> bool:
+	return id == &"case0"
+
+
 func get_character(character_id: StringName) -> CharacterData:
 	for c in characters:
 		if c.id == character_id:

@@ -135,6 +135,23 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+## 卷标属于案件，不随抽屉里文件的位置变化。自定义案件可用非数字 ID。
+func _tag(data: CaseData) -> String:
+	if data.is_tutorial():
+		return tr("CASE_TUTORIAL")
+	var suffix := String(data.id).trim_prefix("case")
+	return "%02d" % suffix.to_int() if suffix.is_valid_int() else String(data.id)
+
+
+func _file_label(data: CaseData) -> String:
+	return _tag(data) if data.is_tutorial() else tr("CASE_FILE") % _tag(data)
+
+
+func _tab_label(data: CaseData) -> String:
+	var title := data.title.trim_prefix("教学 · ") if data.is_tutorial() else data.title
+	return "%s   %s" % [_tag(data), title]
+
+
 ## 索引不按堆叠深度截断；大于抽屉容量时仍可滚动到任何一份。
 func _build_index() -> void:
 	_stage.add_child(_text(tr("ARCHIVE_INDEX"), Vector2(66, 264), 250, 18, MANILA, UiTheme.serif_font()))
@@ -147,7 +164,7 @@ func _build_index() -> void:
 	_index.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for i in _cases.size():
 		var tab := Button.new()
-		tab.text = "%02d   %s" % [i + 1, _cases[i].title]
+		tab.text = _tab_label(_cases[i])
 		tab.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		tab.toggle_mode = true
 		tab.focus_mode = Control.FOCUS_NONE
@@ -226,7 +243,6 @@ func _build_drawer_front() -> void:
 
 func _make_file(index: int) -> Control:
 	var data := _cases[index]
-	var number := index + 1
 	var root := Control.new()
 	root.size = FILE_SIZE
 	root.pivot_offset = Vector2(FILE_SIZE.x * 0.5, 0)
@@ -245,7 +261,7 @@ func _make_file(index: int) -> Control:
 	tab.add_theme_stylebox_override("panel", tab_style)
 	tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	root.add_child(tab)
-	var tab_label := _text("%02d  %s" % [number, data.title], Vector2(16, 9), TAB_SIZE.x - 32, 20, INK, serif, 1)
+	var tab_label := _text(_tab_label(data), Vector2(16, 9), TAB_SIZE.x - 32, 20, INK, serif, 1)
 	tab.add_child(tab_label)
 	if save.solved:
 		tab_label.size.x -= 44
@@ -273,7 +289,7 @@ func _make_file(index: int) -> Control:
 	face.add_child(frame)
 
 	var x := 396.0
-	face.add_child(_text(tr("CASE_FILE") % number, Vector2(x, 38), 380, 18, INK_SOFT, mono))
+	face.add_child(_text(_file_label(data), Vector2(x, 38), 380, 18, INK_SOFT, mono))
 	face.add_child(_text(data.title, Vector2(x, 70), 390, 46, INK, serif, 2))
 	var rule := ColorRect.new()
 	rule.color = Color(INK, 0.35)
@@ -366,7 +382,7 @@ func _arrange(animate: bool) -> void:
 		_shelf.move_child(_files[order[k]], k)
 	if not _files.is_empty():
 		_index_scroll.ensure_control_visible.call_deferred(_index.get_child(_front))
-		_counter.text = "%02d / %02d" % [_front + 1, _files.size()]
+		_counter.text = _file_label(_cases[_front])
 	_last_front = _front
 
 
@@ -475,7 +491,7 @@ func _make_dossier(index: int) -> Control:
 	col.size = sheet.size - Vector2(92, 76)
 	col.add_theme_constant_override("separation", 12)
 	sheet.add_child(col)
-	col.add_child(_line(tr("CASE_FILE") % (index + 1), 16, INK_SOFT, mono))
+	col.add_child(_line(_file_label(data), 16, INK_SOFT, mono))
 	var title := _line(data.title, 46, INK, serif)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(title)

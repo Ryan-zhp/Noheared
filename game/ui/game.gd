@@ -182,6 +182,13 @@ func _build_hud() -> void:
 	var hint := Label.new()
 	hint.text = tr("HELP_HINT")
 	help_body.add_child(hint)
+	if case_data.is_tutorial():
+		help_body.add_child(HSeparator.new())
+		var guide := Label.new()
+		guide.text = case_data.description
+		guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		guide.custom_minimum_size.x = 640
+		help_body.add_child(guide)
 	root.add_child(instructions)
 	help.pressed.connect(func() -> void: instructions.popup_centered())
 	top_row.add_child(help)
