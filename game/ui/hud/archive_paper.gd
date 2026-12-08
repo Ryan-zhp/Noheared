@@ -1,6 +1,6 @@
 class_name ArchivePaper
 extends RefCounted
-## Local stationery palette. Do not recolour dialogs or popups outside the notebook.
+## 档案纸、卷标与索引贴：档案室和调查工作台共用。
 
 const SHEET := Color("efe4cb")
 const CARD := Color("faf1db")
@@ -51,3 +51,26 @@ static func heading(text: String, px := 19) -> Label:
 	label.add_theme_font_size_override("font_size", px)
 	label.add_theme_color_override("font_color", INK)
 	return label
+
+
+## 卷标属于案件，不随抽屉里文件的位置变化。自定义案件可用非数字 ID。
+static func file_tag(data: CaseData) -> String:
+	if data.is_tutorial():
+		return TranslationServer.translate("CASE_TUTORIAL")
+	var suffix := String(data.id).trim_prefix("case")
+	return "%02d" % suffix.to_int() if suffix.is_valid_int() else String(data.id)
+
+
+static func file_label(data: CaseData) -> String:
+	return file_tag(data) if data.is_tutorial() else TranslationServer.translate("CASE_FILE") % file_tag(data)
+
+
+static func index_tabs(control: Control, margin := 18) -> void:
+	control.add_theme_font_override("font", UiTheme.serif_font())
+	control.add_theme_font_size_override("font_size", 19)
+	for state: String in ["selected", "unselected", "hovered"]:
+		var tab := surface(SHEET if state == "selected" else Color("c4ae8b"), margin)
+		tab.border_width_top = 4
+		tab.border_color = OXBLOOD if state == "selected" else RULE
+		control.add_theme_stylebox_override("tab_" + state, tab)
+		control.add_theme_color_override("font_" + state + "_color", INK)

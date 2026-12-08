@@ -129,42 +129,24 @@ func _build_hud() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
 
-	_top = PanelContainer.new()
+	_top = DeskHeader.new()
 	_top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_top.offset_bottom = TOP_HEIGHT
 	_top.offset_right = -SIDE_WIDTH
-	var top_style := UiTheme.box(UiTheme.BG, Color(0, 0, 0, 0), 12)
-	top_style.set_corner_radius_all(0)
-	top_style.border_color = UiTheme.LINE
-	top_style.border_width_bottom = 1
-	_top.add_theme_stylebox_override("panel", top_style)
 	root.add_child(_top)
 	var top_row := HBoxContainer.new()
 	top_row.add_theme_constant_override("separation", 14)
 	_top.add_child(top_row)
-	var back := Button.new()
-	back.text = tr("BACK")
+	var back := DeskHeader.fitting(tr("BACK"))
 	back.focus_mode = Control.FOCUS_NONE
 	back.pressed.connect(_exit)
 	top_row.add_child(back)
-	var titles := VBoxContainer.new()
-	titles.add_theme_constant_override("separation", -2)
-	titles.alignment = BoxContainer.ALIGNMENT_CENTER
-	top_row.add_child(titles)
-	var case_no := Label.new()
-	case_no.text = String(case_data.id).to_upper()
-	case_no.add_theme_font_override("font", UiTheme.mono_font())
-	case_no.add_theme_font_size_override("font_size", 10)
-	case_no.add_theme_color_override("font_color", UiTheme.ACCENT)
-	titles.add_child(case_no)
-	var title := Label.new()
-	title.text = case_data.title
-	title.add_theme_font_override("font", UiTheme.serif_font())
-	title.add_theme_font_size_override("font_size", 19)
-	titles.add_child(title)
+	top_row.add_child(DeskHeader.nameplate(case_data))
 	_floor_tabs = TabBar.new()
 	_floor_tabs.focus_mode = Control.FOCUS_NONE
 	_floor_tabs.clip_tabs = false
+	_floor_tabs.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	ArchivePaper.index_tabs(_floor_tabs, 12)
 	for i in map.floor_count():
 		_floor_tabs.add_tab(map.floor_name(i))
 	_floor_tabs.visible = map.floor_count() > 1
@@ -176,8 +158,7 @@ func _build_hud() -> void:
 	_location.add_theme_color_override("font_color", UiTheme.ACCENT)
 	_location.add_theme_font_size_override("font_size", 15)
 	top_row.add_child(_location)
-	var help := Button.new()
-	help.text = "?"
+	var help := DeskHeader.fitting("?")
 	help.tooltip_text = tr("HELP_HINT")
 	var instructions := AcceptDialog.new()
 	instructions.theme = ui_theme
@@ -195,8 +176,7 @@ func _build_hud() -> void:
 	root.add_child(instructions)
 	help.pressed.connect(func() -> void: instructions.popup_centered())
 	top_row.add_child(help)
-	var settings := Button.new()
-	settings.text = "⚙"
+	var settings := DeskHeader.fitting("⚙")
 	settings.tooltip_text = tr("MENU_SETTINGS")
 	settings.pressed.connect(
 		func() -> void:

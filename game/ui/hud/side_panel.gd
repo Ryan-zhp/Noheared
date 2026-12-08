@@ -40,14 +40,7 @@ func setup(data: CaseData, notes: Transcript, save_game: SaveGame, names: Callab
 	save = save_game
 	_names = names
 	add_theme_stylebox_override("panel", ArchivePaper.surface())
-	add_theme_font_override("font", UiTheme.serif_font())
-	add_theme_font_size_override("font_size", 19)
-	for state: String in ["selected", "unselected", "hovered"]:
-		var tab := ArchivePaper.surface(ArchivePaper.SHEET if state == "selected" else Color("c4ae8b"), 18)
-		tab.border_width_top = 4
-		tab.border_color = ArchivePaper.OXBLOOD if state == "selected" else ArchivePaper.RULE
-		add_theme_stylebox_override("tab_" + state, tab)
-		add_theme_color_override("font_" + state + "_color", ArchivePaper.INK)
+	ArchivePaper.index_tabs(self)
 	add_child(_build_notes())
 	add_child(_build_people())
 	add_child(_build_questions())
