@@ -1,54 +1,113 @@
 class_name PersonCard
 extends PanelContainer
-## 左边始终是待辨认的编号；右边只取玩家选中的身份档案，不提示对错。
+## The photo belongs to the selected name, never to the hidden solution.
 
 signal activated
 signal assigned(identity: String)
 
-var _pick := OptionButton.new()
-var _portrait := TextureRect.new()
+var _photo := TextureRect.new()
+var _nameplate := Button.new()
 var _bio := Label.new()
-var _roster: Array[CharacterData]
+var _choices := HFlowContainer.new()
 var _case_id: StringName
+var _neutral := Label.new()
 
 
 func setup(c: CharacterData, case_id: StringName, roster: Array[CharacterData], current: String) -> void:
-	_roster = roster
 	_case_id = case_id
-	set_highlight(false)
+	var col := VBoxContainer.new()
+	add_child(col)
 	var row := HBoxContainer.new()
-	add_child(row)
-	var token := Control.new()
-	token.custom_minimum_size = Vector2(54, 54)
-	row.add_child(token)
-	var dot := ActorDot.new()
-	dot.character = c
-	dot.position = Vector2(24, 25)
-	token.add_child(dot)
+	col.add_child(row)
+	row.add_child(_mount(_photo, _neutral))
+	var words := VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(words)
+	words.add_child(ArchivePaper.heading(tr("DOT_LABEL") % c.label))
+	ArchivePaper.button(_nameplate)
+	_nameplate.add_theme_font_override("font", UiTheme.serif_font())
+	_nameplate.pressed.connect(activated.emit)
+	words.add_child(_nameplate)
+	_bio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_bio.add_theme_color_override("font_color", ArchivePaper.MUTED)
+	words.add_child(_bio)
+	col.add_child(_choices)
+	_set_identity(null)
+	for person in roster:
+		_add_choice(person)
+		if person.display_name == current:
+			_set_identity(person)
+	_add_choice(null)
+	set_highlight(false)
+
+
+static func _mount(photo: TextureRect, neutral: Label) -> PanelContainer:
+	var frame := PanelContainer.new()
+	frame.mouse_filter = Control.MOUSE_FILTER_PASS
+	frame.custom_minimum_size = Vector2(76, 88)
+	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var paper := ArchivePaper.surface(Color("fffaeb"), 6)
+	paper.content_margin_top = 10
+	paper.content_margin_bottom = 8
+	frame.add_theme_stylebox_override("panel", paper)
+	photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	photo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(photo)
+	neutral.text = "?"
+	neutral.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	neutral.add_theme_color_override("font_color", ArchivePaper.MUTED)
+	neutral.add_theme_font_size_override("font_size", 30)
+	frame.add_child(neutral)
+	frame.draw.connect(
+		func() -> void: frame.draw_circle(Vector2(frame.size.x / 2, 5), 3.8, ArchivePaper.OXBLOOD, true, -1, true)
+	)
+	return frame
+
+
+static func record(case_id: StringName, person: CharacterData) -> PanelContainer:
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", ArchivePaper.surface(ArchivePaper.CARD))
+	var row := HBoxContainer.new()
+	card.add_child(row)
+	var photo := TextureRect.new()
+	var fallback := Label.new()
+	row.add_child(_mount(photo, fallback))
+	photo.texture = CaseLibrary.portrait(case_id, person.id)
+	fallback.visible = photo.texture == null
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(col)
-	var header := HBoxContainer.new()
-	col.add_child(header)
-	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_portrait.custom_minimum_size = Vector2(42, 42)
-	header.add_child(_portrait)
-	header.add_child(_pick)
-	_pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_pick.add_item(tr("UNASSIGNED"))
-	for person in roster:
-		_pick.add_item(person.display_name)
-		if current == person.display_name:
-			_pick.select(_pick.item_count - 1)
-	_bio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_bio.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
-	col.add_child(_bio)
-	for child: Control in [row, token, col, header, _portrait, _bio]:
-		child.mouse_filter = Control.MOUSE_FILTER_PASS
-	_pick.pressed.connect(func() -> void: activated.emit())
-	_pick.item_selected.connect(_on_selected)
-	_show_profile(_pick.selected)
+	col.add_child(ArchivePaper.heading(person.display_name))
+	var bio := Label.new()
+	bio.text = person.description if not person.description.is_empty() else card.tr("NO_BIO")
+	bio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	bio.add_theme_color_override("font_color", ArchivePaper.MUTED)
+	col.add_child(bio)
+	return card
+
+
+func _add_choice(person: CharacterData) -> void:
+	var tag := Button.new()
+	tag.text = person.display_name if person else tr("UNASSIGNED")
+	ArchivePaper.button(tag)
+	tag.add_theme_font_override("font", UiTheme.serif_font())
+	_choices.add_child(tag)
+	tag.pressed.connect(
+		func() -> void:
+			_set_identity(person)
+			_choices.hide()
+			assigned.emit(person.display_name if person else "")
+	)
+
+
+func _set_identity(person: CharacterData) -> void:
+	_photo.texture = CaseLibrary.portrait(_case_id, person.id) if person else null
+	_neutral.visible = _photo.texture == null
+	_nameplate.text = person.display_name if person else tr("PIN_NAME")
+	_bio.visible = person != null
+	if person:
+		_bio.text = person.description if not person.description.is_empty() else tr("NO_BIO")
 
 
 func _gui_input(event: InputEvent) -> void:
@@ -56,20 +115,9 @@ func _gui_input(event: InputEvent) -> void:
 		activated.emit()
 
 
-func _on_selected(index: int) -> void:
-	_show_profile(index)
-	activated.emit()
-	assigned.emit(_pick.get_item_text(index) if index > 0 else "")
-
-
-func _show_profile(index: int) -> void:
-	var person := _roster[index - 1] if index > 0 else null
-	_portrait.texture = CaseLibrary.portrait(_case_id, person.id) if person else null
-	_portrait.visible = _portrait.texture != null
-	_bio.visible = person != null
-	if person:
-		_bio.text = person.description if not person.description.strip_edges().is_empty() else tr("NO_BIO")
-
-
 func set_highlight(active: bool) -> void:
-	add_theme_stylebox_override("panel", UiTheme.box(UiTheme.BG_LIGHT, UiTheme.ACCENT if active else UiTheme.LINE))
+	_choices.visible = active
+	var style := ArchivePaper.surface(ArchivePaper.CARD)
+	style.border_color = ArchivePaper.OXBLOOD if active else ArchivePaper.RULE
+	style.border_width_left = 4 if active else 1
+	add_theme_stylebox_override("panel", style)

@@ -239,6 +239,7 @@ func _build_people() -> Control:
 	header.add_child(hint)
 	_roster_toggle = Button.new()
 	_roster_toggle.text = tr("ROSTER")
+	ArchivePaper.button(_roster_toggle)
 	_roster_toggle.toggle_mode = true
 	header.add_child(_roster_toggle)
 	_people_scroll = ScrollContainer.new()
@@ -262,19 +263,7 @@ func _build_people() -> Control:
 	)
 	var roster := case_data.identity_roster()
 	for person in roster:
-		var entry := PanelContainer.new()
-		entry.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.BG_LIGHT, UiTheme.LINE))
-		var record := VBoxContainer.new()
-		var who := Label.new()
-		who.text = person.display_name
-		who.add_theme_color_override("font_color", UiTheme.ACCENT)
-		record.add_child(who)
-		var bio := Label.new()
-		bio.text = person.description if not person.description.strip_edges().is_empty() else tr("NO_BIO")
-		bio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		record.add_child(bio)
-		entry.add_child(record)
-		records.add_child(entry)
+		records.add_child(PersonCard.record(case_data.id, person))
 	for c in case_data.characters:
 		var card := PersonCard.new()
 		card.setup(c, case_data.id, roster, save.identities.get(String(c.id), ""))
@@ -291,8 +280,12 @@ func highlight_person(character_id: StringName) -> void:
 	for id: StringName in _people_rows:
 		var card: PersonCard = _people_rows[id]
 		card.set_highlight(id == character_id)
-		if id == character_id:
-			_people_scroll.ensure_control_visible.call_deferred(card)
+	# Flipping the tab and unfolding the names both invalidate container geometry.
+	await get_tree().process_frame
+	if is_inside_tree() and current_tab == 1:
+		var card: PersonCard = _people_rows[character_id]
+		if card._choices.visible:
+			_people_scroll.ensure_control_visible(card)
 
 
 func _build_questions() -> Control:
