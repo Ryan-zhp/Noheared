@@ -28,6 +28,7 @@ var _ripple: ShaderMaterial
 var _hint: Label
 var _motor: AudioStreamPlayer
 var _poster: Texture2D
+var _wide := false
 var _done := false
 
 
@@ -50,7 +51,11 @@ func _ready() -> void:
 	if ResourceLoader.exists(VIDEO):
 		_video.stream = load(VIDEO) as VideoStream
 	viewport.add_child(_video)
-	_poster = CaseLibrary.poster(case_data.id) if case_data else null
+	if case_data:
+		_poster = CaseLibrary.screen(case_data.id)
+		_wide = _poster != null
+		if not _wide:
+			_poster = CaseLibrary.poster(case_data.id)
 	_overlay = Control.new()
 	_overlay.size = SIZE
 	_overlay.draw.connect(_draw_overlay)
@@ -145,22 +150,10 @@ func seek(t: float) -> void:
 func _draw_overlay() -> void:
 	var show := poster_level(time)
 	if show > 0.0:
-		_overlay.draw_rect(SCREEN, Color(LIGHT, 0.28 * show))
-		if _poster:
-			var h := SCREEN.size.y - 64.0
-			var w := h * _poster.get_width() / _poster.get_height()
-			var rect := Rect2(SCREEN.get_center().x - w * 0.5, SCREEN.position.y + 14, w, h)
-			_overlay.draw_texture_rect(_poster, rect, false, Color(0.92, 0.86, 0.76, 0.88 * show))
-		if case_data:
-			_overlay.draw_string(
-				UiTheme.serif_font(),
-				Vector2(SCREEN.position.x, SCREEN.end.y - 16),
-				case_data.title,
-				HORIZONTAL_ALIGNMENT_CENTER,
-				SCREEN.size.x,
-				26,
-				Color(0.16, 0.11, 0.08, show)
-			)
+		if _wide:
+			_draw_wide(show)
+		else:
+			_draw_portrait(show)
 	var flash := flash_level(time)
 	if flash > 0.0:
 		_overlay.draw_rect(SCREEN.grow(6), Color(LIGHT, 0.85 * flash))
@@ -168,6 +161,47 @@ func _draw_overlay() -> void:
 	var fade := 1.0 - clampf(time / 0.5, 0.0, 1.0)
 	if fade > 0.0:
 		_overlay.draw_rect(Rect2(Vector2.ZERO, SIZE), Color(0, 0, 0, fade))
+
+
+## 横版画面铺满幕布，底部压暗后叠上案名。
+func _draw_wide(show: float) -> void:
+	var tint := Color(0.86, 0.8, 0.7, show)
+	_overlay.draw_texture_rect(_poster, SCREEN, false, tint)
+	var band := SCREEN.size.y * 0.38
+	var top := Vector2(0, SCREEN.end.y - band)
+	var clear := Color(0, 0, 0, 0)
+	var dark := Color(0.02, 0.015, 0.01, 0.75 * show)
+	(
+		_overlay
+		. draw_polygon(
+			PackedVector2Array(
+				[
+					Vector2(SCREEN.position.x, top.y),
+					Vector2(SCREEN.end.x, top.y),
+					SCREEN.end,
+					Vector2(SCREEN.position.x, SCREEN.end.y),
+				]
+			),
+			PackedColorArray([clear, clear, dark, dark])
+		)
+	)
+	_title(Vector2(SCREEN.position.x, SCREEN.end.y - 20), 30, Color(0.96, 0.9, 0.78, show))
+
+
+func _draw_portrait(show: float) -> void:
+	_overlay.draw_rect(SCREEN, Color(LIGHT, 0.28 * show))
+	if _poster:
+		var h := SCREEN.size.y - 64.0
+		var w := h * _poster.get_width() / _poster.get_height()
+		var rect := Rect2(SCREEN.get_center().x - w * 0.5, SCREEN.position.y + 14, w, h)
+		_overlay.draw_texture_rect(_poster, rect, false, Color(0.92, 0.86, 0.76, 0.88 * show))
+	_title(Vector2(SCREEN.position.x, SCREEN.end.y - 16), 26, Color(0.16, 0.11, 0.08, show))
+
+
+func _title(at: Vector2, font_size: int, color: Color) -> void:
+	if case_data:
+		var font := UiTheme.serif_font()
+		_overlay.draw_string(font, at, case_data.title, HORIZONTAL_ALIGNMENT_CENTER, SCREEN.size.x, font_size, color)
 
 
 ## 放映机的循环声：每秒 24 次快门轻响，叠一层马达低鸣。

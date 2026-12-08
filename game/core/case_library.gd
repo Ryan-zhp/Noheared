@@ -29,6 +29,11 @@ static func poster(case_id: StringName) -> Texture2D:
 	return _texture("res://art/posters/%s.jpg" % case_id)
 
 
+## 开场幕布上放映的横版画面（res://art/screens/<案件>.jpg），没有则返回 null。
+static func screen(case_id: StringName) -> Texture2D:
+	return _texture("res://art/screens/%s.jpg" % case_id)
+
+
 ## 角色头像（res://art/portraits/<案件>/<角色 ID>.jpg），没有则返回 null。
 static func portrait(case_id: StringName, character_id: StringName) -> Texture2D:
 	return _texture("res://art/portraits/%s/%s.jpg" % [case_id, character_id])

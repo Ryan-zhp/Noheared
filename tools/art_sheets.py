@@ -9,6 +9,7 @@
   title_*.jpg      案件选择界面：书桌背景、空白档案袋、照片表（名字见 PHOTOS）
   portraits_<n>.jpg 洋红底的人物肖像表，每格对应的角色见 PORTRAITS
   poster_<案件>.jpg 案件海报（竖版 3:4）
+  screen_<案件>.jpg 开场动画幕布上放映的横版画面（16:9，不要文字）
 
 输出：
   game/art/props/<id>.png    去底、裁边后的家具（带透明通道）
@@ -18,6 +19,7 @@
   game/art/title/            desk.jpg、folder.png、photo_<名字>.png
   game/art/portraits/<案件>/<角色 ID>.jpg  标记身份后人物徽章里的头像
   game/art/posters/<案件>.jpg 档案柜里的案件海报
+  game/art/screens/<案件>.jpg 开场幕布画面，居中裁成幕布比例 SCREEN_SIZE
 
 需要 Pillow + numpy + scipy（系统 Python 即可）。
 """
@@ -129,6 +131,7 @@ CATALOG = {
 
 PORTRAITS_OUT = ROOT / "game" / "art" / "portraits"
 POSTERS_OUT = ROOT / "game" / "art" / "posters"
+SCREENS_OUT = ROOT / "game" / "art" / "screens"
 # portraits_<n>.jpg：洋红底 3x3 肖像表，每格对应 "<案件>/<角色 ID>"，空串表示不用
 PORTRAITS = {
     # 旧版 case1–3 的人物已经换过；不能再切出他们的头像，即便角色 ID 恰好相同。
@@ -148,6 +151,8 @@ PORTRAITS = {
 PORTRAIT_FACE = 0.74
 PORTRAIT_SIZE = 160
 POSTER_SIZE = (600, 800)
+# 与 ui/intro/projection_intro.gd 的 SCREEN 同比例（392×252）
+SCREEN_SIZE = (784, 504)
 
 ## CATALOG 的宽度整体再乘这个系数（调整家具与房间的比例）。
 SIZE_SCALE = 1.4
@@ -287,6 +292,17 @@ def posters() -> None:
         img.resize(POSTER_SIZE, Image.LANCZOS).save(POSTERS_OUT / f"{src.stem.removeprefix('poster_')}.jpg", quality=86)
 
 
+def screens() -> None:
+    SCREENS_OUT.mkdir(parents=True, exist_ok=True)
+    sw, sh = SCREEN_SIZE
+    for src in sorted(SOURCES.glob("screen_*.jpg")):
+        img = Image.open(src).convert("RGB")
+        w, h = img.size
+        cw, ch = (w, w * sh // sw) if w * sh <= h * sw else (h * sw // sh, h)
+        img = img.crop(((w - cw) // 2, (h - ch) // 2, (w + cw) // 2, (h + ch) // 2))
+        img.resize(SCREEN_SIZE, Image.LANCZOS).save(SCREENS_OUT / f"{src.stem.removeprefix('screen_')}.jpg", quality=86)
+
+
 def write_catalog() -> None:
     out = {}
     for sheet, names in PROP_SHEETS.items():
@@ -315,6 +331,7 @@ def main() -> None:
     title_assets()
     portraits()
     posters()
+    screens()
     print(f"{sum(len(n) for n in PROP_SHEETS.values())} 件家具，{len(FLOORS)} 种地板")
 
 
