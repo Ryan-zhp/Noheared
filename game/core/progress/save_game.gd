@@ -104,6 +104,25 @@ static func _write_migration_marker(path: String) -> void:
 	file.close()
 
 
+## 只检查可进入案件的存档；跳过损坏文件，时间相同时保持档案顺序。
+static func latest_case_path(paths: PackedStringArray, dir: String = DIR) -> String:
+	var latest := ""
+	var timestamp := -1
+	for path in paths:
+		var id := path.get_base_dir().get_file()
+		var file := dir.path_join(id + ".json")
+		if not FileAccess.file_exists(file):
+			continue
+		var modified := FileAccess.get_modified_time(file)
+		if modified <= timestamp:
+			continue
+		var json := JSON.new()
+		if json.parse(FileAccess.get_file_as_string(file)) == OK and json.data is Dictionary:
+			timestamp = modified
+			latest = path
+	return latest
+
+
 static func load_for(id: StringName) -> SaveGame:
 	var save := SaveGame.new()
 	save.case_id = id

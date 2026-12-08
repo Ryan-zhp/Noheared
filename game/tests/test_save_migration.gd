@@ -90,3 +90,15 @@ func _remove_tree(path: String) -> void:
 	for dir: String in directory.get_directories():
 		_remove_tree(path.path_join(dir))
 	directory.remove(path)
+
+
+func test_resume_uses_newest_readable_save_from_available_cases() -> void:
+	var paths := PackedStringArray(["res://cases/a/case.tres", "res://cases/b/case.tres", "res://cases/c/case.tres"])
+	assert_str(SaveGame.latest_case_path(paths, NEW_DIR)).is_empty()
+	_write_text(NEW_DIR.path_join("a.json"), '{"time": 12.0}')
+	# FileAccess 暴露秒级修改时间。跨过一秒以验证真实文件排序。
+	await get_tree().create_timer(1.1).timeout
+	_write_text(NEW_DIR.path_join("b.json"), '{"time": 3.0}')
+	_write_text(NEW_DIR.path_join("c.json"), "broken")
+	_write_text(NEW_DIR.path_join("unavailable.json"), "{}")
+	assert_str(SaveGame.latest_case_path(paths, NEW_DIR)).is_equal(paths[1])

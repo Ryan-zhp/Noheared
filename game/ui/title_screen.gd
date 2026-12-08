@@ -3,6 +3,7 @@ extends Control
 ## 主界面：夜晚的书桌，左侧只有标题和菜单。
 
 signal start_requested
+signal resume_requested(path: String)
 
 const DESK := preload("res://art/title/desk.jpg")
 const CREAM := Color(0.95, 0.89, 0.76)
@@ -70,22 +71,32 @@ func _build_menu() -> void:
 	var tagline := Label.new()
 	tagline.text = tr("TITLE_TAGLINE")
 	tagline.add_theme_font_override("font", UiTheme.serif_font())
-	tagline.add_theme_font_size_override("font_size", 16)
-	tagline.add_theme_color_override("font_color", Color(CREAM, 0.6))
+	tagline.add_theme_font_size_override("font_size", 22)
+	tagline.add_theme_color_override("font_color", Color(CREAM, 0.95))
+	tagline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(tagline)
 	var gap := Control.new()
 	gap.custom_minimum_size.y = 48
 	col.add_child(gap)
+	var latest := SaveGame.latest_case_path(CaseLibrary.list_case_paths())
+	if not latest.is_empty():
+		var resume := menu_item(tr("MENU_RESUME"), func() -> void: resume_requested.emit(latest))
+		col.add_child(resume)
 	col.add_child(menu_item(tr("MENU_START"), start_requested.emit))
 	col.add_child(menu_item(tr("MENU_SETTINGS"), _show_settings))
 	col.add_child(menu_item(tr("MENU_QUIT"), func() -> void: get_tree().quit()))
+	var version := Label.new()
+	version.text = "v%s" % ProjectSettings.get_setting("application/config/version")
+	version.add_theme_font_override("font", UiTheme.mono_font())
+	version.add_theme_color_override("font_color", CREAM)
+	col.add_child(version)
 	var tail := Control.new()
 	tail.custom_minimum_size.y = 80
 	col.add_child(tail)
 
 
 ## 菜单项：衬线大字，悬停时前面出现 ›。档案室的返回按钮也用它。
-static func menu_item(text: String, action: Callable, font_size: int = 30) -> Button:
+static func menu_item(text: String, action: Callable, font_size: int = 36) -> Button:
 	var b := Button.new()
 	b.text = "  " + text
 	b.flat = true

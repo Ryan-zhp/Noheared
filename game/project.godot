@@ -5,6 +5,7 @@ config_version=5
 [application]
 
 config/name="耳证"
+config/version="1.0.0"
 config/description="以声音为线索、通过聆听还原真相的推理游戏"
 run/main_scene="res://ui/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")

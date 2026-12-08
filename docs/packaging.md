@@ -91,6 +91,6 @@ Linux 用户解压后可能需要 `chmod +x earwitness.x86_64`。`game/export/` 
 ## 6. 定制
 
 - **游戏名**：`project.godot` 的 `config/name`（同时决定存档目录名）；Windows 预设的 `application/product_name`。当前版本已内置从 `疑案追声` 到 `耳证` 的一次性存档迁移；以后再改名需要另加迁移。
-- **版本号**：`project.godot` 加 `config/version="1.0.0"`；Windows 预设加 `application/file_version`、`application/product_version`。
+- **版本号**：标题页直接显示 `project.godot` 的 `config/version`（当前 `1.0.0`），发版时改这一处。若还需写入 Windows 文件属性，在 Windows 预设中配置 `application/file_version`、`application/product_version`。
 - **图标**：`project.godot` 设 `config/icon="res://icon.png"`（窗口和 Linux 图标）。Windows exe 图标需要设 `application/icon` 并打开 `application/modify_resources`，这需要 rcedit：在 Linux 上导出时还要装 Wine，并在 编辑器设置 → 导出 → Windows 里填 rcedit 路径。
 - **新平台（如 macOS）**：编辑器 → 项目 → 导出 → 添加预设，排除过滤器照抄上面那一行，保存后会写进 `export_presets.cfg`；再把预设名加进 `ci.yml` 的 `matrix.preset`，并在第 3 节补上命令。macOS 版要在苹果设备上签名公证，否则用户需要手动放行。

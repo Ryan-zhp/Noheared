@@ -23,6 +23,7 @@ func show_title() -> void:
 	var title := TitleScreen.new()
 	title.theme = _theme
 	title.start_requested.connect(show_cabinet)
+	title.resume_requested.connect(start_case)
 	_swap(title)
 
 

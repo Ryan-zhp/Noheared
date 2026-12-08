@@ -14,8 +14,7 @@ const FILE_SIZE := Vector2(820, 600)
 const FILE_X := (1600.0 - 820.0) * 0.5
 const FRONT_Y := 400.0
 ## 每往后一份，档案上移这么多，露出标签。
-const STEP := 50.0
-const MAX_DEPTH := 6
+const STEP := 38.0
 const DRAWER_Y := 850.0
 const TAB_SIZE := Vector2(236, 46)
 const SLIDE := 0.28
@@ -33,6 +32,8 @@ static var _last_front := 0
 
 var _stage: Control
 var _shelf: Control
+var _index_scroll: ScrollContainer
+var _index := VBoxContainer.new()
 var _counter: Label
 var _paths: PackedStringArray = []
 var _cases: Array[CaseData] = []
@@ -85,6 +86,7 @@ func _ready() -> void:
 			_cases.append(data)
 			_files.append(_make_file(_cases.size() - 1))
 			_shelf.add_child(_files[-1])
+	_build_index()
 	_build_drawer_front()
 	if _files.is_empty():
 		_stage.add_child(_text(tr("CASE_NONE"), Vector2(FILE_X, 420), FILE_SIZE.x, 22, CREAM, UiTheme.serif_font()))
@@ -112,6 +114,8 @@ func _input(event: InputEvent) -> void:
 		return
 	var step := 0
 	if event is InputEventMouseButton and event.pressed:
+		if _index_scroll.get_global_rect().has_point(event.position):
+			return
 		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			step = 1
 		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
@@ -129,6 +133,35 @@ func _input(event: InputEvent) -> void:
 	if step != 0:
 		_flip_to(_front + step)
 		get_viewport().set_input_as_handled()
+
+
+## 索引不按堆叠深度截断；大于抽屉容量时仍可滚动到任何一份。
+func _build_index() -> void:
+	_stage.add_child(_text(tr("ARCHIVE_INDEX"), Vector2(66, 264), 250, 18, MANILA, UiTheme.serif_font()))
+	_index_scroll = ScrollContainer.new()
+	_index_scroll.position = Vector2(60, 308)
+	_index_scroll.size = Vector2(262, 510)
+	_index_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_stage.add_child(_index_scroll)
+	_index_scroll.add_child(_index)
+	_index.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for i in _cases.size():
+		var tab := Button.new()
+		tab.text = "%02d   %s" % [i + 1, _cases[i].title]
+		tab.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		tab.toggle_mode = true
+		tab.focus_mode = Control.FOCUS_NONE
+		tab.add_theme_font_override("font", UiTheme.serif_font())
+		tab.add_theme_font_size_override("font_size", 20)
+		tab.pressed.connect(
+			func() -> void:
+				if _front == i:
+					tab.set_pressed_no_signal(true)
+					_open(i)
+				else:
+					_flip_to(i)
+		)
+		_index.add_child(tab)
 
 
 func _build_frame() -> void:
@@ -304,25 +337,24 @@ func _arrange(animate: bool) -> void:
 		var d := i - _front
 		var pos := Vector2(FILE_X, FRONT_Y - d * STEP)
 		var s := 1.0 - 0.022 * d
-		var shade := 1.0 - 0.085 * d
+		var shade := 1.0 - 0.045 * d
 		var alpha := 1.0
 		if d < 0:
 			pos.y = DRAWER_Y + 40
 			s = 1.0
 			shade = 1.0
 			alpha = 0.0
-		elif d > MAX_DEPTH:
-			pos.y = FRONT_Y - (MAX_DEPTH + 1) * STEP
-			s = 1.0 - 0.022 * (MAX_DEPTH + 1)
+		elif pos.y < TAB_SIZE.y + 32:
+			pos.y = TAB_SIZE.y + 32
+			s = 0.8
 			shade = 0.4
 			alpha = 0.0
 		elif d == 0 and _lifted:
 			pos.y -= 14
 		_bodies[i].mouse_filter = Control.MOUSE_FILTER_STOP if d == 0 else Control.MOUSE_FILTER_IGNORE
-		_tabs[i].mouse_filter = (
-			Control.MOUSE_FILTER_STOP if d >= 0 and d <= MAX_DEPTH else Control.MOUSE_FILTER_IGNORE
-		)
+		_tabs[i].mouse_filter = (Control.MOUSE_FILTER_STOP if d >= 0 and alpha > 0 else Control.MOUSE_FILTER_IGNORE)
 		_place(_files[i], pos, Vector2(s, s), Color(shade, shade, shade * 0.96, alpha), animate)
+		(_index.get_child(i) as Button).set_pressed_no_signal(i == _front)
 		var face_alpha := 1.0 if d <= 0 else 0.0
 		if animate:
 			_faces[i].create_tween().tween_property(_faces[i], "modulate:a", face_alpha, SLIDE)
@@ -333,6 +365,7 @@ func _arrange(animate: bool) -> void:
 	for k in order.size():
 		_shelf.move_child(_files[order[k]], k)
 	if not _files.is_empty():
+		_index_scroll.ensure_control_visible.call_deferred(_index.get_child(_front))
 		_counter.text = "%02d / %02d" % [_front + 1, _files.size()]
 	_last_front = _front
 
@@ -426,9 +459,6 @@ func _make_dossier(index: int) -> Control:
 	poster.position = Vector2(110, 96)
 	poster.rotation_degrees = -2.0
 	folder.add_child(poster)
-	var caption := _text(tr("CASE_FILE") % (index + 1), Vector2(110, 790), 468, 18, INK_SOFT, mono)
-	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	folder.add_child(caption)
 
 	var sheet := Panel.new()
 	sheet.position = Vector2(730, 34)
@@ -465,14 +495,23 @@ func _make_dossier(index: int) -> Control:
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var thumb := _box(Color("967c58"), INK_SOFT, 4)
+	thumb.content_margin_left = 5
+	thumb.content_margin_right = 5
+	for state: String in ["grabber", "grabber_highlight", "grabber_pressed"]:
+		scroll.get_v_scroll_bar().add_theme_stylebox_override(state, thumb)
 	col.add_child(scroll)
 	var desc := _line(data.description.strip_edges(), 20, INK, serif)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	desc.add_theme_constant_override("line_spacing", 8)
-	scroll.add_child(desc)
-	col.add_child(_line(tr("DOSSIER_CAST"), 15, INK_SOFT, mono))
-	col.add_child(_cast(data))
+	var contents := VBoxContainer.new()
+	contents.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	contents.add_theme_constant_override("separation", 12)
+	scroll.add_child(contents)
+	contents.add_child(desc)
+	contents.add_child(_line(tr("DOSSIER_CAST"), 18, INK_SOFT, serif))
+	contents.add_child(_cast(data))
 	var buttons := HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 24)
 	col.add_child(buttons)
@@ -490,24 +529,35 @@ func _make_dossier(index: int) -> Control:
 
 
 func _cast(data: CaseData) -> Control:
-	var flow := HFlowContainer.new()
-	flow.add_theme_constant_override("h_separation", 4)
-	flow.add_theme_constant_override("v_separation", 6)
+	var cards := VBoxContainer.new()
 	for c in data.identity_roster():
-		var entry := VBoxContainer.new()
-		entry.custom_minimum_size.x = 60.0
-		entry.add_theme_constant_override("separation", 2)
-		var medal := Medallion.new()
-		medal.texture = CaseLibrary.portrait(data.id, c.id)
-		medal.ring = INK_SOFT
-		medal.custom_minimum_size = Vector2(46, 46)
-		medal.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		entry.add_child(medal)
-		var who := _line(c.display_name, 13, INK_SOFT, UiTheme.serif_font())
-		who.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		entry.add_child(who)
-		flow.add_child(entry)
-	return flow
+		var card := PanelContainer.new()
+		var style := _box(Color("e9e0ce"), Color("c6b699"), 4, 1)
+		style.set_content_margin_all(9)
+		card.add_theme_stylebox_override("panel", style)
+		cards.add_child(card)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 12)
+		card.add_child(row)
+		var portrait := CaseLibrary.portrait(data.id, c.id)
+		if portrait:
+			var pic := TextureRect.new()
+			pic.texture = portrait
+			pic.custom_minimum_size = Vector2(54, 60)
+			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			pic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(pic)
+		var words := VBoxContainer.new()
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(words)
+		words.add_child(_line(c.display_name, 21, INK, UiTheme.serif_font()))
+		var bio := _line(
+			c.description if not c.description.is_empty() else tr("NO_BIO"), 17, INK_SOFT, UiTheme.serif_font()
+		)
+		bio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		words.add_child(bio)
+	return cards
 
 
 ## 海报；还没有海报的案件用 cover 指定的小照片。
@@ -620,26 +670,3 @@ func _stamp() -> Control:
 	box.add_child(_line(tr("CASE_STAMP"), 32, Color(STAMP, 0.9), UiTheme.serif_font()))
 	box.rotation_degrees = -12.0
 	return box
-
-
-## 圆形头像：彩色外圈 + 裁成圆的肖像。
-class Medallion:
-	extends Control
-
-	var texture: Texture2D
-	var ring := Color.WHITE
-
-	func _draw() -> void:
-		var r := minf(size.x, size.y) * 0.5
-		var c := size * 0.5
-		draw_circle(c, r, ring)
-		var points := PackedVector2Array()
-		var uvs := PackedVector2Array()
-		for i in 40:
-			var v := Vector2.from_angle(TAU * i / 40.0)
-			points.append(c + v * (r - 3.0))
-			uvs.append(Vector2(0.5, 0.5) + v * 0.5)
-		if texture:
-			draw_colored_polygon(points, Color.WHITE, uvs, texture)
-		else:
-			draw_colored_polygon(points, ActorDot.PAWN_BG)
