@@ -25,6 +25,9 @@ var _people_scroll: ScrollContainer
 var _roster_toggle: Button
 var _people_rows: Dictionary = {}
 var _question_inputs: Dictionary = {}
+var _stamp := InkStamp.new()
+var _thump := WorkbenchSound.new()
+var _question_labels: Dictionary = {}
 var _recap_button: Button
 var _result: Label
 var _names: Callable
@@ -289,61 +292,89 @@ func highlight_person(character_id: StringName) -> void:
 
 
 func _build_questions() -> Control:
+	var page := VBoxContainer.new()
+	page.add_child(ArchivePaper.heading(tr("CASE_BALLOT"), 23))
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(scroll)
 	var col := VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.add_theme_constant_override("separation", 10)
 	scroll.add_child(col)
 	for i in case_data.questions.size():
 		var q := case_data.questions[i]
-		var prompt := Label.new()
-		prompt.add_theme_color_override("font_color", ArchivePaper.INK)
-		prompt.text = "%d. %s" % [i + 1, q.prompt]
+		col.add_child(HSeparator.new())
+		var prompt := ArchivePaper.heading("%02d   %s" % [i + 1, q.prompt], 18)
 		prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(prompt)
-		var pick := OptionButton.new()
-		pick.add_item(tr("CHOOSE"))
-		var options := case_data.options_for(q)
-		for o in options:
-			pick.add_item(o)
+		_question_labels[q.id] = prompt
+		var group := ButtonGroup.new()
+		group.allow_unpress = true
+		_question_inputs[q.id] = group
 		var saved := String(save.answers.get(String(q.id), ""))
-		var saved_idx := Array(options).find(saved)
-		pick.select(saved_idx + 1 if saved_idx >= 0 else 0)
-		col.add_child(pick)
-		_question_inputs[q.id] = pick
-	var submit := Button.new()
-	submit.text = tr("SUBMIT")
-	submit.pressed.connect(_on_submit)
-	col.add_child(submit)
+		for answer in case_data.options_for(q):
+			var pick := Button.new()
+			pick.toggle_mode = true
+			pick.button_group = group
+			pick.set_meta("answer", answer)
+			pick.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			pick.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			ArchivePaper.button(pick)
+			pick.toggled.connect(func(on: bool) -> void: pick.text = ("☑  " if on else "□  ") + answer)
+			pick.text = "□  " + answer
+			pick.button_pressed = saved == answer
+			col.add_child(pick)
+	page.add_child(_stamp)
+	_stamp.hide()
+	if save.solved:
+		_stamp.imprint(tr("STAMP_CLOSED") + "   /   " + tr("CASE_GRADE") % save.grade_label(), false)
+	_thump.prepare(true)
+	page.add_child(_thump)
 	_result = Label.new()
 	_result.add_theme_color_override("font_color", ArchivePaper.INK)
 	_result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	col.add_child(_result)
+	_result.hide()
+	page.add_child(_result)
+	var actions := HBoxContainer.new()
+	page.add_child(actions)
+	var submit := Button.new()
+	submit.text = tr("SUBMIT")
+	ArchivePaper.button(submit)
+	submit.pressed.connect(_on_submit)
+	actions.add_child(submit)
 	_recap_button = Button.new()
 	_recap_button.text = tr("RECAP")
+	ArchivePaper.button(_recap_button)
 	_recap_button.visible = save.solved
 	_recap_button.pressed.connect(func() -> void: recap_requested.emit())
-	col.add_child(_recap_button)
-	return scroll
+	actions.add_child(_recap_button)
+	return page
 
 
 func _on_submit() -> void:
 	for id: StringName in _question_inputs:
-		var pick: OptionButton = _question_inputs[id]
-		save.answers[String(id)] = "" if pick.selected <= 0 else pick.get_item_text(pick.selected)
+		var group: ButtonGroup = _question_inputs[id]
+		var selected := group.get_pressed_button()
+		save.answers[String(id)] = selected.get_meta("answer") if selected else ""
 	answers_submitted.emit()
 
 
 func show_result(r: Scoring.Result) -> void:
 	_recap_button.visible = save.solved
+	_thump.strike()
+	_stamp.imprint(
+		tr("STAMP_CLOSED") + "   /   " + tr("CASE_GRADE") % save.grade_label() if r.solved() else tr("STAMP_OPEN"), true
+	)
+	_result.show()
 	_result.text = tr("RESULT") % [r.questions_correct, r.questions_total, r.identities_correct, r.identities_total]
 	_result.text += "\n" + tr("ATTEMPTS") % save.submissions
-	if save.solved:
-		_result.text += "   ·   " + tr("CASE_GRADE") % save.grade_label()
-	for id: StringName in _question_inputs:
-		var pick: OptionButton = _question_inputs[id]
-		pick.modulate = Color(1.0, 0.6, 0.6) if r.wrong_questions.has(id) else Color(0.7, 1.0, 0.75)
+	for id: StringName in _question_labels:
+		var prompt: Label = _question_labels[id]
+		var base := prompt.text.trim_prefix("×  ").trim_prefix("✓  ")
+		prompt.text = ("×  " if r.wrong_questions.has(id) else "✓  ") + base
+		prompt.add_theme_color_override(
+			"font_color", ArchivePaper.OXBLOOD if r.wrong_questions.has(id) else Color("365334")
+		)
 
 
 func _hint(text: String) -> Label:

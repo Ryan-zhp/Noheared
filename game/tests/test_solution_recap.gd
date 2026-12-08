@@ -34,3 +34,28 @@ func test_open_only_after_solving_and_jump_in_time_order() -> void:
 	game._side.recap_requested.emit()
 	assert_bool(game._recap.visible).is_true()
 	assert_int(game.save.submissions).is_equal(1)
+
+
+func test_nameplate_and_ballot_use_chosen_names_without_marking_them_correct() -> void:
+	var game: Game = auto_free(Game.new())
+	game.case_data = load("res://cases/case0/case.tres")
+	game.persist = false
+	game.ui_theme = UiTheme.build()
+	add_child(game)
+	var people := game.case_data.characters
+	game._select_person(people[0].id)
+	var card: PersonCard = game._side._people_rows[people[0].id]
+	for tag in card._choices.get_children():
+		if tag.text == people[1].display_name:
+			tag.pressed.emit()
+	assert_str(game.save.identities[people[0].id]).is_equal(people[1].display_name)
+	for q in game.case_data.questions:
+		var group: ButtonGroup = game._side._question_inputs[q.id]
+		for choice in group.get_buttons():
+			if choice.get_meta("answer") == q.answer:
+				choice.button_pressed = true
+	game._side._on_submit()
+	assert_bool(game.save.solved).is_false()
+	assert_str(game._side._stamp.text).is_equal(tr("STAMP_OPEN"))
+	for q in game.case_data.questions:
+		assert_str(game.save.answers[q.id]).is_equal(q.answer)

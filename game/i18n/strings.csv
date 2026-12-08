@@ -90,3 +90,6 @@ DIALOG_CANCEL,取消,Cancel
 LISTENING_LOG,侦听记录,Listening log
 FILTER_TOOLS,展开或收起筛选与搜索,Show or hide search and filters
 PIN_NAME,贴上名牌,Pin a name
+CASE_BALLOT,调查结论,Investigation findings
+STAMP_OPEN,存疑,IN DOUBT
+STAMP_CLOSED,结案,CLOSED
