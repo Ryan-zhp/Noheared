@@ -67,7 +67,7 @@ static func _mount(photo: TextureRect, neutral: Label) -> PanelContainer:
 
 static func record(case_id: StringName, person: CharacterData) -> PanelContainer:
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", ArchivePaper.surface(ArchivePaper.CARD))
+	card.add_theme_stylebox_override("panel", ArchivePaper.surface(ArchivePaper.NOTE_CARD))
 	var row := HBoxContainer.new()
 	card.add_child(row)
 	var photo := TextureRect.new()
@@ -117,7 +117,7 @@ func _gui_input(event: InputEvent) -> void:
 
 func set_highlight(active: bool) -> void:
 	_choices.visible = active
-	var style := ArchivePaper.surface(ArchivePaper.CARD)
+	var style := ArchivePaper.surface(ArchivePaper.NOTE_CARD)
 	style.border_color = ArchivePaper.OXBLOOD if active else ArchivePaper.RULE
 	style.border_width_left = 4 if active else 1
 	add_theme_stylebox_override("panel", style)

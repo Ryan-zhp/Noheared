@@ -25,7 +25,7 @@ const INK := Color(0.20, 0.13, 0.08)
 const INK_SOFT := Color(0.36, 0.27, 0.18)
 const STAMP := Color(0.64, 0.12, 0.10)
 const CREAM := Color(0.95, 0.89, 0.76)
-const STEEL := Color(0.21, 0.25, 0.23)
+const STEEL := Color(0.20, 0.165, 0.13)
 
 ## 回到档案室时停在上次看的那一份。
 static var _last_front := 0
@@ -158,6 +158,7 @@ func _build_index() -> void:
 		tab.focus_mode = Control.FOCUS_NONE
 		tab.add_theme_font_override("font", UiTheme.serif_font())
 		tab.add_theme_font_size_override("font_size", 20)
+		_style_index_tab(tab)
 		tab.pressed.connect(
 			func() -> void:
 				if _front == i:
@@ -167,6 +168,19 @@ func _build_index() -> void:
 					_flip_to(i)
 		)
 		_index.add_child(tab)
+
+
+func _style_index_tab(tab: Button) -> void:
+	var rule := UiTheme.box(Color.TRANSPARENT)
+	rule.border_color = Color(MANILA, 0.25)
+	rule.border_width_bottom = 1
+	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
+		var style := rule.duplicate() as StyleBoxFlat
+		var selected := state.contains("pressed")
+		style.bg_color = MANILA_DARK if selected else (Color(MANILA, 0.12) if state == "hover" else Color.TRANSPARENT)
+		tab.add_theme_stylebox_override(state, style)
+		var key := "font_color" if state == "normal" else "font_" + state + "_color"
+		tab.add_theme_color_override(key, INK if selected else CREAM)
 
 
 func _build_frame() -> void:
@@ -219,7 +233,7 @@ func _build_drawer_front() -> void:
 	var handle := Panel.new()
 	handle.size = Vector2(200, 22)
 	handle.position = Vector2((front.size.x - handle.size.x) * 0.5, 96)
-	var grip := _box(Color(0.10, 0.11, 0.10), STEEL.lightened(0.35), 11)
+	var grip := _box(Color(0.11, 0.09, 0.07), STEEL.lightened(0.35), 11)
 	grip.border_width_left = 0
 	grip.border_width_right = 0
 	grip.border_width_bottom = 0

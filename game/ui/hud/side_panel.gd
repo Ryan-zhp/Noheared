@@ -39,7 +39,7 @@ func setup(data: CaseData, notes: Transcript, save_game: SaveGame, names: Callab
 	transcript = notes
 	save = save_game
 	_names = names
-	add_theme_stylebox_override("panel", ArchivePaper.surface())
+	add_theme_stylebox_override("panel", ArchivePaper.surface(ArchivePaper.NOTE_PAPER))
 	ArchivePaper.index_tabs(self)
 	add_child(_build_notes())
 	add_child(_build_people())
@@ -127,25 +127,23 @@ func refresh_notes() -> void:
 	for e in entries:
 		if not _matches_filters(e):
 			continue
-		var stamp := (
-			"[code][color=#%s]%s[/color][/code]  " % [ArchivePaper.OXBLOOD.to_html(false), UiTheme.format_time(e.time)]
-		)
-		var accent := UiTheme.ACCENT
+		var ink := ArchivePaper.INK
 		var body: String
 		if e.kind == "line":
 			var line := case_data.voice_lines[e.index]
 			var c := case_data.get_character(line.speaker)
-			accent = c.color if c else UiTheme.TEXT
+			ink = _speaker_ink(c.color) if c else ArchivePaper.INK
 			body = (
 				"[color=#%s][b]%s[/b][/color]\n%s"
-				% [ArchivePaper.INK.to_html(false), _names.call(line.speaker), line.text.replace("[", "[lb]")]
+				% [ink.to_html(false), _names.call(line.speaker), line.text.replace("[", "[lb]")]
 			)
 		elif e.kind == "note":
 			body = "[b]%s[/b]  %s" % [tr("ANNOTATION"), str(save.annotations[e.index].text).replace("[", "[lb]")]
 		else:
 			var ev := case_data.sfx_events[e.index]
-			body = "[color=#%s]%s%s[/color]" % [ArchivePaper.OXBLOOD.to_html(false), tr("SFX_PREFIX"), ev.label]
-		var entry := _note_entry(stamp + body, accent, e.time)
+			body = tr("SFX_PREFIX") + ev.label.replace("[", "[lb]")
+		var stamp := "[code][color=#%s]%s[/color][/code]  " % [ink.to_html(false), UiTheme.format_time(e.time)]
+		var entry := _note_entry(stamp + body, e.time)
 		if e.kind == "note":
 			var col := VBoxContainer.new()
 			col.add_child(entry)
@@ -198,13 +196,26 @@ func _matches_filters(entry: Dictionary) -> bool:
 	return query.is_empty() or text.containsn(query)
 
 
-func _note_entry(bbcode: String, accent: Color, t: float) -> Control:
+## 只加深纸上墨色；浅黄和浅灰的角色也须与底纸有足够对比，不改棋子原色。
+static func _speaker_ink(accent: Color) -> Color:
+	var ink := accent.darkened(0.35)
+	var max_luminance := (ArchivePaper.NOTE_PAPER.srgb_to_linear().get_luminance() + 0.05) / 4.5 - 0.05
+	var linear := ink.srgb_to_linear()
+	var luminance := linear.get_luminance()
+	if luminance > max_luminance:
+		ink = (linear * (max_luminance / luminance)).linear_to_srgb()
+	return ink
+
+
+func _note_entry(bbcode: String, t: float) -> Control:
 	var panel := PanelContainer.new()
-	var normal := ArchivePaper.surface(ArchivePaper.CARD, 11)
-	normal.border_color = Color(accent, 0.8)
-	normal.border_width_left = 3
+	var normal := UiTheme.box(Color.TRANSPARENT, Color.TRANSPARENT, 6)
+	normal.content_margin_top = 7
+	normal.content_margin_bottom = 7
+	normal.border_color = Color(ArchivePaper.RULE, 0.55)
+	normal.border_width_bottom = 1
 	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = Color("fff7df")
+	hover.bg_color = Color(1, 0.97, 0.88, 0.25)
 	panel.add_theme_stylebox_override("panel", normal)
 	panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	panel.tooltip_text = tr("NOTES_HINT")

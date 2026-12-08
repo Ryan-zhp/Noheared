@@ -90,4 +90,4 @@ locale/fallback="zh_CN"
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.039, 0.055, 0.078, 1)
+environment/defaults/default_clear_color=Color(0.051, 0.039, 0.031, 1)

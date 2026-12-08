@@ -3,6 +3,8 @@ extends RefCounted
 ## 档案纸、卷标与索引贴：档案室和调查工作台共用。
 
 const SHEET := Color("efe4cb")
+const NOTE_PAPER := Color("d3c19b")
+const NOTE_CARD := Color("e0d0ac")
 const CARD := Color("faf1db")
 const INK := Color("322820")
 const MUTED := Color("584735")

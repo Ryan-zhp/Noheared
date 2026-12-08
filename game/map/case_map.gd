@@ -358,7 +358,7 @@ func _cell(grid: AStarGrid2D, p: Vector2) -> Vector2i:
 	return Vector2i(((p - grid.offset) / grid.cell_size).round())
 
 
-## 监听者在 `room_name` 时各房间的灯光：同一房间暖光，按声学距离逐级变暗变青。空字符串表示全亮。
+## 监听者在 `room_name` 时各房间的灯光：同一房间暖光，其余房间按声学距离逐级转为暗褐色。空字符串表示全亮。
 func light_from(room_name: String, instant: bool = false) -> void:
 	for r in get_rooms():
 		var level := Vector2.ONE

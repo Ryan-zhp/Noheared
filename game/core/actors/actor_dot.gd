@@ -7,8 +7,8 @@ const RADIUS := 18.0
 const PORTRAIT_RADIUS := 22.0
 const RIPPLE_PERIOD := 1.2
 const RIPPLE_REACH := 34.0
-const PAWN_BG := Color(0.15, 0.16, 0.18)
-const PAWN_FG := Color(0.56, 0.58, 0.61)
+const PAWN_BG := Color(0.17, 0.15, 0.13)
+const PAWN_FG := Color(0.60, 0.56, 0.50)
 const CREAM := Color(0.96, 0.91, 0.80)
 const SEGMENTS := 40
 

@@ -25,7 +25,7 @@ func setup(names: Callable) -> void:
 	_apply_font_size()
 	AppSettings.current.changed.connect(_apply_font_size)
 	_label.add_theme_constant_override("outline_size", 8)
-	_label.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.04, 0.92))
+	_label.add_theme_color_override("font_outline_color", Color(MapStyle.INK, 0.92))
 	_label.add_theme_constant_override("line_separation", 6)
 	add_child(_label)
 	visible = false
@@ -42,7 +42,12 @@ func show_lines(active: Array[CueScheduler.ActiveLine], case_data: CaseData) -> 
 		if entry.clarity == Acoustics.Clarity.CLEAR:
 			parts.append("[color=#%s][b]%s[/b][/color]  %s" % [color, who, _escape(entry.line.text)])
 		else:
-			parts.append("[color=#%s]%s[/color]  [color=#7c8794][i]%s[/i][/color]" % [color, who, tr("MUFFLED")])
+			parts.append(
+				(
+					"[color=#%s]%s[/color]  [color=#%s][i]%s[/i][/color]"
+					% [color, who, UiTheme.TEXT_DIM.to_html(false), tr("MUFFLED")]
+				)
+			)
 	var text := "\n".join(parts)
 	if text == _last:
 		return

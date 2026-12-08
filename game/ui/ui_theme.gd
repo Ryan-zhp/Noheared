@@ -3,13 +3,13 @@ class_name UiTheme
 extends RefCounted
 ## 界面主题：深色监听台风格。细边框、直角、琥珀色强调，时间等数字用等宽字体。
 
-const BG := Color(0.047, 0.063, 0.086, 0.97)
-const BG_LIGHT := Color(0.086, 0.110, 0.145, 1.0)
-const LINE := Color(0.80, 0.85, 0.90, 0.16)
+const BG := Color(0.082, 0.063, 0.047, 0.97)
+const BG_LIGHT := Color(0.141, 0.102, 0.075, 1.0)
+const LINE := Color(0.90, 0.80, 0.62, 0.18)
 const ACCENT := Color(0.96, 0.68, 0.26)
 const ALERT := Color(0.90, 0.32, 0.25)
-const TEXT := Color(0.90, 0.92, 0.94)
-const TEXT_DIM := Color(0.55, 0.61, 0.68)
+const TEXT := Color(0.925, 0.886, 0.81)
+const TEXT_DIM := Color(0.66, 0.58, 0.47)
 const FONT_NAMES := [
 	"Noto Sans CJK SC",
 	"Noto Sans SC",
