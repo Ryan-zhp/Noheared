@@ -87,3 +87,5 @@ ANNOTATION_DELETE_ASK,删除 %s 的这条批注？此操作不能撤销。,Delet
 DIALOG_CLOSE,关闭,Close
 DIALOG_SAVE,保存,Save
 DIALOG_CANCEL,取消,Cancel
+LISTENING_LOG,侦听记录,Listening log
+FILTER_TOOLS,展开或收起筛选与搜索,Show or hide search and filters

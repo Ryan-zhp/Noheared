@@ -36,6 +36,15 @@ func setup(data: CaseData, notes: Transcript, save_game: SaveGame, names: Callab
 	transcript = notes
 	save = save_game
 	_names = names
+	add_theme_stylebox_override("panel", ArchivePaper.surface())
+	add_theme_font_override("font", UiTheme.serif_font())
+	add_theme_font_size_override("font_size", 19)
+	for state: String in ["selected", "unselected", "hovered"]:
+		var tab := ArchivePaper.surface(ArchivePaper.SHEET if state == "selected" else Color("c4ae8b"), 18)
+		tab.border_width_top = 4
+		tab.border_color = ArchivePaper.OXBLOOD if state == "selected" else ArchivePaper.RULE
+		add_theme_stylebox_override("tab_" + state, tab)
+		add_theme_color_override("font_" + state + "_color", ArchivePaper.INK)
 	add_child(_build_notes())
 	add_child(_build_people())
 	add_child(_build_questions())
@@ -48,9 +57,26 @@ func setup(data: CaseData, notes: Transcript, save_game: SaveGame, names: Callab
 
 func _build_notes() -> Control:
 	var col := VBoxContainer.new()
+	var header := HBoxContainer.new()
+	col.add_child(header)
+	var heading := ArchivePaper.heading(tr("LISTENING_LOG"), 23)
+	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(heading)
+	var toggle := Button.new()
+	toggle.name = "FilterTools"
+	toggle.text = "⌕"
+	toggle.tooltip_text = tr("FILTER_TOOLS")
+	toggle.toggle_mode = true
+	ArchivePaper.button(toggle)
+	header.add_child(toggle)
+	var tools := VBoxContainer.new()
+	tools.hide()
+	toggle.toggled.connect(tools.set_visible)
+	col.add_child(tools)
 	var filters := HBoxContainer.new()
-	col.add_child(filters)
+	tools.add_child(filters)
 	for option: OptionButton in [_who, _where]:
+		ArchivePaper.button(option)
 		option.fit_to_longest_item = false
 		option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		filters.add_child(option)
@@ -63,11 +89,14 @@ func _build_notes() -> Control:
 	for room in _map.get_rooms():
 		_where.add_item(room.room_name)
 		_where.set_item_metadata(_where.item_count - 1, room.room_name)
+	_search.add_theme_stylebox_override("normal", ArchivePaper.surface(ArchivePaper.CARD))
+	_search.add_theme_color_override("font_color", ArchivePaper.INK)
+	_search.add_theme_color_override("font_placeholder_color", ArchivePaper.MUTED)
 	_search.placeholder_text = tr("NOTES_SEARCH")
 	_search.clear_button_enabled = true
 	_search.text_changed.connect(func(_s: String) -> void: refresh_notes())
 	_search.text_submitted.connect(func(_s: String) -> void: _search.release_focus())
-	col.add_child(_search)
+	tools.add_child(_search)
 	col.add_child(_hint(tr("NOTES_HINT")))
 	_notes_scroll = ScrollContainer.new()
 	_notes_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -97,8 +126,7 @@ func refresh_notes() -> void:
 		if not _matches_filters(e):
 			continue
 		var stamp := (
-			"[font_size=12][color=#%s]%s[/color][/font_size]  "
-			% [UiTheme.ACCENT.to_html(false), UiTheme.format_time(e.time)]
+			"[code][color=#%s]%s[/color][/code]  " % [ArchivePaper.OXBLOOD.to_html(false), UiTheme.format_time(e.time)]
 		)
 		var accent := UiTheme.ACCENT
 		var body: String
@@ -108,13 +136,13 @@ func refresh_notes() -> void:
 			accent = c.color if c else UiTheme.TEXT
 			body = (
 				"[color=#%s][b]%s[/b][/color]\n%s"
-				% [accent.lightened(0.3).to_html(false), _names.call(line.speaker), line.text.replace("[", "[lb]")]
+				% [ArchivePaper.INK.to_html(false), _names.call(line.speaker), line.text.replace("[", "[lb]")]
 			)
 		elif e.kind == "note":
 			body = "[b]%s[/b]  %s" % [tr("ANNOTATION"), str(save.annotations[e.index].text).replace("[", "[lb]")]
 		else:
 			var ev := case_data.sfx_events[e.index]
-			body = "[color=#%s]%s%s[/color]" % [UiTheme.ACCENT.to_html(false), tr("SFX_PREFIX"), ev.label]
+			body = "[color=#%s]%s%s[/color]" % [ArchivePaper.OXBLOOD.to_html(false), tr("SFX_PREFIX"), ev.label]
 		var entry := _note_entry(stamp + body, accent, e.time)
 		if e.kind == "note":
 			var col := VBoxContainer.new()
@@ -124,6 +152,7 @@ func refresh_notes() -> void:
 			col.add_child(actions)
 			for key: String in ["ANNOTATION_EDIT", "ANNOTATION_DELETE"]:
 				var button := Button.new()
+				ArchivePaper.button(button)
 				button.text = tr(key)
 				var handler := annotation_edit_requested if key == "ANNOTATION_EDIT" else annotation_delete_requested
 				button.pressed.connect(handler.emit.bind(e.index))
@@ -169,11 +198,11 @@ func _matches_filters(entry: Dictionary) -> bool:
 
 func _note_entry(bbcode: String, accent: Color, t: float) -> Control:
 	var panel := PanelContainer.new()
-	var normal := UiTheme.box(Color(1, 1, 1, 0.02), Color(0, 0, 0, 0), 10)
+	var normal := ArchivePaper.surface(ArchivePaper.CARD, 11)
 	normal.border_color = Color(accent, 0.8)
 	normal.border_width_left = 3
 	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = Color(UiTheme.ACCENT, 0.1)
+	hover.bg_color = Color("fff7df")
 	panel.add_theme_stylebox_override("panel", normal)
 	panel.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	panel.tooltip_text = tr("NOTES_HINT")
@@ -190,8 +219,11 @@ func _note_entry(bbcode: String, accent: Color, t: float) -> Control:
 	label.scroll_active = false
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("normal_font_size", 15)
-	label.add_theme_font_size_override("bold_font_size", 14)
+	label.add_theme_color_override("default_color", ArchivePaper.INK)
+	label.add_theme_font_override("normal_font", UiTheme.mono_font())
+	label.add_theme_font_size_override("mono_font_size", 16)
+	label.add_theme_font_size_override("normal_font_size", 17)
+	label.add_theme_font_size_override("bold_font_size", 17)
 	label.add_theme_font_override("mono_font", UiTheme.mono_font())
 	label.text = bbcode
 	panel.add_child(label)
@@ -273,6 +305,7 @@ func _build_questions() -> Control:
 	for i in case_data.questions.size():
 		var q := case_data.questions[i]
 		var prompt := Label.new()
+		prompt.add_theme_color_override("font_color", ArchivePaper.INK)
 		prompt.text = "%d. %s" % [i + 1, q.prompt]
 		prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		col.add_child(prompt)
@@ -291,6 +324,7 @@ func _build_questions() -> Control:
 	submit.pressed.connect(_on_submit)
 	col.add_child(submit)
 	_result = Label.new()
+	_result.add_theme_color_override("font_color", ArchivePaper.INK)
 	_result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_result)
 	_recap_button = Button.new()
@@ -323,6 +357,6 @@ func _hint(text: String) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_color_override("font_color", UiTheme.TEXT_DIM)
-	l.add_theme_font_size_override("font_size", 13)
+	l.add_theme_color_override("font_color", ArchivePaper.MUTED)
+	l.add_theme_font_size_override("font_size", 16)
 	return l
