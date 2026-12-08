@@ -26,6 +26,6 @@ void fragment() {
 		vec3 c = texture(ground, uv).rgb;
 		float l = dot(c, vec3(0.299, 0.587, 0.114));
 		vec3 mono = mix(shade_dark, shade_light, smoothstep(0.02, 0.8, l));
-		COLOR = vec4(mix(vec3(0.20), mix(mono, c, keep_color), contrast) * light, 1.0);
+		COLOR = vec4(vec3(0.20, 0.15, 0.115) + mix(mono, c, keep_color) * contrast * light, 1.0);
 	}
 }

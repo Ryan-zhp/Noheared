@@ -142,10 +142,10 @@ func _draw_badge(color: Color) -> void:
 
 
 func _draw_ribbon(r: float, color: Color) -> void:
-	var font := ThemeDB.fallback_font
-	var half := font.get_string_size(assigned_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x * 0.5 + 7.0
+	var font := UiTheme.serif_font()
+	var half := font.get_string_size(assigned_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x * 0.5 + 7.0
 	var top := r + 6.0
-	var h := 17.0
+	var h := 21.0
 	var notch := 5.0
 	var shape := PackedVector2Array(
 		[
@@ -159,7 +159,7 @@ func _draw_ribbon(r: float, color: Color) -> void:
 	)
 	draw_colored_polygon(shape, Color(MapStyle.INK, 0.92))
 	draw_line(Vector2(-half, top + 1.0), Vector2(half, top + 1.0), color, 2.0)
-	draw_string(font, Vector2(-half, top + 13.5), assigned_name, HORIZONTAL_ALIGNMENT_CENTER, half * 2.0, 12, CREAM)
+	draw_string(font, Vector2(-half, top + 17), assigned_name, HORIZONTAL_ALIGNMENT_CENTER, half * 2.0, 15, CREAM)
 
 
 ## 肩膀：圆盘下半部的半椭圆，裁到圆盘内。

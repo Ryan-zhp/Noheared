@@ -130,6 +130,8 @@ func _draw() -> void:
 		for p in polygon:
 			uvs.append(p / MapStyle.FLOOR_TILE)
 		draw_colored_polygon(polygon, Color.WHITE, uvs, floor_texture)
+		# A translucent wash on the floor only, before walls and labels.
+		draw_colored_polygon(polygon, Color(MapStyle.PLAN_PAPER, 0.48))
 	else:
 		draw_colored_polygon(polygon, MapStyle.ROOM_FILL)
 	var outline := polygon.duplicate()

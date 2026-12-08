@@ -61,6 +61,19 @@ func _update_backdrop() -> void:
 
 ## 建筑轮廓：每层的房间外扩后合并，先画投影再画成墙色。
 func _draw() -> void:
+	if not _mass.is_empty():
+		var sheet := get_bounds(current_floor).grow(MASS_GROW + 18)
+		draw_rect(Rect2(sheet.position + Vector2(5, 7), sheet.size), Color(0, 0, 0, 0.40))
+		draw_rect(sheet, MapStyle.PLAN_PAPER)
+		draw_rect(sheet.grow(-6), Color("8c7e67"), false, 1.5)
+		# Drafting cross-marks stay on the margin, never on room names or tokens.
+		for corner: Vector2 in [
+			sheet.position, sheet.end, Vector2(sheet.position.x, sheet.end.y), Vector2(sheet.end.x, sheet.position.y)
+		]:
+			var inside := (sheet.get_center() - corner).sign()
+			var mark := corner + inside * 11
+			draw_line(mark - Vector2(4, 0), mark + Vector2(4, 0), MapStyle.INK, 1)
+			draw_line(mark - Vector2(0, 4), mark + Vector2(0, 4), MapStyle.INK, 1)
 	for outline in _mass:
 		var shadow := outline.duplicate()
 		for i in shadow.size():

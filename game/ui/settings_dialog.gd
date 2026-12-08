@@ -41,6 +41,12 @@ func _ready() -> void:
 	overlay.button_pressed = AppSettings.current.config.get_value("settings", "overlay", true)
 	overlay.toggled.connect(func(on: bool) -> void: AppSettings.current.put("overlay", on))
 	grid.add_child(overlay)
+	_label(grid, "DESK_ATMOSPHERE")
+	var film := CheckButton.new()
+	film.text = tr("FILM_GRAIN")
+	film.button_pressed = AppSettings.current.config.get_value("settings", "film_grain", true)
+	film.toggled.connect(func(on: bool) -> void: AppSettings.current.put("film_grain", on))
+	grid.add_child(film)
 	if SHOW_LANGUAGE_PICKER:
 		_add_language_picker(grid)
 

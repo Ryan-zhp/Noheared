@@ -54,8 +54,14 @@ func setup(data: CaseData, notes: Transcript, save_game: SaveGame, names: Callab
 	set_tab_title(0, tr("TAB_NOTES"))
 	set_tab_title(1, tr("TAB_PEOPLE"))
 	set_tab_title(2, tr("TAB_QUESTIONS"))
+	tab_changed.connect(_turn_page)
 	transcript.changed.connect(refresh_notes)
 	refresh_notes()
+
+
+func _turn_page(index: int) -> void:
+	var page := get_tab_control(index)
+	ArchivePaper.tint_to(page, Color.WHITE, Color(0.87, 0.83, 0.75))
 
 
 func _build_notes() -> Control:
@@ -224,6 +230,7 @@ func _note_entry(bbcode: String, accent: Color, t: float) -> Control:
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_color_override("default_color", ArchivePaper.INK)
 	label.add_theme_font_override("normal_font", UiTheme.mono_font())
+	label.add_theme_font_override("bold_font", UiTheme.serif_font())
 	label.add_theme_font_size_override("mono_font_size", 16)
 	label.add_theme_font_size_override("normal_font_size", 17)
 	label.add_theme_font_size_override("bold_font_size", 17)

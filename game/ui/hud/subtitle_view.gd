@@ -17,6 +17,7 @@ func setup(names: Callable) -> void:
 	add_theme_stylebox_override("panel", box)
 	_label = RichTextLabel.new()
 	_label.bbcode_enabled = true
+	_label.add_theme_font_override("bold_font", UiTheme.serif_font())
 	_label.fit_content = true
 	_label.scroll_active = false
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -26,10 +26,22 @@ static func button(b: Button) -> void:
 		"font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"
 	]:
 		b.add_theme_color_override(key, INK)
+	b.mouse_entered.connect(func() -> void: tint_to(b, Color(1.00, 0.96, 0.86)))
+	b.mouse_exited.connect(func() -> void: tint_to(b, Color.WHITE))
 	var focus := surface(Color.TRANSPARENT)
 	focus.border_color = OXBLOOD
 	focus.set_border_width_all(2)
 	b.add_theme_stylebox_override("focus", focus)
+
+
+static func tint_to(control: Control, target: Color, start := Color.TRANSPARENT) -> void:
+	if control.has_meta("tint_tween"):
+		(control.get_meta("tint_tween") as Tween).kill()
+	if start.a > 0:
+		control.modulate = start
+	var tween := control.create_tween()
+	control.set_meta("tint_tween", tween)
+	tween.tween_property(control, "modulate", target, 0.14)
 
 
 static func heading(text: String, px := 19) -> Label:

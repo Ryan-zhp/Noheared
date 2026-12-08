@@ -35,6 +35,7 @@ var _bar: TimelineBar
 var _recap: SolutionRecap
 var _subtitles: SubtitleView
 var _location: Label
+var _film: ColorRect
 var _overlay: AnnotationOverlay
 var _selected: ActorDot
 var _autosave_left: float = AUTOSAVE_INTERVAL
@@ -127,6 +128,10 @@ func _build_hud() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
 
+	var lamp := _overlay_rect(root, preload("res://ui/hud/desk_light.gdshader"))
+	lamp.offset_top = TOP_HEIGHT
+	lamp.offset_bottom = -BOTTOM_HEIGHT
+	lamp.offset_right = -SIDE_WIDTH
 	_top = PanelContainer.new()
 	_top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_top.offset_bottom = TOP_HEIGHT
@@ -157,6 +162,7 @@ func _build_hud() -> void:
 	titles.add_child(case_no)
 	var title := Label.new()
 	title.text = case_data.title
+	title.add_theme_font_override("font", UiTheme.serif_font())
 	title.add_theme_font_size_override("font_size", 19)
 	titles.add_child(title)
 	_floor_tabs = TabBar.new()
@@ -254,7 +260,25 @@ func _build_hud() -> void:
 	root.add_child(_subtitles)
 	_subtitles.setup(_display_name)
 
+	_film = _overlay_rect(root, preload("res://ui/hud/film_grain.gdshader"))
+	AppSettings.current.changed.connect(_sync_film)
+	_sync_film()
 	transcript.changed.connect(_update_markers)
+
+
+func _sync_film() -> void:
+	_film.visible = AppSettings.current.config.get_value("settings", "film_grain", true)
+
+
+func _overlay_rect(parent: Control, shader: Shader) -> ColorRect:
+	var rect := ColorRect.new()
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	rect.material = mat
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	parent.add_child(rect)
+	return rect
 
 
 func _display_name(character_id: StringName) -> String:
