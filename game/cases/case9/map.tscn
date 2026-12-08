@@ -240,7 +240,7 @@ position = Vector2(663.8, 88.3)
 script = ExtResource("10_4dghr")
 prop_type = "filing_cabinet"
 texture = ExtResource("13_ohcmw")
-size = Vector2(33.6, 28.1)
+size = Vector2(33.6, 49.1)
 room_name = "机房"
 
 [node name="filing_cabinet_7" type="Node2D" parent="Props" unique_id=2017437494]
@@ -248,7 +248,7 @@ position = Vector2(611.8, 88.3)
 script = ExtResource("10_4dghr")
 prop_type = "filing_cabinet"
 texture = ExtResource("13_ohcmw")
-size = Vector2(33.6, 28.1)
+size = Vector2(33.6, 49.1)
 room_name = "机房"
 
 [node name="bookshelf_8" type="Node2D" parent="Props" unique_id=482089502]
@@ -256,7 +256,7 @@ position = Vector2(927, 94.8)
 script = ExtResource("10_4dghr")
 prop_type = "bookshelf"
 texture = ExtResource("14_fwn63")
-size = Vector2(56, 41.3)
+size = Vector2(56, 24.7)
 room_name = "唱片库"
 
 [node name="bookshelf_9" type="Node2D" parent="Props" unique_id=183849192]
@@ -264,7 +264,7 @@ position = Vector2(867, 94.8)
 script = ExtResource("10_4dghr")
 prop_type = "bookshelf"
 texture = ExtResource("14_fwn63")
-size = Vector2(56, 41.3)
+size = Vector2(56, 24.7)
 room_name = "唱片库"
 
 [node name="bookshelf_10" type="Node2D" parent="Props" unique_id=555176768]
@@ -272,7 +272,7 @@ position = Vector2(999, 94.8)
 script = ExtResource("10_4dghr")
 prop_type = "bookshelf"
 texture = ExtResource("14_fwn63")
-size = Vector2(56, 41.3)
+size = Vector2(56, 24.7)
 room_name = "唱片库"
 
 [node name="display_case_11" type="Node2D" parent="Props" unique_id=2039032390]
@@ -349,7 +349,7 @@ position = Vector2(559.8, 368.4)
 script = ExtResource("10_4dghr")
 prop_type = "filing_cabinet"
 texture = ExtResource("13_ohcmw")
-size = Vector2(33.6, 28.1)
+size = Vector2(33.6, 49.1)
 room_name = "台长办公室"
 
 [node name="chair_20" type="Node2D" parent="Props" unique_id=447751232]

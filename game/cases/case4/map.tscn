@@ -99,7 +99,7 @@ position = Vector2(345, 94.8)
 script = ExtResource("9_mgtnl")
 prop_type = "bookshelf"
 texture = ExtResource("11_8ber5")
-size = Vector2(56, 41.3)
+size = Vector2(56, 24.7)
 room_name = "书房"
 
 [node name="desk_2" type="Node2D" parent="Props" unique_id=33322699]

@@ -48,7 +48,7 @@
   "sheet": "living",
   "size": [
    56.0,
-   41.3
+   24.7
   ],
   "block": true,
   "rug": false
@@ -102,7 +102,7 @@
   "sheet": "bedroom",
   "size": [
    56.0,
-   17.7
+   31.5
   ],
   "block": true,
   "rug": false
@@ -111,7 +111,7 @@
   "sheet": "bedroom",
   "size": [
    30.8,
-   30.6
+   25.1
   ],
   "block": true,
   "rug": false
@@ -156,7 +156,7 @@
   "sheet": "bedroom",
   "size": [
    50.4,
-   30.7
+   31.1
   ],
   "block": true,
   "rug": false
@@ -273,7 +273,7 @@
   "sheet": "venue",
   "size": [
    128.8,
-   20.1
+   36.2
   ],
   "block": true,
   "rug": false
@@ -291,7 +291,7 @@
   "sheet": "venue",
   "size": [
    39.2,
-   46.7
+   42.4
   ],
   "block": true,
   "rug": false
@@ -309,7 +309,7 @@
   "sheet": "venue",
   "size": [
    33.6,
-   28.1
+   49.1
   ],
   "block": true,
   "rug": false
@@ -318,7 +318,7 @@
   "sheet": "venue",
   "size": [
    67.2,
-   14.4
+   45.1
   ],
   "block": true,
   "rug": false

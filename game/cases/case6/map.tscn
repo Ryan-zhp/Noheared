@@ -229,7 +229,7 @@ position = Vector2(676.2, 83.1)
 script = ExtResource("11_30quu")
 prop_type = "drawers"
 texture = ExtResource("15_6yyi3")
-size = Vector2(50.4, 30.7)
+size = Vector2(50.4, 31.1)
 room_name = "餐厅"
 
 [node name="plant_4" type="Node2D" parent="Props" unique_id=588951425]
@@ -299,7 +299,7 @@ position = Vector2(259, 324.8)
 script = ExtResource("11_30quu")
 prop_type = "bookshelf"
 texture = ExtResource("21_6obyf")
-size = Vector2(56, 41.3)
+size = Vector2(56, 24.7)
 room_name = "书房"
 
 [node name="desk_12" type="Node2D" parent="Props" unique_id=81998624]
@@ -450,7 +450,7 @@ position = Vector2(440.2, 649.1)
 script = ExtResource("11_30quu")
 prop_type = "drawers"
 texture = ExtResource("15_6yyi3")
-size = Vector2(50.4, 30.7)
+size = Vector2(50.4, 31.1)
 flip_h = true
 room_name = "客房A"
 
@@ -477,7 +477,7 @@ position = Vector2(690.2, 649.1)
 script = ExtResource("11_30quu")
 prop_type = "drawers"
 texture = ExtResource("15_6yyi3")
-size = Vector2(50.4, 30.7)
+size = Vector2(50.4, 31.1)
 room_name = "客房B"
 
 [node name="rug_round_32" type="Node2D" parent="Props" unique_id=1297046683]
@@ -512,5 +512,5 @@ position = Vector2(1012.2, 665.1)
 script = ExtResource("11_30quu")
 prop_type = "drawers"
 texture = ExtResource("15_6yyi3")
-size = Vector2(50.4, 30.7)
+size = Vector2(50.4, 31.1)
 room_name = "客房C"

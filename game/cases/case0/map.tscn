@@ -59,7 +59,7 @@ position = Vector2(343, 138)
 script = ExtResource("7_a1ld6")
 prop_type = "filing_cabinet"
 texture = ExtResource("9_g2ygm")
-size = Vector2(33.6, 28.1)
+size = Vector2(33.6, 49.1)
 room_name = "交接室"
 
 [node name="bench_2" type="Node2D" parent="Props" unique_id=880622466]
@@ -91,5 +91,5 @@ position = Vector2(766, 304)
 script = ExtResource("7_a1ld6")
 prop_type = "drawers"
 texture = ExtResource("13_4ynnj")
-size = Vector2(50.4, 30.7)
+size = Vector2(50.4, 31.1)
 room_name = "放映室"
