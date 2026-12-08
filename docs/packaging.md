@@ -84,7 +84,7 @@ Linux 用户解压后可能需要 `chmod +x earwitness.x86_64`。`game/export/` 
 
 ### CI
 
-`.github/workflows/ci.yml` 在 push 到 `main` 和每个 PR 上运行：lint → 导入 + 测试 → 用 `barichello/godot-ci:4.7.2` 容器（自带导出模板）按矩阵导出 Linux、Windows。产物在该次运行页面的 Artifacts 里（Linux / Windows 各一个），下载即可发布。
+`.github/workflows/ci.yml` 在 push 到 `main` 和每个 PR 上运行：lint → 导入 + 测试 → 用 `barichello/godot-ci:4.7.2` 容器（自带导出模板）按矩阵导出 Linux、Windows。产物在该次运行页面的 Artifacts 里（`earwitness-Linux`、`earwitness-Windows`），下载即可发布。
 
 升级 Godot 版本时要同时改：`ci.yml` 里的 `GODOT_VERSION` 和两处容器标签、本地编辑器与导出模板、[setup.md](setup.md) 和 AGENTS.md 里的版本号。
 

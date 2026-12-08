@@ -6,7 +6,7 @@
 
 ### 0.1 必须遵守的项目约束
 
-- 只改 `game/`、`tools/`、`docs/`、`README.md`、`AGENTS.md`，不碰 `legacy/`。
+- 只改 `.github/workflows/`、`game/`、`tools/`、`docs/`、`README.md`、`AGENTS.md`，不碰 `legacy/`。
 - `TimelineClock` 是唯一时间源。角色位置只来自 `TrackMath.sample`。任何新显示逻辑（防重叠、高亮、复盘）都是纯显示，不能改变角色的实际轨迹，也不能在帧之间保存会影响结果的状态。`tests/test_seek_consistency.gd` 必须继续通过。
 - 编辑器插件会用到的脚本（数据资源、`CaseJson`、`CaseValidator`、`CaseMap` 与地图节点、`UiTheme` 等）保持 `@tool`。
 - `case.json` 是源数据。case1、2、3、8、9 的源头是 `case.play`，改这几个案件的内容就改剧本，再用 `tools/compose_case.py` 编译。`case.tres` / `map.tscn` 只能由导入 CLI 生成，不要手改。
