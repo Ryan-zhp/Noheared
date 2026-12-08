@@ -130,15 +130,20 @@ CATALOG = {
 PORTRAITS_OUT = ROOT / "game" / "art" / "portraits"
 POSTERS_OUT = ROOT / "game" / "art" / "posters"
 # portraits_<n>.jpg：洋红底 3x3 肖像表，每格对应 "<案件>/<角色 ID>"，空串表示不用
-PORTRAITS = [
-    ["case1/A", "case1/B", "case1/C", "case2/D", "case2/E", "case2/F", "case2/G", "case3/H", "case3/I"],
-    ["case3/J", "case3/K", "case3/L", "case3/M", "case4/A", "case4/B", "case4/C", "case4/D", "case4/E"],
-    ["case4/F", "case5/A", "case5/B", "case5/C", "case5/D", "case5/E", "case5/F", "case5/G", "case5/H"],
-    ["case5/I", "case5/J", "case6/A", "case6/B", "case6/C", "case6/D", "case6/E", "case6/F", "case6/G"],
-    ["case6/H", "case6/I", "case6/J", "case7/A", "case7/B", "case7/C", "case7/D", "case7/E", "case7/F"],
-    ["case7/G", "case7/H", "case8/A", "case8/B", "case8/C", "case8/D", "case8/E", "case8/F", "case8/G"],
-    ["case8/H", "case9/A", "case9/B", "case9/C", "case9/D", "case9/E", "case9/F", "case9/G"],
-]
+PORTRAITS = {
+    # 旧版 case1–3 的人物已经换过；不能再切出他们的头像，即便角色 ID 恰好相同。
+    "portraits_1": [],
+    "portraits_2": ["", "", "", "", "case4/A", "case4/B", "case4/C", "case4/D", "case4/E"],
+    "portraits_3": ["case4/F", "case5/A", "case5/B", "case5/C", "case5/D", "case5/E", "case5/F", "case5/G", "case5/H"],
+    "portraits_4": ["case5/I", "case5/J", "case6/A", "case6/B", "case6/C", "case6/D", "case6/E", "case6/F", "case6/G"],
+    "portraits_5": ["case6/H", "case6/I", "case6/J", "case7/A", "case7/B", "case7/C", "case7/D", "case7/E", "case7/F"],
+    "portraits_6": ["case7/G", "case7/H", "case8/A", "case8/B", "case8/C", "case8/D", "case8/E", "case8/F", "case8/G"],
+    "portraits_7": ["case8/H", "case9/A", "case9/B", "case9/C", "case9/D", "case9/E", "case9/F", "case9/G"],
+    "portraits_8": ["case0/A", "case0/B", "case0/C"],
+    "portraits_9": ["case1/A", "case1/B", "case1/C", "case1/D", "case1/E", "case1/F"],
+    "portraits_10": ["case2/A", "case2/B", "case2/C", "case2/D", "case2/E", "case2/F", "case2/G"],
+    "portraits_11": ["case3/A", "case3/B", "case3/C", "case3/D", "case3/E", "case3/F", "case3/G"],
+}
 # 肖像取边框内宽度的这一比例（贴顶、水平居中），让脸在圆形徽章里够大
 PORTRAIT_FACE = 0.74
 PORTRAIT_SIZE = 160
@@ -242,12 +247,19 @@ def title_assets() -> None:
 
 def portraits() -> None:
     """人物肖像：每格去掉洋红底和米色边框，取头肩部分的正方形。"""
-    for sheet, names in enumerate(PORTRAITS, start=1):
-        with Image.open(SOURCES / f"portraits_{sheet}.jpg") as src:
+    for path in sorted(SOURCES.glob("portraits_*.jpg")):
+        if path.stem not in PORTRAITS:
+            raise SystemExit(f"{path.name}: 请先在 PORTRAITS 登记格子对应的角色")
+        names = PORTRAITS[path.stem]
+        if not names:
+            continue
+        with Image.open(path) as src:
             rgb = np.asarray(src.convert("RGB"), dtype=np.float32)
         _, alpha = key_out(rgb, background_color(rgb))
         h, w = alpha.shape
         for i, key in enumerate(names):
+            if not key:
+                continue
             r, c = divmod(i, 3)
             y_off, x_off = r * h // 3, c * w // 3
             ys, xs = np.nonzero(alpha[y_off : (r + 1) * h // 3, x_off : (c + 1) * w // 3] > 0.5)
