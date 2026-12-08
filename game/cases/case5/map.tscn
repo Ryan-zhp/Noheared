@@ -212,7 +212,7 @@ position = Vector2(317.2, 62.8)
 script = ExtResource("13_3etla")
 prop_type = "deck_chair"
 texture = ExtResource("14_j6v58")
-size = Vector2(36.4, 55.5)
+size = Vector2(36.4, 57.5)
 room_name = "露天甲板"
 
 [node name="deck_chair_1" type="Node2D" parent="Props" unique_id=266031455]
@@ -220,7 +220,7 @@ position = Vector2(365.2, 62.8)
 script = ExtResource("13_3etla")
 prop_type = "deck_chair"
 texture = ExtResource("14_j6v58")
-size = Vector2(36.4, 55.5)
+size = Vector2(36.4, 57.5)
 room_name = "露天甲板"
 
 [node name="lifebuoy_2" type="Node2D" parent="Props" unique_id=940198739]
@@ -228,7 +228,7 @@ position = Vector2(113.2, 157.7)
 script = ExtResource("13_3etla")
 prop_type = "lifebuoy"
 texture = ExtResource("15_0dmyp")
-size = Vector2(36.4, 34.6)
+size = Vector2(36.4, 35.1)
 blocks = false
 room_name = "露天甲板"
 
@@ -237,7 +237,7 @@ position = Vector2(73.2, 157.7)
 script = ExtResource("13_3etla")
 prop_type = "lifebuoy"
 texture = ExtResource("15_0dmyp")
-size = Vector2(36.4, 34.6)
+size = Vector2(36.4, 35.1)
 blocks = false
 room_name = "露天甲板"
 
@@ -246,7 +246,7 @@ position = Vector2(92.8, 93.8)
 script = ExtResource("13_3etla")
 prop_type = "bench"
 texture = ExtResource("16_pcejt")
-size = Vector2(75.6, 53.5)
+size = Vector2(75.6, 23.9)
 flip_h = true
 room_name = "露天甲板"
 
@@ -255,7 +255,7 @@ position = Vector2(592.2, 63.1)
 script = ExtResource("13_3etla")
 prop_type = "drawers"
 texture = ExtResource("17_4tcsl")
-size = Vector2(50.4, 56.2)
+size = Vector2(50.4, 30.7)
 room_name = "餐厅"
 
 [node name="plant_6" type="Node2D" parent="Props" unique_id=291498430]
@@ -263,7 +263,7 @@ position = Vector2(725.4, 54.1)
 script = ExtResource("13_3etla")
 prop_type = "plant"
 texture = ExtResource("18_wrdvs")
-size = Vector2(39.2, 38.2)
+size = Vector2(39.2, 33.5)
 flip_h = true
 room_name = "餐厅"
 
@@ -272,7 +272,7 @@ position = Vector2(956.8, 89.1)
 script = ExtResource("13_3etla")
 prop_type = "roulette"
 texture = ExtResource("19_bn806")
-size = Vector2(75.6, 76.2)
+size = Vector2(75.6, 81.3)
 room_name = "赌场"
 
 [node name="card_table_8" type="Node2D" parent="Props" unique_id=1197363624]
@@ -280,7 +280,7 @@ position = Vector2(1042.2, 103.4)
 script = ExtResource("13_3etla")
 prop_type = "card_table"
 texture = ExtResource("20_y63pi")
-size = Vector2(78.4, 72.8)
+size = Vector2(78.4, 80)
 room_name = "赌场"
 
 [node name="theatre_seats_9" type="Node2D" parent="Props" unique_id=1170662161]
@@ -288,7 +288,7 @@ position = Vector2(127.4, 406.9)
 script = ExtResource("13_3etla")
 prop_type = "theatre_seats"
 texture = ExtResource("21_bgmak")
-size = Vector2(128.8, 51.8)
+size = Vector2(128.8, 20.1)
 flip_h = true
 room_name = "音乐厅"
 
@@ -297,7 +297,7 @@ position = Vector2(365.4, 304.1)
 script = ExtResource("13_3etla")
 prop_type = "plant"
 texture = ExtResource("18_wrdvs")
-size = Vector2(39.2, 38.2)
+size = Vector2(39.2, 33.5)
 room_name = "音乐厅"
 
 [node name="plant_11" type="Node2D" parent="Props" unique_id=1601005894]
@@ -305,7 +305,7 @@ position = Vector2(74.6, 455.9)
 script = ExtResource("13_3etla")
 prop_type = "plant"
 texture = ExtResource("18_wrdvs")
-size = Vector2(39.2, 38.2)
+size = Vector2(39.2, 33.5)
 room_name = "音乐厅"
 
 [node name="barrel_12" type="Node2D" parent="Props" unique_id=341287254]
@@ -313,7 +313,7 @@ position = Vector2(454.6, 451.9)
 script = ExtResource("13_3etla")
 prop_type = "barrel"
 texture = ExtResource("22_fhd32")
-size = Vector2(39.2, 46.1)
+size = Vector2(39.2, 40.3)
 flip_h = true
 room_name = "厨房"
 
@@ -322,7 +322,7 @@ position = Vector2(929.6, 374.2)
 script = ExtResource("13_3etla")
 prop_type = "chair"
 texture = ExtResource("23_vutat")
-size = Vector2(25.2, 50.4)
+size = Vector2(25.2, 27.6)
 flip_h = true
 room_name = "医务室"
 
@@ -331,7 +331,7 @@ position = Vector2(764.6, 455.9)
 script = ExtResource("13_3etla")
 prop_type = "plant"
 texture = ExtResource("18_wrdvs")
-size = Vector2(39.2, 38.2)
+size = Vector2(39.2, 33.5)
 flip_h = true
 room_name = "医务室"
 
@@ -340,7 +340,7 @@ position = Vector2(174.2, 712)
 script = ExtResource("13_3etla")
 prop_type = "map_table"
 texture = ExtResource("24_pm6pp")
-size = Vector2(78.4, 78.1)
+size = Vector2(78.4, 73.5)
 flip_h = true
 room_name = "船长室"
 
@@ -349,7 +349,7 @@ position = Vector2(99.6, 726.2)
 script = ExtResource("13_3etla")
 prop_type = "chair"
 texture = ExtResource("23_vutat")
-size = Vector2(25.2, 50.4)
+size = Vector2(25.2, 27.6)
 flip_h = true
 room_name = "船长室"
 
@@ -358,7 +358,7 @@ position = Vector2(446.8, 687.5)
 script = ExtResource("13_3etla")
 prop_type = "rug_round"
 texture = ExtResource("25_4v8vn")
-size = Vector2(75.6, 61.1)
+size = Vector2(75.6, 73.8)
 flip_h = true
 blocks = false
 rug = true
@@ -369,7 +369,7 @@ position = Vector2(492.4, 635.1)
 script = ExtResource("13_3etla")
 prop_type = "nightstand"
 texture = ExtResource("26_lhiks")
-size = Vector2(30.8, 60.2)
+size = Vector2(30.8, 30.6)
 room_name = "豪华套房"
 
 [node name="vanity_19" type="Node2D" parent="Props" unique_id=100736328]
@@ -377,7 +377,7 @@ position = Vector2(485.2, 711.2)
 script = ExtResource("13_3etla")
 prop_type = "vanity"
 texture = ExtResource("27_77ntg")
-size = Vector2(64.4, 68.5)
+size = Vector2(64.4, 33.2)
 room_name = "豪华套房"
 
 [node name="armchair_20" type="Node2D" parent="Props" unique_id=2002454052]
@@ -385,7 +385,7 @@ position = Vector2(402, 702.1)
 script = ExtResource("13_3etla")
 prop_type = "armchair"
 texture = ExtResource("28_cc7pa")
-size = Vector2(42, 50.2)
+size = Vector2(42, 42)
 room_name = "豪华套房"
 
 [node name="plant_21" type="Node2D" parent="Props" unique_id=1932078407]
@@ -393,7 +393,7 @@ position = Vector2(545.4, 745.9)
 script = ExtResource("13_3etla")
 prop_type = "plant"
 texture = ExtResource("18_wrdvs")
-size = Vector2(39.2, 38.2)
+size = Vector2(39.2, 33.5)
 flip_h = true
 room_name = "豪华套房"
 
@@ -402,7 +402,7 @@ position = Vector2(990.8, 687.5)
 script = ExtResource("13_3etla")
 prop_type = "rug_round"
 texture = ExtResource("25_4v8vn")
-size = Vector2(75.6, 61.1)
+size = Vector2(75.6, 73.8)
 blocks = false
 rug = true
 room_name = "普通客房"
@@ -420,7 +420,7 @@ position = Vector2(1057.6, 734.2)
 script = ExtResource("13_3etla")
 prop_type = "chair"
 texture = ExtResource("23_vutat")
-size = Vector2(25.2, 50.4)
+size = Vector2(25.2, 27.6)
 flip_h = true
 room_name = "普通客房"
 
@@ -429,7 +429,7 @@ position = Vector2(982.2, 717.1)
 script = ExtResource("13_3etla")
 prop_type = "drawers"
 texture = ExtResource("17_4tcsl")
-size = Vector2(50.4, 56.2)
+size = Vector2(50.4, 30.7)
 flip_h = true
 room_name = "普通客房"
 
@@ -438,7 +438,7 @@ position = Vector2(770.2, 724.9)
 script = ExtResource("13_3etla")
 prop_type = "round_table"
 texture = ExtResource("30_7dps3")
-size = Vector2(78.4, 79.8)
+size = Vector2(78.4, 78.7)
 room_name = "船员休息室"
 
 [node name="drawers_27" type="Node2D" parent="Props" unique_id=251470562]
@@ -446,6 +446,6 @@ position = Vector2(692.2, 693.1)
 script = ExtResource("13_3etla")
 prop_type = "drawers"
 texture = ExtResource("17_4tcsl")
-size = Vector2(50.4, 56.2)
+size = Vector2(50.4, 30.7)
 flip_h = true
 room_name = "船员休息室"
