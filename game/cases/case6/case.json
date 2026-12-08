@@ -4,7 +4,7 @@
  "title": "血色晚宴",
  "description": "一座偏远的古堡中，老爷在晚宴上离奇中毒身亡。十位宾客各怀鬼胎，真凶就藏在这些人之中。",
  "duration": 1800,
- "truth": "",
+ "truth": "管家应主人要求去酒窖取酒，等到餐厅里传过一轮酒杯，才有人注意到老爷脸色不对。倒地前他指的是酒，不是刚刚夸过的羊排。女仆见过穿紫色礼服的夫人往酒窖去，夫人也承认那瓶酒是她挑的。她被迫嫁入陈家，与画家的关系又已被丈夫发现，这些都让人先怀疑她。可是听到后半场，画家打断了众人：老爷曾以夫人的名誉相威胁，是他瞒着夫人在酒里下了毒。挑酒、斟酒和真正下毒并不是同一件事。侦探最后带走了两个人，承认亲手投毒的是画家。",
  "cover": "manor",
  "map": {
   "floors": [
@@ -1045,7 +1045,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case6/A.wav",
-   "voice_prompt_text": "托你的福，还死不了。倒是你，医学研究做得怎么样了？"
+   "voice_prompt_text": "托你的福，还死不了。倒是你，医学研究做得怎么样了？",
+   "description": "黑石古堡的主人。今晚由他做东，请亲友共进晚餐。"
   },
   {
    "id": "B",
@@ -1424,7 +1425,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case6/B.wav",
-   "voice_prompt_text": "爱？我早就没有了。当年是被迫嫁进来的。"
+   "voice_prompt_text": "爱？我早就没有了。当年是被迫嫁进来的。",
+   "description": "古堡的女主人，陪丈夫接待来客，也在席间为他斟酒。"
   },
   {
    "id": "C",
@@ -1785,7 +1787,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case6/C.wav",
-   "voice_prompt_text": "请不要随意指控。事发时，每个人都有不在场证明。"
+   "voice_prompt_text": "请不要随意指控。事发时，每个人都有不在场证明。",
+   "description": "打理古堡的日常事务，迎宾、领客入席和取酒都由他经手。"
   },
   {
    "id": "D",
@@ -1948,7 +1951,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case6/D.wav",
-   "voice_prompt_text": "今晚的主菜是红酒炖羊排，我已经准备就绪。"
+   "voice_prompt_text": "今晚的主菜是红酒炖羊排，我已经准备就绪。",
+   "description": "负责厨房，今晚为客人准备的主菜是红酒炖羊排。"
   },
   {
    "id": "E",
@@ -2345,7 +2349,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case6/E.wav",
-   "voice_prompt_text": "管家先生，老爷和夫人最近是不是吵架了？我看夫人总是闷闷不乐。"
+   "voice_prompt_text": "管家先生，老爷和夫人最近是不是吵架了？我看夫人总是闷闷不乐。",
+   "description": "在古堡帮佣，晚宴开始前整理餐具，开席后往返上菜。"
   },
   {
    "id": "F",
@@ -2688,7 +2693,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case6/F.wav",
-   "voice_prompt_text": "什么？！那管家先生，您确定酒瓶在酒窖中是完好的吗？"
+   "voice_prompt_text": "什么？！那管家先生，您确定酒瓶在酒窖中是完好的吗？",
+   "description": "受托处理陈家的法律事务，来赴宴时也带着待核对的文件。"
   },
   {
    "id": "G",
@@ -3067,7 +3073,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case6/G.wav",
-   "voice_prompt_text": "根据我的判断，毒药是在酒窖中被投入的，而非餐桌上。"
+   "voice_prompt_text": "根据我的判断，毒药是在酒窖中被投入的，而非餐桌上。",
+   "description": "主人的老朋友，行医多年，两人见面便谈起身体和近况。"
   },
   {
    "id": "H",
@@ -3590,7 +3597,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case6/H.wav",
-   "voice_prompt_text": "叔叔好！好久不见，您看起来还是那么精神。"
+   "voice_prompt_text": "叔叔好！好久不见，您看起来还是那么精神。",
+   "description": "来探望叔叔的晚辈，随家人一起出席今晚的宴会。"
   },
   {
    "id": "I",
@@ -3915,7 +3923,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case6/I.wav",
-   "voice_prompt_text": "老爷威胁要毁掉夫人的名誉。我...我没有选择。"
+   "voice_prompt_text": "老爷威胁要毁掉夫人的名誉。我...我没有选择。",
+   "description": "来访的肖像画家，欣赏古堡里的画，也喜欢谈人物的神韵。"
   },
   {
    "id": "J",
@@ -4168,7 +4177,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case6/J.wav",
-   "voice_prompt_text": "夫人，请留步。在查清真相之前，所有人都不能离开。"
+   "voice_prompt_text": "夫人，请留步。在查清真相之前，所有人都不能离开。",
+   "description": "受主人邀请来到黑石古堡的私家侦探，初来时由管家引路。"
   }
  ],
  "voice_lines": [
@@ -5617,7 +5627,24 @@
    "tts": "cosyvoice"
   }
  ],
- "sfx": [],
+ "sfx": [
+  {
+   "time": 520,
+   "duration": 1.6,
+   "audio": "audio/sfx_thud.ogg",
+   "label": "座椅边的倒地声",
+   "loudness": 0.95,
+   "attach_to": "A"
+  },
+  {
+   "time": 1265,
+   "duration": 1.6,
+   "audio": "audio/sfx_knock.ogg",
+   "label": "古堡门响",
+   "loudness": 0.8,
+   "attach_to": "C"
+  }
+ ],
  "questions": [
   {
    "id": "q1",
@@ -5670,14 +5697,44 @@
   {
    "id": "q5",
    "kind": "character",
-   "prompt": "真正的凶手是谁？",
+   "prompt": "谁承认亲自在酒里下了毒？",
    "options": [
     "夫人",
     "管家",
     "侄女",
-    "厨师"
+    "画家"
    ],
-   "answer": "夫人"
+   "answer": "画家"
+  }
+ ],
+ "truth_beats": [
+  {
+   "t": 275.0,
+   "text": "先听是谁点酒，再听是谁去取。"
+  },
+  {
+   "t": 518.0,
+   "text": "倒下以前，老爷最后指的是哪样东西？"
+  },
+  {
+   "t": 741.0,
+   "text": "医生把出问题的环节定位在取酒，而非上桌。"
+  },
+  {
+   "t": 811.0,
+   "text": "女仆凭什么认出酒窖附近的人？"
+  },
+  {
+   "t": 888.0,
+   "text": "夫人承认选过这瓶酒，不等于已经承认投毒。"
+  },
+  {
+   "t": 1104.0,
+   "text": "画家解释老爷已发现的那段关系。"
+  },
+  {
+   "t": 1145.0,
+   "text": "区分两个人的责任：听画家说是谁亲手下毒。"
   }
  ]
 }
