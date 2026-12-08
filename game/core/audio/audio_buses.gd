@@ -2,10 +2,13 @@ class_name AudioBuses
 extends RefCounted
 ## 运行时创建并维护混音总线：Room（同房间）、Muffled（隔一道门）、Far（穿透多个房间）。
 
+const SFX := &"WorkbenchSFX"
 const MASTER := &"Master"
 
 
 static func setup() -> void:
+	if AudioServer.get_bus_index(SFX) == -1:
+		_add_bus(SFX, [])
 	if AudioServer.get_bus_index(Acoustics.BUS_ROOM) == -1:
 		_add_bus(Acoustics.BUS_ROOM, [_reverb(0.25, 0.10)])
 	if AudioServer.get_bus_index(Acoustics.BUS_MUFFLED) == -1:

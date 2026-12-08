@@ -7,6 +7,7 @@ extends Node
 ## 台词被清楚听到时每帧都会发出；接收方自行去重。
 signal line_heard(index: int)
 signal sfx_heard(index: int)
+signal level_sampled(level: float)
 
 const DRIFT_TOLERANCE := 0.12
 const FOOTSTEP_LOUDNESS := 0.3
@@ -105,12 +106,14 @@ func _process(_delta: float) -> void:
 		return
 	var t := clock.time
 	var listener_room := listener.room_name()
-	_update_voices(t, listener_room)
-	_update_sfx(t, listener_room)
-	_update_footsteps(listener_room)
+	var peak := _update_voices(t, listener_room)
+	peak = maxf(peak, _update_sfx(t, listener_room))
+	peak = maxf(peak, _update_footsteps(listener_room))
+	level_sampled.emit(peak * AppSettings.current.volume("master") if clock.playing else 0.0)
 
 
-func _update_voices(t: float, listener_room: StringName) -> void:
+func _update_voices(t: float, listener_room: StringName) -> float:
+	var peak := 0.0
 	active_lines.clear()
 	var speaking := {}
 	var keep := {}
@@ -130,12 +133,17 @@ func _update_voices(t: float, listener_room: StringName) -> void:
 		keep[i] = true
 		var pose := actors.get_pose(line.speaker)
 		var pos := pose.position if pose else Vector2.ZERO
-		_drive(_voice, i, line.stream, t - line.start, pos, result, line.volume_db + AppSettings.current.gain("voice"))
+		var gain := line.volume_db + AppSettings.current.gain("voice")
+		if result.audible():
+			peak = maxf(peak, db_to_linear(result.gain_db + gain))
+		_drive(_voice, i, line.stream, t - line.start, pos, result, gain)
 	_release_missing(_voice, keep)
 	actors.set_speaking(speaking)
+	return peak
 
 
-func _update_sfx(t: float, listener_room: StringName) -> void:
+func _update_sfx(t: float, listener_room: StringName) -> float:
+	var peak := 0.0
 	var keep := {}
 	for i in active_sfx_indices(case_data.sfx_events, t):
 		var ev := case_data.sfx_events[i]
@@ -155,11 +163,16 @@ func _update_sfx(t: float, listener_room: StringName) -> void:
 		if ev.stream == null:
 			continue
 		keep[i] = true
-		_drive(_sfx, i, ev.stream, t - ev.time, pos, result, ev.volume_db + AppSettings.current.gain("sfx"))
+		var gain := ev.volume_db + AppSettings.current.gain("sfx")
+		if result.audible():
+			peak = maxf(peak, db_to_linear(result.gain_db + gain))
+		_drive(_sfx, i, ev.stream, t - ev.time, pos, result, gain)
 	_release_missing(_sfx, keep)
+	return peak
 
 
-func _update_footsteps(listener_room: StringName) -> void:
+func _update_footsteps(listener_room: StringName) -> float:
+	var peak := 0.0
 	for c in case_data.characters:
 		var pose := actors.get_pose(c.id)
 		var em: SoundEmitter = _footsteps.get(c.id)
@@ -175,12 +188,15 @@ func _update_footsteps(listener_room: StringName) -> void:
 			em = _acquire()
 			_footsteps[c.id] = em
 		var result := acoustics.resolve(listener_room, actors.get_room_name(c.id), FOOTSTEP_LOUDNESS)
+		if result.audible():
+			peak = maxf(peak, db_to_linear(result.gain_db + FOOTSTEP_GAIN_DB) * AppSettings.current.volume("steps"))
 		em.global_position = pose.position
 		em.set_target(
 			result.bus, result.gain_db + FOOTSTEP_GAIN_DB + AppSettings.current.gain("steps"), result.audible()
 		)
 		if not em.playing or em.stream != stream:
 			em.start(stream, randf() * 0.4, false, clock.speed)
+	return peak
 
 
 func _drive(

@@ -227,6 +227,12 @@ func _build_hud() -> void:
 	_bar.offset_right = -SIDE_WIDTH
 	root.add_child(_bar)
 	_bar.setup(clock)
+	_bar.annotation_requested.connect(_prompt_annotation)
+	scheduler.level_sampled.connect(
+		func(level: float) -> void:
+			_bar.instrument.level = level
+			_bar.instrument.queue_redraw()
+	)
 	_bar.line_requested.connect(_jump_line)
 
 	_overlay = AnnotationOverlay.new()
@@ -288,18 +294,25 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and _map_area().has_point(event.position):
 			focus.release_focus()
 	if event.is_action_pressed("toggle_play"):
+		_bar.click.strike()
 		clock.toggle()
 	elif event.is_action_pressed("seek_back"):
+		_bar.click.strike()
 		clock.skip(-5.0)
 	elif event.is_action_pressed("seek_forward"):
+		_bar.click.strike()
 		clock.skip(5.0)
 	elif event.is_action_pressed("previous_line"):
+		_bar.click.strike()
 		_jump_line(-1)
 	elif event.is_action_pressed("next_line"):
+		_bar.click.strike()
 		_jump_line(1)
 	elif event.is_action_pressed("add_annotation"):
+		_bar.click.strike()
 		_prompt_annotation()
 	elif event.is_action_pressed("cycle_speed"):
+		_bar.click.strike()
 		clock.cycle_speed()
 	elif event is InputEventMouseButton and event.pressed:
 		var on_map := _map_area().has_point(event.position)
