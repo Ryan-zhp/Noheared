@@ -26,6 +26,8 @@ $G --headless --path . --script res://addons/case_editor/import_cli.gd    # 只�
 $G --headless -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ignoreHeadlessMode -a res://tests
 ```
 
+导入稳定性：在上述导入后记录生成文件，再运行一次 `import_cli.gd`，两次输出须逐字节一致；对未改源文件的案件，`git diff -- game/cases/` 中不应出现无关改动。
+
 改了剧本还要跑 `python3 tools/compose_case.py <case> --check` 和 `python3 tools/pacing.py <case>`，不能有节奏错误。
 
 UI 改动需要截图自查：临时写一个 `extends SceneTree` 的脚本，不加 `--headless` 运行，用 `root.get_texture().get_image().save_png()` 截图，查完删掉脚本，不要提交。

@@ -30,7 +30,16 @@ static func import_dir(case_dir: String) -> CaseData:
 	if err != OK:
 		push_error("打包地图失败：%s" % error_string(err))
 		return null
-	ResourceSaver.save(packed, map_path)
+	if FileAccess.file_exists(map_path):
+		var previous := ResourceLoader.load(map_path, "PackedScene", ResourceLoader.CACHE_MODE_IGNORE) as PackedScene
+		if not previous:
+			push_error("读不到旧地图：%s" % map_path)
+			return null
+		_keep_node_ids(packed, previous)
+	err = ResourceSaver.save(packed, map_path)
+	if err != OK:
+		push_error("保存地图失败：%s" % error_string(err))
+		return null
 
 	var case_data := build_case(data, case_dir)
 	case_data.map_scene = ResourceLoader.load(map_path, "", ResourceLoader.CACHE_MODE_REPLACE)
@@ -39,6 +48,33 @@ static func import_dir(case_dir: String) -> CaseData:
 		push_error("保存 case.tres 失败：%s" % error_string(err))
 		return null
 	return case_data
+
+
+## PackedScene 的 node_ids 和 SceneState 的节点顺序相同。按路径匹配，不能按下标匹配：
+## 在房间列表中间插入一个房间，不应改变随后所有房间、门和家具的编号。
+static func _keep_node_ids(packed: PackedScene, previous: PackedScene) -> void:
+	var old_ids: PackedInt32Array = previous._bundled.node_ids
+	var old_state := previous.get_state()
+	var by_path := {}
+	var used := {}
+	for i in old_ids.size():
+		if old_ids[i] > 0 and not used.has(old_ids[i]):
+			by_path[old_state.get_node_path(i)] = old_ids[i]
+			used[old_ids[i]] = true
+	var state := packed.get_state()
+	var bundle := packed._bundled
+	var ids := PackedInt32Array()
+	for i in state.get_node_count():
+		var path := state.get_node_path(i)
+		var id: int = by_path.get(path, 0)
+		if id == 0:
+			id = maxi(1, path.hash() & 0x7fffffff)
+			while used.has(id):
+				id = maxi(1, (id + 1) & 0x7fffffff)
+			used[id] = true
+		ids.append(id)
+	bundle.node_ids = ids
+	packed._bundled = bundle
 
 
 static func build_map(m: Dictionary) -> CaseMap:
