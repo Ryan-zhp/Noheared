@@ -1063,6 +1063,7 @@
      "room": "化妆间"
     }
    ],
+   "description": "今晚举行独奏会的钢琴家。开演前还要在舞台上过一遍曲子。",
    "voice_prompt": "tools/voice_prompts/case7/E.wav",
    "voice_prompt_text": "赵老板，久仰大名。这座酒店的建筑风格真是令人叹为观止。"
   },
@@ -1676,6 +1677,7 @@
      "room": "道具室"
     }
    ],
+   "description": "替这场独奏联系场地的主办人，前台和后台的安排他都过问。",
    "voice_prompt": "tools/voice_prompts/case7/H.wav",
    "voice_prompt_text": "但是...今晚的酒杯不是大家一起碰杯的吗？你就不怕别人误用他的杯子？"
   },
@@ -1965,6 +1967,7 @@
      "room": "道具室"
     }
    ],
+   "description": "今晚来剧院找乔安的年轻女子，不在演出名册上。",
    "voice_prompt": "tools/voice_prompts/case6/B.wav",
    "voice_prompt_text": "爱？我早就没有了。当年是被迫嫁进来的。"
   },
@@ -2443,6 +2446,7 @@
      "room": "道具室"
     }
    ],
+   "description": "晚宁的老师，从看她练琴到登台前的准备都亲自照料。",
    "voice_prompt": "tools/voice_prompts/case7/D.wav",
    "voice_prompt_text": "老天爷...我在这个厨房做了二十年，竟然不知道这里发生了这么多事。"
   },
@@ -2867,6 +2871,7 @@
      "room": "道具室"
     }
    ],
+   "description": "谱风剧院的老板，老演出留下的档案都归他管。",
    "voice_prompt": "tools/voice_prompts/case7/A.wav",
    "voice_prompt_text": "但这些年经营不善，债务越来越多。我已经决定把酒店卖给一家地产公司。"
   },
@@ -3237,6 +3242,7 @@
      "room": "道具室"
     }
    ],
+   "description": "在剧院做清洁多年，熟悉侧幕和后台，也有记值班日志的习惯。",
    "voice_prompt": "tools/voice_prompts/case7/G.wav",
    "voice_prompt_text": "因为有些债，总要有人来讨。法律讨不了的，就只能用我的方式了。"
   },
@@ -3544,6 +3550,7 @@
      "room": "道具室"
     }
    ],
+   "description": "舞台灯光师，彩排时既要盯追光，也要与机房对时间。",
    "voice_prompt": "tools/voice_prompts/case6/I.wav",
    "voice_prompt_text": "老爷威胁要毁掉夫人的名誉。我...我没有选择。"
   }
@@ -5208,7 +5215,30 @@
    "tts": "cosyvoice"
   }
  ],
- "sfx": [],
+ "sfx": [
+  {
+   "time": 658.0,
+   "duration": 1.6,
+   "audio": "audio/sfx_thud.ogg",
+   "label": "倒地声",
+   "position": [
+    180.0,
+    475.0
+   ],
+   "loudness": 0.9
+  },
+  {
+   "time": 962.0,
+   "duration": 1.6,
+   "audio": "audio/sfx_impact.ogg",
+   "label": "道具箱合盖",
+   "position": [
+    500.0,
+    465.0
+   ],
+   "loudness": 0.75
+  }
+ ],
  "questions": [
   {
    "id": "q1",
@@ -5271,6 +5301,36 @@
     "石伯作了伪证"
    ],
    "answer": "乔安拿梵音的死要挟他"
+  }
+ ],
+ "truth_beats": [
+  {
+   "t": 313.029,
+   "text": "阮琪查看化妆间的水杯：杯里的颜色是什么时候变的？"
+  },
+  {
+   "t": 654.0,
+   "text": "彩排还没结束，林晚宁却已经站不稳了。"
+  },
+  {
+   "t": 689.353,
+   "text": "听昨夜的录音，分辨向乔安提出要求的声音。"
+  },
+  {
+   "t": 716.837,
+   "text": "对照石伯所见：白纱和钢琴家当时各在哪里？"
+  },
+  {
+   "t": 790.899,
+   "text": "旧档案里，上一位演出失利的人发生了什么事？"
+  },
+  {
+   "t": 849.817,
+   "text": "摘下白纱的人承认了哪件事，又否认了哪件？"
+  },
+  {
+   "t": 934.95,
+   "text": "把乔安交出的纸包与化妆间的水杯对上。"
   }
  ]
 }
