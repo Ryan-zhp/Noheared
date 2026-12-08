@@ -4,7 +4,7 @@
  "title": "永夜酒店谋杀案",
  "description": "百年历史的永夜酒店即将关闭。最后一晚，老板赵天豪设宴告别，却在中途离奇中毒身亡。八位宾客各怀秘密，真凶究竟是谁？",
  "duration": 1610,
- "truth": "",
+ "truth": "席间众人喝的是同一瓶酒，倒下的却只有赵天豪。把注意力从酒瓶移到那只专用水晶杯，就能听懂林婉为什么总在提醒大家别把杯子弄混。周伯给杯口下了毒；林婉以为最多只是让老板当众出丑，并不知道周伯会杀人。赵天豪的前妻苏晴死前，周伯就在门外，听见老板因账目的事威胁她。这段争吵他记了多年。酒店卖掉在即，他认定不能再让旧事被埋下去，便在最后一场宴会上替苏晴复仇。陈默对死因的判断和周伯随后认下的责任，也都指向这同一只杯子。",
  "cover": "hotel",
  "map": {
   "floors": [
@@ -762,7 +762,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case7/A.wav",
-   "voice_prompt_text": "但这些年经营不善，债务越来越多。我已经决定把酒店卖给一家地产公司。"
+   "voice_prompt_text": "但这些年经营不善，债务越来越多。我已经决定把酒店卖给一家地产公司。",
+   "description": "永夜酒店的老板，在酒店最后一晚设宴答谢来客。"
   },
   {
    "id": "B",
@@ -997,7 +998,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case7/B.wav",
-   "voice_prompt_text": "他说这样能帮苏晴姐讨回公道...我以为只是让天豪当众出丑..."
+   "voice_prompt_text": "他说这样能帮苏晴姐讨回公道...我以为只是让天豪当众出丑...",
+   "description": "应邀赴席，与赵老板相熟，说话时直呼他天豪。"
   },
   {
    "id": "C",
@@ -1232,7 +1234,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case7/C.wav",
-   "voice_prompt_text": "而那个男人呢？他把我姐当什么？情妇？工具？用完就扔？"
+   "voice_prompt_text": "而那个男人呢？他把我姐当什么？情妇？工具？用完就扔？",
+   "description": "新来的服务员，晚餐前负责布桌，开席后跟着上菜。"
   },
   {
    "id": "D",
@@ -1485,7 +1488,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case7/D.wav",
-   "voice_prompt_text": "老天爷...我在这个厨房做了二十年，竟然不知道这里发生了这么多事。"
+   "voice_prompt_text": "老天爷...我在这个厨房做了二十年，竟然不知道这里发生了这么多事。",
+   "description": "在酒店厨房做了二十年菜，最后一夜仍亲自掌勺。"
   },
   {
    "id": "E",
@@ -1810,7 +1814,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case7/E.wav",
-   "voice_prompt_text": "赵老板，久仰大名。这座酒店的建筑风格真是令人叹为观止。"
+   "voice_prompt_text": "赵老板，久仰大名。这座酒店的建筑风格真是令人叹为观止。",
+   "description": "正在为一部老酒店题材的小说搜集素材，对建筑和往事都好奇。"
   },
   {
    "id": "F",
@@ -2063,7 +2068,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case7/F.wav",
-   "voice_prompt_text": "我发现永夜酒店在过去五年里，有三起离奇的死亡事件都被认定为意外。"
+   "voice_prompt_text": "我发现永夜酒店在过去五年里，有三起离奇的死亡事件都被认定为意外。",
+   "description": "以自由撰稿人的身份赴宴，说是想写一篇关于永夜的报道。"
   },
   {
    "id": "G",
@@ -2316,7 +2322,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case7/G.wav",
-   "voice_prompt_text": "因为有些债，总要有人来讨。法律讨不了的，就只能用我的方式了。"
+   "voice_prompt_text": "因为有些债，总要有人来讨。法律讨不了的，就只能用我的方式了。",
+   "description": "在永夜服务了四十年，待客一向讲究，连告别晚宴的酒也要亲自挑。"
   },
   {
    "id": "H",
@@ -2605,7 +2612,8 @@
     }
    ],
    "voice_prompt": "tools/voice_prompts/case7/H.wav",
-   "voice_prompt_text": "但是...今晚的酒杯不是大家一起碰杯的吗？你就不怕别人误用他的杯子？"
+   "voice_prompt_text": "但是...今晚的酒杯不是大家一起碰杯的吗？你就不怕别人误用他的杯子？",
+   "description": "酒店经理，开场时替老板招呼客人，平日也要过问账目。"
   }
  ],
  "voice_lines": [
@@ -3783,7 +3791,24 @@
    "tts": "cosyvoice"
   }
  ],
- "sfx": [],
+ "sfx": [
+  {
+   "time": 493,
+   "duration": 1.6,
+   "audio": "audio/sfx_impact.ogg",
+   "label": "掌击桌面",
+   "loudness": 0.9,
+   "attach_to": "A"
+  },
+  {
+   "time": 546,
+   "duration": 1.6,
+   "audio": "audio/sfx_thud.ogg",
+   "label": "倒地声",
+   "loudness": 0.95,
+   "attach_to": "A"
+  }
+ ],
  "questions": [
   {
    "id": "q1",
@@ -3844,6 +3869,32 @@
     "李姐"
    ],
    "answer": "林婉"
+  }
+ ],
+ "truth_beats": [
+  {
+   "t": 392.0,
+   "text": "卖店的决定，让这顿饭成了真正的告别宴。"
+  },
+  {
+   "t": 546.0,
+   "text": "大家碰过杯，却只有赵老板在喝下后倒地。"
+  },
+  {
+   "t": 784.0,
+   "text": "周伯指出毒在杯子的什么地方。"
+  },
+  {
+   "t": 908.0,
+   "text": "专属水晶杯这个习惯，解释了酒瓶为什么不是关键。"
+  },
+  {
+   "t": 981.0,
+   "text": "听林婉解释自己当时究竟答应了什么。"
+  },
+  {
+   "t": 1034.0,
+   "text": "周伯说起苏晴离世当晚：他站在哪里，听到了什么？"
   }
  ]
 }
