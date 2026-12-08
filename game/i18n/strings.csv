@@ -52,7 +52,10 @@ DOT_LABEL,%s 号,No. %s
 CHOOSE,请选择,Choose…
 SUBMIT,提交答案,Submit
 RESULT,问题答对 %d/%d，身份答对 %d/%d,Questions %d/%d correct · Identities %d/%d correct
-SOLVED_TITLE,真相大白,Case solved
-SOLVED_DEFAULT,问题和身份全部答对。,All answers and identities are correct.
+RECAP,破案复盘,Case recap
+NO_TRUTH,本案暂无真相记录。,No account of the solution is on file.
+NO_BEATS,本案暂无标注的回听时刻。,No moments have been marked for replay.
+RECAP_TIMES,关键时刻 · 点击回听,Key moments · select to revisit
+RECAP_CLOSE,返回现场,Return to the scene
 MUFFLED,……（听不清）,… (muffled)
 SFX_PREFIX,【声音】,[Sound]

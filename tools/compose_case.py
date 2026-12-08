@@ -131,6 +131,7 @@ class Play:
         self.rooms: dict[str, Room] = {}
         self.links: list[Link] = []
         self.characters: dict[str, Character] = {}
+        self.truth_beats: list[dict] = []
         self.questions: list[dict] = []
         self.script: list[tuple[int, str]] = []
         self.blockers: dict[str, list[tuple[float, float, float, float]]] = {}
@@ -270,6 +271,9 @@ class Play:
                         current_ch.prompt, current_ch.prompt_text = path, prompt_text.strip()
                     else:
                         current_ch = self._parse_character(line)
+                elif section == "复盘":
+                    stamp, clue = line.split(None, 1)
+                    self.truth_beats.append({"t": parse_time(stamp), "text": clue})
                 elif section == "问题":
                     word, rest = line.split(None, 1)
                     if word == "问":
@@ -695,6 +699,11 @@ def build(case_id: str, check: bool) -> None:
         "sfx": sorted(compiled.sfx, key=lambda s: s["time"]),
         "questions": questions,
     }
+    if play.truth_beats:
+        for beat in play.truth_beats:
+            if not 0 <= beat["t"] <= duration:
+                raise PlayError(f"复盘节点 {beat['t']}s 超出案件范围 0–{duration}s")
+        case["truth_beats"] = play.truth_beats
     voiced = sum(1 for l in compiled.lines if l.get("audio"))
     last = max((l["start"] + l["duration"] for l in compiled.lines), default=0)
     print(f"{case_id}：{len(characters)} 名角色，{len(compiled.lines)} 句台词（{voiced} 句有语音），最后一句在 {last / 60:.1f} 分钟结束")

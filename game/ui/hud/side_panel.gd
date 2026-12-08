@@ -5,6 +5,7 @@ extends TabContainer
 signal seek_requested(t: float)
 signal person_selected(character_id: StringName)
 signal identity_changed(character_id: StringName, assigned: String)
+signal recap_requested
 signal answers_submitted
 
 var case_data: CaseData
@@ -18,6 +19,7 @@ var _people_scroll: ScrollContainer
 var _roster_toggle: Button
 var _people_rows: Dictionary = {}
 var _question_inputs: Dictionary = {}
+var _recap_button: Button
 var _result: Label
 var _names: Callable
 
@@ -213,6 +215,11 @@ func _build_questions() -> Control:
 	_result = Label.new()
 	_result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(_result)
+	_recap_button = Button.new()
+	_recap_button.text = tr("RECAP")
+	_recap_button.visible = save.solved
+	_recap_button.pressed.connect(func() -> void: recap_requested.emit())
+	col.add_child(_recap_button)
 	return scroll
 
 
@@ -224,6 +231,7 @@ func _on_submit() -> void:
 
 
 func show_result(r: Scoring.Result) -> void:
+	_recap_button.visible = save.solved
 	_result.text = tr("RESULT") % [r.questions_correct, r.questions_total, r.identities_correct, r.identities_total]
 	_result.text += "\n" + tr("ATTEMPTS") % save.submissions
 	if save.solved:

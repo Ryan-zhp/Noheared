@@ -34,6 +34,7 @@ mkdir -p game/cases/case8/audio
  "description": "打烊后的书店里传出争吵声……",
  "duration": 300,
  "truth": "全部答对后展示的真相文字。",
+ "truth_beats": [{"t": 5, "text": "店主追问账本的下落。"}],
  "cover": "street",
  "map": {
   "floors": ["一层"],
@@ -54,7 +55,8 @@ mkdir -p game/cases/case8/audio
 | --- | --- |
 | `id` | 与目录名一致，存档按它区分 |
 | `duration` | 录音总长（秒） |
-| `truth` | 问题和身份全对后展示的真相 |
+| `truth` | 问题和身份全对后展示的真相全文。为空给 WARN，不阻止导入。 |
+| `truth_beats` | 可选的复盘节点数组；每条 `t` 是从录音开始算起的秒数（含 0 和案件时长，超界为 ERROR），`text` 说明此时该听什么。复盘按时间排序；点节点关闭面板并定位录音，不移动监听者。省略时仍可查看真相全文。 |
 | `cover` | 备用封面：案件还没有海报时，档案室用这张小照片代替：`office` `theatre` `gallery` `study` `liner` `manor` `hotel` `tape` `street`（`game/art/title/photo_*.png`） |
 
 也可以复制一个现有案件（如 `case1`）再改，记得把 `audio/` 清空、`id` 改掉。
@@ -415,6 +417,9 @@ A 店主 #c0392b 店堂 120,150                 # id 名字 颜色 起始房间 
   答案 阁楼
 问 q2 谁拿走了账本？                         # 没有选项，或选项全是角色名 → 角色题
   答案 店员
+
+## 复盘
+00:05 店主追问账本的下落。
 
 ## 剧本
 @ 0:05                       # 新的一场，从 0 分 5 秒开始（也可写秒数）

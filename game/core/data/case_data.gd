@@ -13,6 +13,7 @@ extends Resource
 @export var questions: Array[Question] = []
 ## 全部答对后展示的真相。
 @export_multiline var truth: String = ""
+@export var truth_beats: Array[TruthBeat] = []
 ## 案件选择界面档案袋上的照片（`art/title/photo_<cover>.png`）。
 @export var cover: String = ""
 

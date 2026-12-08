@@ -13,6 +13,11 @@ const MAX_TAIL := 15.0
 
 static func validate(c: CaseData, map: CaseMap) -> PackedStringArray:
 	var issues := PackedStringArray()
+	if c.truth.strip_edges().is_empty():
+		issues.append("WARN: 缺少案件真相")
+	for beat in c.truth_beats:
+		if not is_finite(beat.time) or beat.time < 0.0 or beat.time > c.duration:
+			issues.append("ERROR: 复盘节点 %.2fs 超出案件范围：%s" % [beat.time, beat.text])
 	if c.duration <= 0.0:
 		issues.append("ERROR: 案件时长必须大于 0")
 	if c.map_scene == null and map == null:

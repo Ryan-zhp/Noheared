@@ -46,3 +46,15 @@ func test_warns_on_dead_air() -> void:
 	data.duration = 30.0
 	issues = Array(CaseValidator.validate(data, map))
 	assert_bool(issues.any(func(s: String) -> bool: return s.contains("空窗") or s.contains("留白"))).is_false()
+
+
+func test_recap_content_warnings_and_time_bounds() -> void:
+	var beat := TruthBeat.new()
+	data.truth_beats = [beat]
+	assert_bool(CaseValidator.validate(data, map).has("WARN: 缺少案件真相")).is_true()
+	for t: float in [0.0, data.duration]:
+		beat.time = t
+		assert_array(_errors(CaseValidator.validate(data, map))).is_empty()
+	for t: float in [-0.1, data.duration + 0.1]:
+		beat.time = t
+		assert_str(_errors(CaseValidator.validate(data, map))[0]).contains("复盘节点")

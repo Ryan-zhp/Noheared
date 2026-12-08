@@ -98,6 +98,11 @@ static func build_case(data: Dictionary, case_dir: String) -> CaseData:
 	c.description = data.get("description", "")
 	c.duration = float(data.get("duration", 60.0))
 	c.truth = data.get("truth", "")
+	for entry: Dictionary in data.get("truth_beats", []):
+		var beat := TruthBeat.new()
+		beat.time = float(entry.get("t", -1.0))
+		beat.text = entry.get("text", "")
+		c.truth_beats.append(beat)
 	c.cover = data.get("cover", "")
 
 	for ch: Dictionary in data.get("characters", []):
@@ -166,6 +171,11 @@ static func export_case(c: CaseData, case_dir: String) -> Dictionary:
 		"sfx": [],
 		"questions": [],
 	}
+	if not c.truth_beats.is_empty():
+		var beats := []
+		for beat in c.truth_beats:
+			beats.append({"t": beat.time, "text": beat.text})
+		out["truth_beats"] = beats
 	if c.map_scene:
 		var map := c.map_scene.instantiate() as CaseMap
 		out["map"] = export_map(map)

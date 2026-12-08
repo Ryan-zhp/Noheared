@@ -32,6 +32,7 @@ var _top: PanelContainer
 var _floor_tabs: TabBar
 var _side: SidePanel
 var _bar: TimelineBar
+var _recap: SolutionRecap
 var _subtitles: SubtitleView
 var _location: Label
 var _selected: ActorDot
@@ -195,6 +196,7 @@ func _build_hud() -> void:
 	_side.seek_requested.connect(clock.seek)
 	_side.person_selected.connect(_select_person)
 	_side.identity_changed.connect(_on_identity_changed)
+	_side.recap_requested.connect(_show_recap)
 	_side.answers_submitted.connect(_on_submit)
 
 	_bar = TimelineBar.new()
@@ -229,7 +231,8 @@ func _display_name(character_id: StringName) -> String:
 
 func _process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	listener.step(direction, Input.is_action_pressed("move_run"), delta)
+	if not (_recap and _recap.visible):
+		listener.step(direction, Input.is_action_pressed("move_run"), delta)
 	listener.modulate.a = 1.0 if listener.floor_index == map.current_floor else 0.0
 	_update_camera(minf(delta * CAMERA_FOLLOW, 1.0))
 	_update_hover()
@@ -403,15 +406,21 @@ func _on_submit() -> void:
 	save.record_submission(result)
 	_side.show_result(result)
 	if save.solved and not was_solved:
-		var dialog := AcceptDialog.new()
-		dialog.theme = ui_theme
-		dialog.title = tr("SOLVED_TITLE")
-		dialog.dialog_text = case_data.truth if case_data.truth != "" else tr("SOLVED_DEFAULT")
-		dialog.dialog_autowrap = true
-		dialog.min_size = Vector2i(560, 240)
-		add_child(dialog)
-		dialog.popup_centered()
+		_show_recap()
 	_save()
+
+
+func _show_recap() -> void:
+	if not save.solved:
+		return
+	clock.pause()
+	if not _recap:
+		_recap = SolutionRecap.new()
+		_recap.theme = ui_theme
+		_recap.setup(case_data, save.grade_label())
+		_recap.seek_requested.connect(clock.seek)
+		add_child(_recap)
+	_recap.popup_centered_clamped(Vector2i(900, 730), 0.88)
 
 
 func _save() -> void:
