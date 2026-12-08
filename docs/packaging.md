@@ -37,23 +37,23 @@ cd game && godot --headless -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ig
 ```bash
 cd game
 mkdir -p export/linux export/windows
-godot --headless --export-release Linux        # → export/linux/unheard.x86_64
-godot --headless --export-release Windows      # → export/windows/unheard.exe
+godot --headless --export-release Linux        # → export/linux/earwitness.x86_64
+godot --headless --export-release Windows      # → export/windows/earwitness.exe
 ```
 
 - 预设名区分大小写，就是 `export_presets.cfg` 里的 `name`。
 - 输出目录必须事先存在。
-- 也可以指定输出路径：`godot --headless --export-release Linux /tmp/unheard.x86_64`。
-- 调试版（带控制台输出、可连远程调试）：把 `--export-release` 换成 `--export-debug`。Windows 调试版会额外生成 `unheard.console.exe`，双击它能看到日志。
+- 也可以指定输出路径：`godot --headless --export-release Linux /tmp/earwitness.x86_64`。
+- 调试版（带控制台输出、可连远程调试）：把 `--export-release` 换成 `--export-debug`。Windows 调试版会额外生成 `earwitness.console.exe`，双击它能看到日志。
 - 在 Linux 上导出 Windows 版不需要 Wine：预设里关闭了 `application/modify_resources`（改 exe 图标 / 版本信息需要 rcedit），见第 6 节。
 
 导出后先在本机跑一下：
 
 ```bash
-./export/linux/unheard.x86_64
+./export/linux/earwitness.x86_64
 ```
 
-检查主界面 → 档案室列出全部案件且海报正常、取出档案能展开卷宗、进游戏能听到声音、给角色指认身份后棋子换成头像、存档能写入（Linux 在 `~/.local/share/godot/app_userdata/疑案追声/saves/`，Windows 在 `%APPDATA%\Godot\app_userdata\疑案追声\saves\`）。
+检查主界面 → 档案室列出全部案件且海报正常、取出档案能展开卷宗、进游戏能听到声音、给角色指认身份后棋子换成头像、存档能写入（Linux 在 `~/.local/share/godot/app_userdata/耳证/saves/`，Windows 在 `%APPDATA%\Godot\app_userdata\耳证\saves\`）。
 
 ## 4. 打包了什么
 
@@ -76,21 +76,21 @@ godot --headless --export-release Windows      # → export/windows/unheard.exe
 
 ```bash
 cd game/export
-tar czf unheard-linux-x86_64.tar.gz -C linux unheard.x86_64
-(cd windows && zip -r ../unheard-windows-x86_64.zip .)
+tar czf earwitness-linux-x86_64.tar.gz -C linux earwitness.x86_64
+(cd windows && zip -r ../earwitness-windows-x86_64.zip .)
 ```
 
-Linux 用户解压后可能需要 `chmod +x unheard.x86_64`。`game/export/` 已在 `.gitignore` 里，不要提交构建产物。
+Linux 用户解压后可能需要 `chmod +x earwitness.x86_64`。`game/export/` 已在 `.gitignore` 里，不要提交构建产物。
 
 ### CI
 
-`.github/workflows/ci.yml` 在 push 到 `main` 和每个 PR 上运行：lint → 导入 + 测试 → 用 `barichello/godot-ci:4.7.2` 容器（自带导出模板）按矩阵导出 Linux、Windows。产物在该次运行页面的 Artifacts 里（`unheard-Linux`、`unheard-Windows`），下载即可发布。
+`.github/workflows/ci.yml` 在 push 到 `main` 和每个 PR 上运行：lint → 导入 + 测试 → 用 `barichello/godot-ci:4.7.2` 容器（自带导出模板）按矩阵导出 Linux、Windows。产物在该次运行页面的 Artifacts 里（Linux / Windows 各一个），下载即可发布。
 
 升级 Godot 版本时要同时改：`ci.yml` 里的 `GODOT_VERSION` 和两处容器标签、本地编辑器与导出模板、[setup.md](setup.md) 和 AGENTS.md 里的版本号。
 
 ## 6. 定制
 
-- **游戏名**：`project.godot` 的 `config/name`（同时决定存档目录名，改了玩家旧存档会“丢失”）；Windows 预设的 `application/product_name`。
+- **游戏名**：`project.godot` 的 `config/name`（同时决定存档目录名）；Windows 预设的 `application/product_name`。当前版本已内置从 `疑案追声` 到 `耳证` 的一次性存档迁移；以后再改名需要另加迁移。
 - **版本号**：`project.godot` 加 `config/version="1.0.0"`；Windows 预设加 `application/file_version`、`application/product_version`。
 - **图标**：`project.godot` 设 `config/icon="res://icon.png"`（窗口和 Linux 图标）。Windows exe 图标需要设 `application/icon` 并打开 `application/modify_resources`，这需要 rcedit：在 Linux 上导出时还要装 Wine，并在 编辑器设置 → 导出 → Windows 里填 rcedit 路径。
 - **新平台（如 macOS）**：编辑器 → 项目 → 导出 → 添加预设，排除过滤器照抄上面那一行，保存后会写进 `export_presets.cfg`；再把预设名加进 `ci.yml` 的 `matrix.preset`，并在第 3 节补上命令。macOS 版要在苹果设备上签名公证，否则用户需要手动放行。

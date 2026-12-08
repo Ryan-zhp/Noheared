@@ -6,6 +6,7 @@ var _current: Node
 
 
 func _ready() -> void:
+	SaveGame.migrate_legacy_saves()
 	_theme = UiTheme.build()
 	AudioBuses.setup()
 	get_window().title = tr("APP_TITLE")

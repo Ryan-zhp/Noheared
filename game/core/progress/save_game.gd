@@ -22,6 +22,64 @@ static func path_for(id: StringName) -> String:
 	return "%s/%s.json" % [DIR, id]
 
 
+## 旧版项目名决定旧存档目录。只在新目录还没有 JSON 存档时迁移一次。
+static func migrate_legacy_saves(new_dir: String = "", old_dir: String = "") -> int:
+	var target_dir := new_dir
+	if target_dir.is_empty():
+		target_dir = ProjectSettings.globalize_path(DIR)
+	var source_dir := old_dir
+	if source_dir.is_empty():
+		var current_data := ProjectSettings.globalize_path("user://").trim_suffix("/")
+		source_dir = current_data.get_base_dir().path_join("疑案追声").path_join("saves")
+	var marker := target_dir.get_base_dir().path_join(".legacy_saves_migrated")
+	if FileAccess.file_exists(marker):
+		return 0
+	if not _json_files(target_dir).is_empty():
+		_write_migration_marker(marker)
+		return 0
+	var old_files := _json_files(source_dir)
+	if old_files.is_empty():
+		return 0
+	var dir_error := DirAccess.make_dir_recursive_absolute(target_dir)
+	if dir_error != OK:
+		push_warning("无法创建新存档目录 %s（错误 %d）" % [target_dir, dir_error])
+		return 0
+	var copied := 0
+	var failed := false
+	for file: String in old_files:
+		var copy_error := DirAccess.copy_absolute(source_dir.path_join(file), target_dir.path_join(file))
+		if copy_error == OK:
+			copied += 1
+		else:
+			failed = true
+			push_warning("无法迁移旧存档 %s（错误 %d）" % [file, copy_error])
+	if not failed:
+		_write_migration_marker(marker)
+	return copied
+
+
+static func _json_files(dir_path: String) -> PackedStringArray:
+	var files := PackedStringArray()
+	if not DirAccess.dir_exists_absolute(dir_path):
+		return files
+	for file: String in DirAccess.get_files_at(dir_path):
+		if file.get_extension().to_lower() == "json":
+			files.append(file)
+	return files
+
+
+static func _write_migration_marker(path: String) -> void:
+	var dir_error := DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	if dir_error != OK:
+		push_warning("无法创建存档迁移标记目录（错误 %d）" % dir_error)
+		return
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_warning("无法写入存档迁移标记（错误 %d）" % FileAccess.get_open_error())
+		return
+	file.close()
+
+
 static func load_for(id: StringName) -> SaveGame:
 	var save := SaveGame.new()
 	save.case_id = id

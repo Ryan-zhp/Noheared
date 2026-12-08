@@ -35,7 +35,7 @@
    godot -e --path game     # 打开编辑器；“案件编辑”插件默认启用
    ```
 
-存档位置：Linux `~/.local/share/godot/app_userdata/疑案追声/saves/`，Windows `%APPDATA%\Godot\app_userdata\疑案追声\saves\`。每个案件一个 JSON，删掉即可重玩。
+存档位置：Linux `~/.local/share/godot/app_userdata/耳证/saves/`，Windows `%APPDATA%\Godot\app_userdata\耳证\saves\`。每个案件一个 JSON，删掉即可重玩。首次启动时，如果新目录还没有存档，会自动迁移旧目录 `疑案追声/saves/` 里的存档。
 
 ## 2. 代码检查（gdtoolkit）
 

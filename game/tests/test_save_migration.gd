@@ -1,0 +1,92 @@
+extends GdUnitTestSuite
+
+const TEST_ROOT := "user://save_migration_test"
+const OLD_DIR := TEST_ROOT + "/old/saves"
+const NEW_DIR := TEST_ROOT + "/new/saves"
+
+
+func before_test() -> void:
+	_remove_tree(ProjectSettings.globalize_path(TEST_ROOT))
+
+
+func after_test() -> void:
+	_remove_tree(ProjectSettings.globalize_path(TEST_ROOT))
+
+
+func test_copies_old_saves_when_new_directory_is_empty() -> void:
+	_reset()
+	_write_text(OLD_DIR.path_join("case1.json"), '{"time": 12.5}')
+	var copied := SaveGame.migrate_legacy_saves(
+		ProjectSettings.globalize_path(NEW_DIR), ProjectSettings.globalize_path(OLD_DIR)
+	)
+	assert_int(copied).is_equal(1)
+	assert_float(_read_time(NEW_DIR.path_join("case1.json"))).is_equal(12.5)
+
+
+func test_migration_runs_only_once() -> void:
+	_reset()
+	_write_text(OLD_DIR.path_join("case1.json"), '{"time": 1.0}')
+	(
+		assert_int(
+			SaveGame.migrate_legacy_saves(
+				ProjectSettings.globalize_path(NEW_DIR), ProjectSettings.globalize_path(OLD_DIR)
+			)
+		)
+		. is_equal(1)
+	)
+	assert_int(DirAccess.remove_absolute(ProjectSettings.globalize_path(NEW_DIR.path_join("case1.json")))).is_equal(OK)
+	(
+		assert_int(
+			SaveGame.migrate_legacy_saves(
+				ProjectSettings.globalize_path(NEW_DIR), ProjectSettings.globalize_path(OLD_DIR)
+			)
+		)
+		. is_equal(0)
+	)
+	assert_bool(FileAccess.file_exists(ProjectSettings.globalize_path(NEW_DIR.path_join("case1.json")))).is_false()
+
+
+func test_existing_new_save_is_never_overwritten() -> void:
+	_reset()
+	_write_text(OLD_DIR.path_join("case1.json"), '{"time": 1.0}')
+	_write_text(NEW_DIR.path_join("case1.json"), '{"time": 9.0}')
+	(
+		assert_int(
+			SaveGame.migrate_legacy_saves(
+				ProjectSettings.globalize_path(NEW_DIR), ProjectSettings.globalize_path(OLD_DIR)
+			)
+		)
+		. is_equal(0)
+	)
+	assert_float(_read_time(NEW_DIR.path_join("case1.json"))).is_equal(9.0)
+
+
+func _reset() -> void:
+	_remove_tree(ProjectSettings.globalize_path(TEST_ROOT))
+
+
+func _read_time(path: String) -> float:
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(ProjectSettings.globalize_path(path)))
+	assert_bool(parsed is Dictionary).is_true()
+	return float(parsed.get("time", -1.0))
+
+
+func _write_text(path: String, text: String) -> void:
+	var absolute := ProjectSettings.globalize_path(path)
+	DirAccess.make_dir_recursive_absolute(absolute.get_base_dir())
+	var file := FileAccess.open(absolute, FileAccess.WRITE)
+	assert_object(file).is_not_null()
+	file.store_string(text)
+	file.close()
+
+
+func _remove_tree(path: String) -> void:
+	var directory := DirAccess.open(path)
+	if directory == null:
+		return
+	directory.include_hidden = true
+	for file: String in directory.get_files():
+		directory.remove(file)
+	for dir: String in directory.get_directories():
+		_remove_tree(path.path_join(dir))
+	directory.remove(path)
