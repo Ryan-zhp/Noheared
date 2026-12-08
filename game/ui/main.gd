@@ -45,6 +45,12 @@ func start_case(path: String) -> void:
 	game.case_data = data
 	game.exit_requested.connect(show_cabinet)
 	_swap(game)
+	if AppSettings.current.wants_intro(data.id):
+		AppSettings.current.mark_intro_seen(data.id)
+		var intro := ProjectionIntro.new()
+		intro.theme = _theme
+		intro.case_data = data
+		add_child(intro)
 
 
 func _swap(node: Node) -> void:

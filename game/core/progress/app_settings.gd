@@ -36,6 +36,27 @@ func font_size() -> int:
 	return clampi(int(config.get_value("settings", "font_size", 22)), 16, 38)
 
 
+## 开场动画："first" 每个案件只播第一次（默认），"always" 每次都播，"off" 不播。
+func intro_mode() -> String:
+	return str(config.get_value("settings", "intro", "first"))
+
+
+func wants_intro(case_id: StringName) -> bool:
+	match intro_mode():
+		"off":
+			return false
+		"always":
+			return true
+	return not (config.get_value("settings", "intro_seen", []) as Array).has(String(case_id))
+
+
+func mark_intro_seen(case_id: StringName) -> void:
+	var seen: Array = (config.get_value("settings", "intro_seen", []) as Array).duplicate()
+	if not seen.has(String(case_id)):
+		seen.append(String(case_id))
+		put("intro_seen", seen)
+
+
 func apply(window: Window) -> void:
 	AudioServer.set_bus_volume_db(0, gain("master"))
 	AudioServer.set_bus_mute(0, volume("master") == 0)

@@ -95,3 +95,8 @@ STAMP_OPEN,存疑,IN DOUBT
 STAMP_CLOSED,结案,CLOSED
 DESK_ATMOSPHERE,工作台,Workbench
 FILM_GRAIN,胶片颗粒,Film grain
+INTRO_ANIMATION,开场动画,Opening
+INTRO_FIRST,每个案件首次进入时,First time per case
+INTRO_ALWAYS,每次进入,Every time
+INTRO_OFF,关闭,Off
+INTRO_SKIP,点击或按任意键跳过,Click or press any key to skip

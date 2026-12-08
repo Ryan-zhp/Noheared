@@ -3,6 +3,7 @@ extends AcceptDialog
 
 ## 案件内容提供其他语言后重新开放；隐藏入口不覆盖原有 locale 偏好。
 const SHOW_LANGUAGE_PICKER := false
+const INTRO_MODES: Array[String] = ["first", "always", "off"]
 
 
 static func open(parent: Control) -> void:
@@ -47,6 +48,13 @@ func _ready() -> void:
 	film.button_pressed = AppSettings.current.config.get_value("settings", "film_grain", true)
 	film.toggled.connect(func(on: bool) -> void: AppSettings.current.put("film_grain", on))
 	grid.add_child(film)
+	_label(grid, "INTRO_ANIMATION")
+	var intro := OptionButton.new()
+	for key: String in INTRO_MODES:
+		intro.add_item(tr("INTRO_" + key.to_upper()))
+	intro.select(maxi(INTRO_MODES.find(AppSettings.current.intro_mode()), 0))
+	intro.item_selected.connect(func(i: int) -> void: AppSettings.current.put("intro", INTRO_MODES[i]))
+	grid.add_child(intro)
 	if SHOW_LANGUAGE_PICKER:
 		_add_language_picker(grid)
 
