@@ -215,6 +215,7 @@ func _build_hud() -> void:
 	_bar.offset_right = -SIDE_WIDTH
 	root.add_child(_bar)
 	_bar.setup(clock)
+	_bar.line_requested.connect(_jump_line)
 
 	_overlay = AnnotationOverlay.new()
 	_overlay.clock = clock
@@ -280,6 +281,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		clock.skip(-5.0)
 	elif event.is_action_pressed("seek_forward"):
 		clock.skip(5.0)
+	elif event.is_action_pressed("previous_line"):
+		_jump_line(-1)
+	elif event.is_action_pressed("next_line"):
+		_jump_line(1)
 	elif event.is_action_pressed("add_annotation"):
 		_prompt_annotation()
 	elif event.is_action_pressed("cycle_speed"):
@@ -395,6 +400,14 @@ func _update_camera(blend: float) -> void:
 			room.set_label_zoom(pixels)
 		for stair in map.get_stairs():
 			stair.set_label_zoom(pixels)
+
+
+func _jump_line(direction: int) -> void:
+	var target := CueScheduler.clear_line_target(
+		case_data, map, scheduler.acoustics, listener.room_name(), clock.time, direction
+	)
+	if target != clock.time:
+		clock.seek(target)
 
 
 func _prompt_annotation() -> void:

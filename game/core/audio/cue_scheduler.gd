@@ -83,6 +83,23 @@ static func active_sfx_indices(events: Array[SfxEvent], t: float) -> PackedInt32
 	return out
 
 
+## 只比较候选落点（句首前半秒），严格越过当前位置；不使用上一帧的说话人、听过的列表或索引。
+static func clear_line_target(
+	data: CaseData, map: CaseMap, graph: Acoustics, room: StringName, now: float, direction: int
+) -> float:
+	var best := now
+	for line in data.voice_lines:
+		var target := maxf(0, line.start - 0.5)
+		if (target - now) * direction <= 0.00001:
+			continue
+		if best != now and (target - best) * direction >= 0:
+			continue
+		var source := Transcript.room_at(map, data.get_character(line.speaker), line.start)
+		if source and graph.resolve(room, source.room_name, line.loudness).clarity == Acoustics.Clarity.CLEAR:
+			best = target
+	return best
+
+
 func _process(_delta: float) -> void:
 	if case_data == null:
 		return

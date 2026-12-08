@@ -2,6 +2,8 @@ class_name TimelineBar
 extends PanelContainer
 ## 底部播放控制条：倒退 / 播放 / 快进 / 倍速、时间码和进度条。
 
+signal line_requested(direction: int)
+
 const SKIP_SECONDS := 10.0
 
 var clock: TimelineClock
@@ -42,6 +44,11 @@ func setup(timeline: TimelineClock) -> void:
 	_speed = _button("", func() -> void: clock.cycle_speed(), 64)
 	_speed.add_theme_font_override("font", UiTheme.mono_font())
 	row.add_child(_speed)
+
+	for direction: int in [-1, 1]:
+		var button := _button("[ ◀" if direction < 0 else "▶ ]", func() -> void: line_requested.emit(direction), 44)
+		button.tooltip_text = tr("PREV_LINE" if direction < 0 else "NEXT_LINE")
+		row.add_child(button)
 
 	var times := VBoxContainer.new()
 	times.alignment = BoxContainer.ALIGNMENT_CENTER

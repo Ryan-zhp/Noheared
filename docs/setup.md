@@ -118,3 +118,4 @@ venv/bin/python -c "from modelscope import snapshot_download; snapshot_download(
 | 窗口被遮挡时截图脚本很慢 | Godot 在窗口不可见时降到 1 FPS，属正常 |
 
 调查快捷键：`N` 暂停并记录时间轴批注，回车保存、Esc 取消。在顶栏「?」可随时查看操作；旧案件存档没有批注时按空列表读取。
+`[` / `]`（或底栏对应按钮）在当前房间能听清的台词间跳转。按句首前 0.5 秒的落点找前后句，没有匹配就留在原处。

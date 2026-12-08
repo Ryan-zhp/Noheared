@@ -76,3 +76,39 @@ func test_overlapping_tokens_spread_and_pick_without_moving_tracks() -> void:
 		assert_vector(walker.display_center).is_equal(Vector2(150, 50))
 		actors.update_at(0.0)
 		assert_vector(sitter.display_center).is_equal(at_start)
+
+
+func test_clear_line_targets_use_candidate_pose_not_last_played_frame() -> void:
+	var map: CaseMap = auto_free(TestFixtures.make_map())
+	var data := TestFixtures.make_case()
+	var graph := map.build_acoustics()
+	# W 的第一句在 A，最后一句在 B；S 在 C，从 B 只能听见含糊声。
+	assert_float(CueScheduler.clear_line_target(data, map, graph, &"B", 0, 1)).is_equal(29.5)
+	assert_float(CueScheduler.clear_line_target(data, map, graph, &"B", 29.5, 1)).is_equal(29.5)
+	assert_float(CueScheduler.clear_line_target(data, map, graph, &"C", 40, -1)).is_equal(3.5)
+	assert_float(CueScheduler.clear_line_target(data, map, graph, &"D", 40, -1)).is_equal(40.0)
+
+
+func test_line_jump_after_rewind_matches_sequential_state() -> void:
+	var game: Game = auto_free(Game.new())
+	game.case_data = load(CASE_PATH)
+	game.persist = false
+	game.ui_theme = UiTheme.build()
+	add_child(game)
+	game.clock.advance(1.0)
+	game._jump_line(1)
+	var target := game.clock.time
+	assert_float(target).is_greater(1.0)
+	await await_idle_frame()
+	var jumped := _snapshot(game)
+	game.clock.seek(0)
+	game.clock.advance(target * 0.5)
+	game.clock.advance(target * 0.5)
+	await await_idle_frame()
+	assert_dict(_snapshot(game)).is_equal(jumped)
+	game.clock.seek(game.case_data.duration)
+	game.clock.seek(1.0)
+	game._jump_line(1)
+	assert_float(game.clock.time).is_equal(target)
+	await await_idle_frame()
+	assert_dict(_snapshot(game)).is_equal(jumped)
