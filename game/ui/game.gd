@@ -243,12 +243,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("cycle_speed"):
 		clock.cycle_speed()
 	elif event is InputEventMouseButton and event.pressed:
+		var on_map := _map_area().has_point(event.position)
 		match event.button_index:
 			MOUSE_BUTTON_LEFT:
 				_on_map_click(_world.get_global_mouse_position())
-			MOUSE_BUTTON_WHEEL_UP:
+			MOUSE_BUTTON_WHEEL_UP when on_map:
 				_zoom_factor = minf(_zoom_factor * ZOOM_STEP, ZOOM_MAX)
-			MOUSE_BUTTON_WHEEL_DOWN:
+			MOUSE_BUTTON_WHEEL_DOWN when on_map:
 				_zoom_factor = maxf(_zoom_factor / ZOOM_STEP, 1.0)
 			_:
 				return
