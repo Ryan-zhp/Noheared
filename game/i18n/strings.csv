@@ -83,3 +83,6 @@ MENU_RESUME,继续上次的案件,Continue last case
 ANNOTATION_EDIT,编辑,Edit
 ANNOTATION_DELETE,删除,Delete
 ANNOTATION_DELETE_ASK,删除 %s 的这条批注？此操作不能撤销。,Delete the annotation at %s? This cannot be undone.
+DIALOG_CLOSE,关闭,Close
+DIALOG_SAVE,保存,Save
+DIALOG_CANCEL,取消,Cancel

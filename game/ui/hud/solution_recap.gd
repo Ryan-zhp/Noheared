@@ -6,25 +6,9 @@ signal seek_requested(time: float)
 
 
 func setup(data: CaseData, grade: String) -> void:
-	title = tr("RECAP")
-	transient = true
-	exclusive = true
 	visible = false
 	close_requested.connect(hide)
-	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.BG, UiTheme.LINE, 24))
-	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(panel)
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 12)
-	panel.add_child(col)
-	var heading := Label.new()
-	heading.text = "%s   /   %s" % [data.title, tr("CASE_GRADE") % grade]
-	heading.add_theme_font_override("font", UiTheme.serif_font())
-	heading.add_theme_font_size_override("font_size", 24)
-	heading.add_theme_color_override("font_color", UiTheme.ACCENT)
-	col.add_child(heading)
-	col.add_child(HSeparator.new())
+	var col := DialogChrome.setup(self, "%s · %s   /   %s" % [tr("RECAP"), data.title, tr("CASE_GRADE") % grade])
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL

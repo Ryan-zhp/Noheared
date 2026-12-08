@@ -177,8 +177,11 @@ func _build_hud() -> void:
 	help.text = "?"
 	help.tooltip_text = tr("HELP_HINT")
 	var instructions := AcceptDialog.new()
-	instructions.title = tr("HELP_TITLE")
-	instructions.dialog_text = tr("HELP_HINT")
+	instructions.theme = ui_theme
+	var help_body := DialogChrome.setup(instructions, tr("HELP_TITLE"))
+	var hint := Label.new()
+	hint.text = tr("HELP_HINT")
+	help_body.add_child(hint)
 	root.add_child(instructions)
 	help.pressed.connect(func() -> void: instructions.popup_centered())
 	top_row.add_child(help)
@@ -416,16 +419,17 @@ func _prompt_annotation(index: int = -1) -> void:
 	clock.pause()
 	var at := clock.time if index < 0 else float(save.annotations[index].time)
 	var dialog := ConfirmationDialog.new()
-	dialog.title = "%s · %s" % [tr("ANNOTATION"), UiTheme.format_time(at)]
-	dialog.exclusive = true
 	dialog.theme = ui_theme
+	var body := DialogChrome.setup(dialog, "%s · %s" % [tr("ANNOTATION"), UiTheme.format_time(at)])
+	dialog.ok_button_text = tr("DIALOG_SAVE")
+	dialog.cancel_button_text = tr("DIALOG_CANCEL")
 	var input := LineEdit.new()
 	input.placeholder_text = tr("ANNOTATION_HINT")
 	input.max_length = 120
 	if index >= 0:
 		input.text = save.annotations[index].text
 		input.caret_column = input.text.length()
-	dialog.add_child(input)
+	body.add_child(input)
 	add_child(dialog)
 	dialog.get_ok_button().disabled = input.text.strip_edges().is_empty()
 	input.text_changed.connect(func(s: String) -> void: dialog.get_ok_button().disabled = s.strip_edges().is_empty())
@@ -448,10 +452,13 @@ func _prompt_annotation(index: int = -1) -> void:
 func _prompt_delete(index: int) -> void:
 	clock.pause()
 	var dialog := ConfirmationDialog.new()
-	dialog.title = tr("ANNOTATION_DELETE")
-	dialog.dialog_text = tr("ANNOTATION_DELETE_ASK") % UiTheme.format_time(save.annotations[index].time)
 	dialog.theme = ui_theme
-	dialog.exclusive = true
+	var body := DialogChrome.setup(dialog, tr("ANNOTATION_DELETE"))
+	var message := Label.new()
+	message.text = tr("ANNOTATION_DELETE_ASK") % UiTheme.format_time(save.annotations[index].time)
+	body.add_child(message)
+	dialog.ok_button_text = tr("ANNOTATION_DELETE")
+	dialog.cancel_button_text = tr("DIALOG_CANCEL")
 	add_child(dialog)
 	dialog.confirmed.connect(
 		func() -> void:

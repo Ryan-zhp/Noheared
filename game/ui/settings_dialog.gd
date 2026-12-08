@@ -10,8 +10,7 @@ static func open(parent: Control) -> void:
 
 
 func _ready() -> void:
-	title = tr("MENU_SETTINGS")
-	exclusive = true
+	var body := DialogChrome.setup(self, tr("MENU_SETTINGS"))
 	visibility_changed.connect(
 		func() -> void:
 			if not visible:
@@ -21,13 +20,6 @@ func _ready() -> void:
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 24)
 	grid.add_theme_constant_override("v_separation", 12)
-	var body := VBoxContainer.new()
-	add_child(body)
-	var heading := Label.new()
-	heading.text = title
-	heading.add_theme_font_size_override("font_size", 23)
-	body.add_child(heading)
-	body.add_child(HSeparator.new())
 	body.add_child(grid)
 	for key: String in ["master", "voice", "sfx", "steps"]:
 		_label(grid, "SETTINGS_" + key.to_upper())
