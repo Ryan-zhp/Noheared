@@ -54,7 +54,7 @@ mkdir -p game/cases/case8/audio
 | --- | --- |
 | `id` | 与目录名一致，存档按它区分 |
 | `duration` | 录音总长（秒） |
-| `truth` | 全部问题答对后弹出的真相 |
+| `truth` | 问题和身份全对后展示的真相 |
 | `cover` | 备用封面：案件还没有海报时，档案室用这张小照片代替：`office` `theatre` `gallery` `study` `liner` `manor` `hotel` `tape` `street`（`game/art/title/photo_*.png`） |
 
 也可以复制一个现有案件（如 `case1`）再改，记得把 `audio/` 清空、`id` 改掉。
@@ -358,7 +358,7 @@ godot --headless --path game --script res://addons/case_editor/import_cli.gd -- 
 ```
 
 - `character` 题的选项默认是全部角色名，`answer` 写角色的 `name`；`choice` 题要给 `options`，`answer` 必须是其中之一。
-- 得分 = （答对的题 + 指认对的角色）/（题数 + 角色数）。**所有题都答对**才算破案，弹出 `truth`，选择界面盖上“已结案”。
+- 得分 = （答对的题 + 指认对的角色）/（题数 + 角色数）。**问题与身份全部答对**才算破案。结算逐题标对错，身份只报正确个数。不限提交次数，每次都计入本案存档；首次破案用 1 次评 S，2–3 次评 A，4 次及以上评 B。结算和档案室显示评级，再次提交不会降低它。旧存档缺次数从 0 起计，已结案但无评级的保留为“未评级”。
 
 ## 10. 试玩检查
 

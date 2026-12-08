@@ -16,6 +16,21 @@ var answers: Dictionary = {}
 var transcript: Dictionary = {}
 var best_score: float = 0.0
 var solved: bool = false
+var submissions: int = 0
+## 只在首次破案时记录；旧的已结案存档没有历史次数，保留未评级状态。
+var grade: String = ""
+
+
+func record_submission(result: Scoring.Result) -> void:
+	submissions += 1
+	best_score = maxf(best_score, result.score())
+	if result.solved() and not solved:
+		solved = true
+		grade = "S" if submissions == 1 else ("A" if submissions <= 3 else "B")
+
+
+func grade_label() -> String:
+	return grade if grade != "" else tr("UNGRADED")
 
 
 static func path_for(id: StringName) -> String:
@@ -110,6 +125,8 @@ func to_dict() -> Dictionary:
 		"transcript": transcript,
 		"best_score": best_score,
 		"solved": solved,
+		"submissions": submissions,
+		"grade": grade,
 	}
 	if has_listener_position:
 		d["listener"] = [listener_position.x, listener_position.y]
@@ -123,6 +140,8 @@ func from_dict(d: Dictionary) -> void:
 	answers = d.get("answers", {})
 	transcript = d.get("transcript", {})
 	best_score = float(d.get("best_score", 0.0))
+	submissions = maxi(0, int(d.get("submissions", 0)))
+	grade = d.get("grade", "")
 	solved = bool(d.get("solved", false))
 	var l: Variant = d.get("listener")
 	if l is Array and l.size() == 2:

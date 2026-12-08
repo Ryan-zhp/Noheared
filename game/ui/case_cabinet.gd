@@ -254,6 +254,8 @@ func _make_file(index: int) -> Control:
 	)
 	if save.best_score > 0.0:
 		info += "\n" + tr("CASE_BEST") % int(round(save.best_score * 100.0))
+	if save.solved:
+		info += "   ·   " + tr("CASE_GRADE") % save.grade_label()
 	face.add_child(_text(info, Vector2(x, 218), 370, 17, INK_SOFT, mono))
 	face.add_child(_text(tr("CABINET_OPEN"), Vector2(x, 396), 370, 22, Color(STAMP, 0.85), serif))
 	if save.solved:
@@ -457,6 +459,8 @@ func _make_dossier(index: int) -> Control:
 	)
 	if save.best_score > 0.0:
 		meta += "   ·   " + tr("CASE_BEST") % int(round(save.best_score * 100.0))
+	if save.solved:
+		meta += "   ·   " + tr("CASE_GRADE") % save.grade_label()
 	col.add_child(_line(meta, 16, INK_SOFT, mono))
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -489,13 +493,13 @@ func _cast(data: CaseData) -> Control:
 	var flow := HFlowContainer.new()
 	flow.add_theme_constant_override("h_separation", 4)
 	flow.add_theme_constant_override("v_separation", 6)
-	for c in data.characters:
+	for c in data.identity_roster():
 		var entry := VBoxContainer.new()
 		entry.custom_minimum_size.x = 60.0
 		entry.add_theme_constant_override("separation", 2)
 		var medal := Medallion.new()
 		medal.texture = CaseLibrary.portrait(data.id, c.id)
-		medal.ring = c.color
+		medal.ring = INK_SOFT
 		medal.custom_minimum_size = Vector2(46, 46)
 		medal.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		entry.add_child(medal)

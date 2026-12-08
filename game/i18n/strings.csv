@@ -39,13 +39,20 @@ TAB_PEOPLE,人物,People
 TAB_QUESTIONS,问题,Questions
 NOTES_EMPTY,还没有听清任何内容。,Nothing heard clearly yet.
 NOTES_HINT,点击条目跳转到该时刻,Click an entry to jump to that moment
-PEOPLE_HINT,为每个圆点指认身份,Assign an identity to each dot
+PEOPLE_HINT,对照名单为编号指认身份,Match tokens to the roster
+ROSTER,查看名单,Roster
+BACK_TO_CARDS,返回指认,Back to cards
+ROSTER_HINT,身份档案 · 不按编号排列,Identity files · sorted by name
+NO_BIO,档案中暂无简介。,No profile on file.
+ATTEMPTS,已提交 %d 次,Submissions: %d
+CASE_GRADE,评级 %s,Grade: %s
+UNGRADED,未评级,Unrated
 UNASSIGNED,未指认,Unassigned
 DOT_LABEL,%s 号,No. %s
 CHOOSE,请选择,Choose…
 SUBMIT,提交答案,Submit
 RESULT,问题答对 %d/%d，身份答对 %d/%d,Questions %d/%d correct · Identities %d/%d correct
 SOLVED_TITLE,真相大白,Case solved
-SOLVED_DEFAULT,你答对了所有问题。,You answered every question correctly.
+SOLVED_DEFAULT,问题和身份全部答对。,All answers and identities are correct.
 MUFFLED,……（听不清）,… (muffled)
 SFX_PREFIX,【声音】,[Sound]

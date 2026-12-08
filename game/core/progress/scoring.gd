@@ -15,7 +15,7 @@ class Result:
 		return 0.0 if total == 0 else float(questions_correct + identities_correct) / total
 
 	func solved() -> bool:
-		return questions_total > 0 and questions_correct == questions_total
+		return questions_total > 0 and questions_correct == questions_total and identities_correct == identities_total
 
 
 static func evaluate(case_data: CaseData, identities: Dictionary, answers: Dictionary) -> Result:

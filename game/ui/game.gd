@@ -193,6 +193,7 @@ func _build_hud() -> void:
 	root.add_child(_side)
 	_side.setup(case_data, transcript, save, _display_name)
 	_side.seek_requested.connect(clock.seek)
+	_side.person_selected.connect(_select_person)
 	_side.identity_changed.connect(_on_identity_changed)
 	_side.answers_submitted.connect(_on_submit)
 
@@ -267,11 +268,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_map_click(point: Vector2) -> void:
 	var dot := actors.dot_at(point)
 	if dot:
-		if _selected:
-			_selected.selected = false
-		_selected = dot
-		dot.selected = true
-		_side.highlight_person(dot.character.id)
+		_select_person(dot.character.id)
 		return
 	var stair := _stair_end_at(point)
 	if not stair.is_empty():
@@ -376,6 +373,17 @@ func _update_markers() -> void:
 	_bar.scrubber.markers = markers
 
 
+func _select_person(id: StringName) -> void:
+	if _selected:
+		_selected.selected = false
+	_selected = actors.dots[id]
+	_selected.selected = true
+	var room := actors.get_room(id)
+	if room and room.floor_index != map.current_floor:
+		_select_floor(room.floor_index)
+	_side.highlight_person(id)
+
+
 func _on_identity_changed(character_id: StringName, assigned: String) -> void:
 	save.identities[String(character_id)] = assigned
 	_mark(character_id, assigned)
@@ -391,10 +399,10 @@ func _mark(character_id: StringName, assigned: String) -> void:
 
 func _on_submit() -> void:
 	var result := Scoring.evaluate(case_data, save.identities, save.answers)
-	save.best_score = maxf(save.best_score, result.score())
+	var was_solved := save.solved
+	save.record_submission(result)
 	_side.show_result(result)
-	if result.solved() and not save.solved:
-		save.solved = true
+	if save.solved and not was_solved:
 		var dialog := AcceptDialog.new()
 		dialog.theme = ui_theme
 		dialog.title = tr("SOLVED_TITLE")

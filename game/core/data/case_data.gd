@@ -24,10 +24,17 @@ func get_character(character_id: StringName) -> CharacterData:
 	return null
 
 
+func identity_roster() -> Array[CharacterData]:
+	var roster := characters.duplicate()
+	roster.sort_custom(func(a: CharacterData, b: CharacterData) -> bool: return a.display_name < b.display_name)
+	return roster
+
+
 func character_names() -> PackedStringArray:
 	var names := PackedStringArray()
 	for c in characters:
 		names.append(c.display_name)
+	names.sort()
 	return names
 
 

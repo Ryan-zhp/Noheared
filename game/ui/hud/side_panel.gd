@@ -3,6 +3,7 @@ extends TabContainer
 ## 右侧面板：笔记（可回跳）、人物指认、案件问题。
 
 signal seek_requested(t: float)
+signal person_selected(character_id: StringName)
 signal identity_changed(character_id: StringName, assigned: String)
 signal answers_submitted
 
@@ -13,6 +14,8 @@ var save: SaveGame
 var _notes: VBoxContainer
 var _notes_scroll: ScrollContainer
 var _note_times: Array[float] = []
+var _people_scroll: ScrollContainer
+var _roster_toggle: Button
 var _people_rows: Dictionary = {}
 var _question_inputs: Dictionary = {}
 var _result: Label
@@ -117,51 +120,67 @@ func _note_entry(bbcode: String, accent: Color, t: float) -> Control:
 
 func _build_people() -> Control:
 	var col := VBoxContainer.new()
-	col.add_child(_hint(tr("PEOPLE_HINT")))
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	col.add_child(scroll)
-	var list := VBoxContainer.new()
-	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(list)
-
-	var names := Array(case_data.character_names())
-	names.sort()
+	var header := HBoxContainer.new()
+	col.add_child(header)
+	var hint := _hint(tr("PEOPLE_HINT"))
+	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(hint)
+	_roster_toggle = Button.new()
+	_roster_toggle.text = tr("ROSTER")
+	_roster_toggle.toggle_mode = true
+	header.add_child(_roster_toggle)
+	_people_scroll = ScrollContainer.new()
+	_people_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_people_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_child(_people_scroll)
+	var cards := VBoxContainer.new()
+	cards.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_people_scroll.add_child(cards)
+	var records := VBoxContainer.new()
+	records.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_people_scroll.add_child(records)
+	records.hide()
+	_roster_toggle.toggled.connect(
+		func(on: bool) -> void:
+			cards.visible = not on
+			records.visible = on
+			_people_scroll.scroll_vertical = 0
+			hint.text = tr("ROSTER_HINT") if on else tr("PEOPLE_HINT")
+			_roster_toggle.text = tr("BACK_TO_CARDS") if on else tr("ROSTER")
+	)
+	var roster := case_data.identity_roster()
+	for person in roster:
+		var entry := PanelContainer.new()
+		entry.add_theme_stylebox_override("panel", UiTheme.box(UiTheme.BG_LIGHT, UiTheme.LINE))
+		var record := VBoxContainer.new()
+		var who := Label.new()
+		who.text = person.display_name
+		who.add_theme_color_override("font_color", UiTheme.ACCENT)
+		record.add_child(who)
+		var bio := Label.new()
+		bio.text = person.description if not person.description.strip_edges().is_empty() else tr("NO_BIO")
+		bio.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		record.add_child(bio)
+		entry.add_child(record)
+		records.add_child(entry)
 	for c in case_data.characters:
-		var row := HBoxContainer.new()
-		var swatch := ColorRect.new()
-		swatch.color = c.color
-		swatch.custom_minimum_size = Vector2(22, 22)
-		row.add_child(swatch)
-		var label := Label.new()
-		label.text = tr("DOT_LABEL") % c.label
-		label.custom_minimum_size.x = 70
-		row.add_child(label)
-		var pick := OptionButton.new()
-		pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		pick.add_item(tr("UNASSIGNED"))
-		for n: String in names:
-			pick.add_item(n)
-		var current := String(save.identities.get(String(c.id), ""))
-		var current_idx := names.find(current)
-		pick.select(current_idx + 1 if current_idx >= 0 else 0)
-		var cid := c.id
-		pick.item_selected.connect(
-			func(i: int) -> void:
-				var value := "" if i == 0 else pick.get_item_text(i)
-				identity_changed.emit(cid, value)
-		)
-		row.add_child(pick)
-		list.add_child(row)
-		_people_rows[c.id] = row
+		var card := PersonCard.new()
+		card.setup(c, case_data.id, roster, save.identities.get(String(c.id), ""))
+		card.activated.connect(func() -> void: person_selected.emit(c.id))
+		card.assigned.connect(func(identity: String) -> void: identity_changed.emit(c.id, identity))
+		cards.add_child(card)
+		_people_rows[c.id] = card
 	return col
 
 
 func highlight_person(character_id: StringName) -> void:
 	current_tab = 1
+	_roster_toggle.button_pressed = false
 	for id: StringName in _people_rows:
-		var row: HBoxContainer = _people_rows[id]
-		row.modulate = Color(1.3, 1.3, 1.3) if id == character_id else Color.WHITE
+		var card: PersonCard = _people_rows[id]
+		card.set_highlight(id == character_id)
+		if id == character_id:
+			_people_scroll.ensure_control_visible.call_deferred(card)
 
 
 func _build_questions() -> Control:
@@ -206,6 +225,9 @@ func _on_submit() -> void:
 
 func show_result(r: Scoring.Result) -> void:
 	_result.text = tr("RESULT") % [r.questions_correct, r.questions_total, r.identities_correct, r.identities_total]
+	_result.text += "\n" + tr("ATTEMPTS") % save.submissions
+	if save.solved:
+		_result.text += "   ·   " + tr("CASE_GRADE") % save.grade_label()
 	for id: StringName in _question_inputs:
 		var pick: OptionButton = _question_inputs[id]
 		pick.modulate = Color(1.0, 0.6, 0.6) if r.wrong_questions.has(id) else Color(0.7, 1.0, 0.75)
