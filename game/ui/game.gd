@@ -6,7 +6,7 @@ signal exit_requested
 
 const SIDE_WIDTH := 400.0
 const TOP_HEIGHT := 56.0
-const BOTTOM_HEIGHT := 76.0
+const BOTTOM_HEIGHT := 110.0
 const FIT_PADDING := 0.96
 const AUTOSAVE_INTERVAL := 10.0
 const ZOOM_STEP := 1.15
@@ -234,11 +234,7 @@ func _build_hud() -> void:
 	root.add_child(_bar)
 	_bar.setup(clock)
 	_bar.annotation_requested.connect(_prompt_annotation)
-	scheduler.level_sampled.connect(
-		func(level: float) -> void:
-			_bar.instrument.level = level
-			_bar.instrument.queue_redraw()
-	)
+	scheduler.level_sampled.connect(func(level: float) -> void: _bar.instrument.level = level)
 	_bar.line_requested.connect(_jump_line)
 
 	_overlay = AnnotationOverlay.new()

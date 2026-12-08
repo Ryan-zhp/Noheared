@@ -93,9 +93,9 @@ func _draw() -> void:
 		var x := _time_to_x(t)
 		var major := fmod(t, MAJOR_TICK) < 0.01
 		draw_line(Vector2(x, y - (9.0 if major else 5.0)), Vector2(x, y - 2.0), UiTheme.LINE, 1.0)
-		if major and t > 0.0:
+		if major and t > 0.0 and x + 48 < size.x:
 			draw_string(
-				font, Vector2(x + 3, y - 8), UiTheme.format_time(t), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, UiTheme.TEXT_DIM
+				font, Vector2(x + 3, y - 8), UiTheme.format_time(t), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("d7cbb7")
 			)
 		t += MINOR_TICK
 	draw_rect(Rect2(0, y - TRACK_HEIGHT * 0.5, size.x, TRACK_HEIGHT), Color(1, 1, 1, 0.10))
