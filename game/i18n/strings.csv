@@ -80,3 +80,6 @@ PREV_LINE,[ 上一句能听清的台词,[ Previous clear line
 NEXT_LINE,] 下一句能听清的台词,] Next clear line
 ARCHIVE_INDEX,案卷索引,File index
 MENU_RESUME,继续上次的案件,Continue last case
+ANNOTATION_EDIT,编辑,Edit
+ANNOTATION_DELETE,删除,Delete
+ANNOTATION_DELETE_ASK,删除 %s 的这条批注？此操作不能撤销。,Delete the annotation at %s? This cannot be undone.

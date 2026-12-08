@@ -33,3 +33,20 @@ func test_unfiltered_annotation_appears_in_notes() -> void:
 	panel._search.text = "不存在"
 	panel.refresh_notes()
 	assert_array(panel._note_times).is_empty()
+
+
+func test_edit_and_delete_persist_without_confusing_notes_at_same_time() -> void:
+	var save := SaveGame.new()
+	save.case_id = StringName("unit_annotation_%d" % Time.get_ticks_usec())
+	save.add_annotation(8, "第一条")
+	save.add_annotation(8, "第二条")
+	assert_bool(save.edit_annotation(1, "  改过  ")).is_true()
+	assert_bool(save.edit_annotation(0, " ")).is_false()
+	assert_bool(save.delete_annotation(-1)).is_false()
+	assert_int(save.write()).is_equal(OK)
+	var reopened := SaveGame.load_for(save.case_id)
+	assert_array(reopened.annotations).is_equal([{"time": 8.0, "text": "第一条"}, {"time": 8.0, "text": "改过"}])
+	assert_bool(reopened.delete_annotation(0)).is_true()
+	assert_int(reopened.write()).is_equal(OK)
+	assert_array(SaveGame.load_for(save.case_id).annotations).is_equal([{"time": 8.0, "text": "改过"}])
+	DirAccess.remove_absolute(SaveGame.path_for(save.case_id))

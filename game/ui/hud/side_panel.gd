@@ -2,6 +2,8 @@ class_name SidePanel
 extends TabContainer
 ## 右侧面板：笔记（可回跳）、人物指认、案件问题。
 
+signal annotation_edit_requested(index: int)
+signal annotation_delete_requested(index: int)
 signal seek_requested(t: float)
 signal person_selected(character_id: StringName)
 signal identity_changed(character_id: StringName, assigned: String)
@@ -113,7 +115,22 @@ func refresh_notes() -> void:
 		else:
 			var ev := case_data.sfx_events[e.index]
 			body = "[color=#%s]%s%s[/color]" % [UiTheme.ACCENT.to_html(false), tr("SFX_PREFIX"), ev.label]
-		_notes.add_child(_note_entry(stamp + body, accent, e.time))
+		var entry := _note_entry(stamp + body, accent, e.time)
+		if e.kind == "note":
+			var col := VBoxContainer.new()
+			col.add_child(entry)
+			var actions := HBoxContainer.new()
+			actions.alignment = BoxContainer.ALIGNMENT_END
+			col.add_child(actions)
+			for key: String in ["ANNOTATION_EDIT", "ANNOTATION_DELETE"]:
+				var button := Button.new()
+				button.text = tr(key)
+				var handler := annotation_edit_requested if key == "ANNOTATION_EDIT" else annotation_delete_requested
+				button.pressed.connect(handler.emit.bind(e.index))
+				actions.add_child(button)
+			_notes.add_child(col)
+		else:
+			_notes.add_child(entry)
 		_note_times.append(e.time)
 	if _note_times.is_empty():
 		_notes.add_child(_hint(tr("NOTES_NO_MATCH")))

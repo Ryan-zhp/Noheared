@@ -30,6 +30,21 @@ func add_annotation(t: float, raw: String) -> bool:
 	return true
 
 
+func edit_annotation(index: int, raw: String) -> bool:
+	var text := raw.strip_edges().left(120)
+	if index < 0 or index >= annotations.size() or text.is_empty():
+		return false
+	annotations[index].text = text
+	return true
+
+
+func delete_annotation(index: int) -> bool:
+	if index < 0 or index >= annotations.size():
+		return false
+	annotations.remove_at(index)
+	return true
+
+
 func record_submission(result: Scoring.Result) -> void:
 	submissions += 1
 	best_score = maxf(best_score, result.score())

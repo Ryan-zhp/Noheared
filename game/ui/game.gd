@@ -204,6 +204,8 @@ func _build_hud() -> void:
 	root.add_child(_side)
 	_side.setup(case_data, transcript, save, _display_name, map)
 	_side.seek_requested.connect(clock.seek)
+	_side.annotation_edit_requested.connect(_prompt_annotation)
+	_side.annotation_delete_requested.connect(_prompt_delete)
 	_side.person_selected.connect(_select_person)
 	_side.identity_changed.connect(_on_identity_changed)
 	_side.recap_requested.connect(_show_recap)
@@ -410,9 +412,9 @@ func _jump_line(direction: int) -> void:
 		clock.seek(target)
 
 
-func _prompt_annotation() -> void:
+func _prompt_annotation(index: int = -1) -> void:
 	clock.pause()
-	var at := clock.time
+	var at := clock.time if index < 0 else float(save.annotations[index].time)
 	var dialog := ConfirmationDialog.new()
 	dialog.title = "%s · %s" % [tr("ANNOTATION"), UiTheme.format_time(at)]
 	dialog.exclusive = true
@@ -420,16 +422,19 @@ func _prompt_annotation() -> void:
 	var input := LineEdit.new()
 	input.placeholder_text = tr("ANNOTATION_HINT")
 	input.max_length = 120
+	if index >= 0:
+		input.text = save.annotations[index].text
+		input.caret_column = input.text.length()
 	dialog.add_child(input)
 	add_child(dialog)
+	dialog.get_ok_button().disabled = input.text.strip_edges().is_empty()
+	input.text_changed.connect(func(s: String) -> void: dialog.get_ok_button().disabled = s.strip_edges().is_empty())
 	dialog.register_text_enter(input)
 	dialog.confirmed.connect(
 		func() -> void:
-			if save.add_annotation(at, input.text):
-				_side.refresh_notes()
-				_update_markers()
-				_overlay.queue_redraw()
-				_save()
+			var ok := save.add_annotation(at, input.text) if index < 0 else save.edit_annotation(index, input.text)
+			if ok:
+				_annotation_changed()
 	)
 	dialog.visibility_changed.connect(
 		func() -> void:
@@ -438,6 +443,31 @@ func _prompt_annotation() -> void:
 	)
 	dialog.popup_centered(Vector2i(520, 0))
 	input.grab_focus()
+
+
+func _prompt_delete(index: int) -> void:
+	clock.pause()
+	var dialog := ConfirmationDialog.new()
+	dialog.title = tr("ANNOTATION_DELETE")
+	dialog.dialog_text = tr("ANNOTATION_DELETE_ASK") % UiTheme.format_time(save.annotations[index].time)
+	dialog.theme = ui_theme
+	dialog.exclusive = true
+	add_child(dialog)
+	dialog.confirmed.connect(
+		func() -> void:
+			if save.delete_annotation(index):
+				_annotation_changed()
+	)
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered()
+
+
+func _annotation_changed() -> void:
+	_side.refresh_notes()
+	_update_markers()
+	_overlay.queue_redraw()
+	_save()
 
 
 func _update_markers() -> void:
