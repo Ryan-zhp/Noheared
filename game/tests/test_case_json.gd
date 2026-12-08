@@ -62,3 +62,14 @@ func test_imported_cases_never_talk_while_walking() -> void:
 			func(s: String) -> bool: return s.contains("还在走") or s.contains("换了房间")
 		)
 		assert_array(walking).override_failure_message("%s: %s" % [path, walking]).is_empty()
+
+
+func test_tutorial_is_first_and_its_short_two_room_recording_validates_cleanly() -> void:
+	var tutorial := CaseLibrary.load_case(CaseLibrary.list_case_paths()[0])
+	assert_str(String(tutorial.id)).is_equal("case0")
+	assert_float(tutorial.duration).is_between(180.0, 300.0)
+	assert_int(tutorial.characters.size()).is_equal(3)
+	var map: CaseMap = auto_free(tutorial.map_scene.instantiate())
+	assert_int(map.get_rooms().size()).is_equal(2)
+	assert_int(map.get_doors().size()).is_equal(1)
+	assert_array(Array(CaseValidator.validate(tutorial, map))).is_empty()

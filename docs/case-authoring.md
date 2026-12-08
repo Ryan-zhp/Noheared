@@ -16,7 +16,7 @@
 
 源数据只有 `game/cases/<id>/case.json` 和 `audio/` 下的音频；`case.tres`、`map.tscn` 都是导入生成的，不要手改。
 
-手写关键帧很累。更省事的做法是写一个剧本文件 `case.play`，用 `tools/compose_case.py` 自动生成走位和台词时间，见[第 12 节](#12-用剧本文件编写)（case1、case2、case3、case8、case9 就是这样写的）。
+手写关键帧很累。更省事的做法是写一个剧本文件 `case.play`，用 `tools/compose_case.py` 自动生成走位和台词时间，见[第 12 节](#12-用剧本文件编写)（case0、case1、case2、case3、case8、case9 就是这样写的）。
 
 ## 1. 新建案件
 
@@ -387,6 +387,8 @@ godot --headless --path game --script res://addons/case_editor/import_cli.gd -- 
 - 读取 `case.json` 里已摆好的家具：站位不压家具，房间内的路线自动绕开。
 
 对这样的案件，**`case.play` 是源数据**：再次编译会覆盖 `case.json` 里的角色、台词、音效、问题和地图（家具和地板材质会保留）。
+
+最短的完整示例是 `case0`《教学 · 空盒交接》。六步操作说明写在剧本的多行 `简介`，进入前就能翻阅；剧本不追踪玩家做到哪一步，倒带、跳句和读档不会卡住教学。复盘节点取配音完成后重新编译得到的句首。
 
 ### 12.1 格式
 

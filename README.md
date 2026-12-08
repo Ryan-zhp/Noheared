@@ -47,10 +47,11 @@ godot -e --path game         # 打开编辑器
 
 ## 案件
 
-档案室按目录名排序。九份案卷都有公开的人物简介；结案后，点复盘中的关键时刻可以回听对应的原话。侦听时留意邻室传来的动静：比如箱盖合上或重物落地，有时正是换房间的提示。
+档案室按目录名排序。第一份《教学 · 空盒交接》是可选的新手案：卷宗中有六步练习，不锁播放顺序，也可跳过直接选正式案件。十份案卷都有公开的人物简介；结案后，点复盘中的关键时刻可以回听对应的原话。侦听时留意邻室传来的动静：比如箱盖合上或重物落地，有时正是换房间的提示。
 
 | 目录 | 标题 |
 | --- | --- |
+| case0 | 教学 · 空盒交接 |
 | case1 | 办公室谜案 |
 | case2 | 剧院魅影 |
 | case3 | 美术馆 |
@@ -61,7 +62,7 @@ godot -e --path game         # 打开编辑器
 | case8 | 白桦岭疗养院 |
 | case9 | 午夜电台 |
 
-case1、case2、case3、case8、case9 的源文件是 `case.play`，由 `tools/compose_case.py` 编译成 `case.json`。游戏运行时读的是导入生成的 `case.tres` 和 `map.tscn`。
+case0、case1、case2、case3、case8、case9 的源文件是 `case.play`，由 `tools/compose_case.py` 编译成 `case.json`。游戏运行时读的是导入生成的 `case.tres` 和 `map.tscn`。
 
 ## 开发
 

@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map/case_map.gd" id="1_40kqk"]
+[ext_resource type="Texture2D" path="res://art/exterior/asphalt.jpg" id="2_d1ru3"]
+[ext_resource type="Script" path="res://map/room.gd" id="3_00pl5"]
+[ext_resource type="Texture2D" path="res://art/floors/wood.jpg" id="4_7x34p"]
+[ext_resource type="Texture2D" path="res://art/floors/concrete.jpg" id="5_fqybp"]
+[ext_resource type="Script" path="res://map/door.gd" id="6_246od"]
+[ext_resource type="Script" path="res://map/prop.gd" id="7_a1ld6"]
+[ext_resource type="Texture2D" path="res://art/props/desk.png" id="8_ip7ro"]
+[ext_resource type="Texture2D" path="res://art/props/filing_cabinet.png" id="9_g2ygm"]
+[ext_resource type="Texture2D" path="res://art/props/bench.png" id="10_w2l1l"]
+[ext_resource type="Texture2D" path="res://art/props/map_table.png" id="11_777pc"]
+[ext_resource type="Texture2D" path="res://art/props/crates.png" id="12_0ty1k"]
+[ext_resource type="Texture2D" path="res://art/props/drawers.png" id="13_4ynnj"]
+
+[node name="CaseMap" type="Node2D" unique_id=1359691883]
+script = ExtResource("1_40kqk")
+floor_names = PackedStringArray("一层")
+backdrop = ExtResource("2_d1ru3")
+
+[node name="Rooms" type="Node2D" parent="." unique_id=249362222]
+
+[node name="交接室" type="Node2D" parent="Rooms" unique_id=1492834862]
+script = ExtResource("3_00pl5")
+room_name = "交接室"
+polygon = PackedVector2Array(40, 60, 420, 60, 420, 360, 40, 360)
+floor_texture = ExtResource("4_7x34p")
+
+[node name="放映室" type="Node2D" parent="Rooms" unique_id=670501266]
+script = ExtResource("3_00pl5")
+room_name = "放映室"
+polygon = PackedVector2Array(460, 60, 840, 60, 840, 360, 460, 360)
+floor_texture = ExtResource("5_fqybp")
+
+[node name="Doors" type="Node2D" parent="." unique_id=1348600676]
+
+[node name="交接室-放映室" type="Node2D" parent="Doors" unique_id=888041461]
+position = Vector2(440, 210)
+script = ExtResource("6_246od")
+room_a = "交接室"
+room_b = "放映室"
+size = Vector2(20, 40)
+
+[node name="Stairs" type="Node2D" parent="." unique_id=1286825080]
+
+[node name="Props" type="Node2D" parent="." unique_id=1406941319]
+
+[node name="desk_0" type="Node2D" parent="Props" unique_id=382221278]
+position = Vector2(121, 135)
+script = ExtResource("7_a1ld6")
+prop_type = "desk"
+texture = ExtResource("8_ip7ro")
+size = Vector2(70, 63.2)
+room_name = "交接室"
+
+[node name="filing_cabinet_1" type="Node2D" parent="Props" unique_id=2118169376]
+position = Vector2(343, 138)
+script = ExtResource("7_a1ld6")
+prop_type = "filing_cabinet"
+texture = ExtResource("9_g2ygm")
+size = Vector2(33.6, 66.7)
+room_name = "交接室"
+
+[node name="bench_2" type="Node2D" parent="Props" unique_id=880622466]
+position = Vector2(222, 311)
+script = ExtResource("7_a1ld6")
+prop_type = "bench"
+texture = ExtResource("10_w2l1l")
+size = Vector2(75.6, 53.5)
+room_name = "交接室"
+
+[node name="map_table_3" type="Node2D" parent="Props" unique_id=924181954]
+position = Vector2(663, 139)
+script = ExtResource("7_a1ld6")
+prop_type = "map_table"
+texture = ExtResource("11_777pc")
+size = Vector2(78.4, 78.1)
+room_name = "放映室"
+
+[node name="crates_4" type="Node2D" parent="Props" unique_id=1714448669]
+position = Vector2(513, 314)
+script = ExtResource("7_a1ld6")
+prop_type = "crates"
+texture = ExtResource("12_0ty1k")
+size = Vector2(61.6, 58.5)
+room_name = "放映室"
+
+[node name="drawers_5" type="Node2D" parent="Props" unique_id=187680792]
+position = Vector2(766, 304)
+script = ExtResource("7_a1ld6")
+prop_type = "drawers"
+texture = ExtResource("13_4ynnj")
+size = Vector2(50.4, 56.2)
+room_name = "放映室"

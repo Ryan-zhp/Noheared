@@ -1,0 +1,317 @@
+[gd_resource type="Resource" script_class="CaseData" format=3]
+
+[ext_resource type="Script" path="res://core/data/character_data.gd" id="1_srx12"]
+[ext_resource type="Script" path="res://core/data/track_key.gd" id="2_qle3d"]
+[ext_resource type="PackedScene" path="res://cases/case0/map.tscn" id="3_xgk4v"]
+[ext_resource type="Script" path="res://core/data/question.gd" id="4_cvv2i"]
+[ext_resource type="Script" path="res://core/data/case_data.gd" id="5_7jye4"]
+[ext_resource type="Script" path="res://core/data/sfx_event.gd" id="6_pjpn8"]
+[ext_resource type="Script" path="res://core/data/truth_beat.gd" id="7_jl8pg"]
+[ext_resource type="Script" path="res://core/data/voice_line.gd" id="8_gvyh5"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/A_24911a7c0c.ogg" id="9_o4cvi"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/B_2f0031a7aa.ogg" id="10_skp2x"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/A_6252796153.ogg" id="11_x7atw"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/C_41a8ce94c3.ogg" id="12_8v000"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/B_620c9039f0.ogg" id="13_f27a2"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/C_ca2b2ca94f.ogg" id="14_ufpht"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/B_d785a91148.ogg" id="15_ige8f"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/A_786081fce0.ogg" id="16_srgg8"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/C_684e12c965.ogg" id="17_y38t3"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/B_2e25bfa8f7.ogg" id="18_2dlw4"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/A_96f7a94d00.ogg" id="19_gjy3l"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/C_b9686f908c.ogg" id="20_1kkoi"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/B_933d17f64f.ogg" id="21_4w8nc"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/C_1b45ee160d.ogg" id="22_0e5jr"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/A_c969c30d2f.ogg" id="23_j8oim"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/C_4d0208514e.ogg" id="24_q7n1t"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/B_59a94e98cd.ogg" id="25_0c4j5"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/A_80d54b2055.ogg" id="26_yw1o0"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/C_86fcd3e8e4.ogg" id="27_hjk2v"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/B_c57057b8aa.ogg" id="28_ny16v"]
+[ext_resource type="AudioStream" path="res://cases/case0/audio/A_1abcc797ee.ogg" id="29_d6y2i"]
+
+[sub_resource type="Resource" id="Resource_sgytb"]
+script = ExtResource("2_qle3d")
+position = Vector2(154, 206)
+room = &"交接室"
+
+[sub_resource type="Resource" id="Resource_h32og"]
+script = ExtResource("1_srx12")
+id = &"A"
+display_name = "小满"
+description = "资料馆的登记员，每天闭馆前要核对交接本。"
+label = "1"
+color = Color(0.83137256, 0.60784316, 0.2784314, 1)
+track = Array[ExtResource("2_qle3d")]([SubResource("Resource_sgytb")])
+
+[sub_resource type="Resource" id="Resource_h5uk5"]
+script = ExtResource("2_qle3d")
+position = Vector2(310, 220)
+room = &"交接室"
+
+[sub_resource type="Resource" id="Resource_l4l2s"]
+script = ExtResource("2_qle3d")
+time = 37.72
+position = Vector2(310, 220)
+movement = 1
+room = &"交接室"
+
+[sub_resource type="Resource" id="Resource_v8njf"]
+script = ExtResource("2_qle3d")
+time = 38.417
+position = Vector2(414, 210)
+movement = 1
+room = &"交接室"
+
+[sub_resource type="Resource" id="Resource_5l0qt"]
+script = ExtResource("2_qle3d")
+time = 38.763
+position = Vector2(466, 210)
+movement = 1
+room = &"放映室"
+
+[sub_resource type="Resource" id="Resource_xjq4w"]
+script = ExtResource("2_qle3d")
+time = 39.682
+position = Vector2(602, 188)
+room = &"放映室"
+
+[sub_resource type="Resource" id="Resource_3hbox"]
+script = ExtResource("1_srx12")
+id = &"B"
+display_name = "老梁"
+description = "资料馆的夜班收发员，推着小车往返两间屋子。"
+label = "2"
+color = Color(0.4392157, 0.6117647, 0.6901961, 1)
+track = Array[ExtResource("2_qle3d")]([SubResource("Resource_h5uk5"), SubResource("Resource_l4l2s"), SubResource("Resource_v8njf"), SubResource("Resource_5l0qt"), SubResource("Resource_xjq4w")])
+
+[sub_resource type="Resource" id="Resource_aki0l"]
+script = ExtResource("2_qle3d")
+position = Vector2(650, 230)
+room = &"放映室"
+
+[sub_resource type="Resource" id="Resource_j1672"]
+script = ExtResource("1_srx12")
+id = &"C"
+display_name = "许禾"
+description = "放映员，负责检查胶片、接片和试机。"
+label = "3"
+color = Color(0.6313726, 0.5411765, 0.7647059, 1)
+track = Array[ExtResource("2_qle3d")]([SubResource("Resource_aki0l")])
+
+[sub_resource type="Resource" id="Resource_1q5i2"]
+script = ExtResource("4_cvv2i")
+id = &"q1"
+prompt = "老梁签收的是什么？"
+options = PackedStringArray("空铁盒", "装片的铁盒", "接片机")
+answer = "空铁盒"
+
+[sub_resource type="Resource" id="Resource_vling"]
+script = ExtResource("4_cvv2i")
+id = &"q2"
+prompt = "胶片最后放在什么地方？"
+options = PackedStringArray("交接室的抽屉", "放映室的纸芯上", "老梁的小车上")
+answer = "放映室的纸芯上"
+
+[sub_resource type="Resource" id="Resource_p3rm0"]
+script = ExtResource("7_jl8pg")
+time = 59.262
+text = "放映室：老梁翻开盒盖，里面写了什么？"
+
+[sub_resource type="Resource" id="Resource_jr3bn"]
+script = ExtResource("7_jl8pg")
+time = 95.342
+text = "交接室：白联签的是片名还是盒号？"
+
+[sub_resource type="Resource" id="Resource_pgsul"]
+script = ExtResource("7_jl8pg")
+time = 122.582
+text = "放映室：听许禾说明胶片的去向。"
+
+[sub_resource type="Resource" id="Resource_skrgk"]
+script = ExtResource("8_gvyh5")
+speaker = &"A"
+start = 2.0
+duration = 4.96
+stream = ExtResource("9_o4cvi")
+text = "老梁，先别锁门。交接本上还有一卷片子没核销。"
+
+[sub_resource type="Resource" id="Resource_i2766"]
+script = ExtResource("8_gvyh5")
+speaker = &"B"
+start = 11.36
+duration = 4.4
+stream = ExtResource("10_skp2x")
+text = "小满，你翻到哪一页了？我记得自己签过字。"
+
+[sub_resource type="Resource" id="Resource_coryg"]
+script = ExtResource("8_gvyh5")
+speaker = &"A"
+start = 20.16
+duration = 5.0
+stream = ExtResource("11_x7atw")
+text = "你看这只铁盒，拿起来轻飘飘的。片子怎么不见了？"
+
+[sub_resource type="Resource" id="Resource_2jmle"]
+script = ExtResource("8_gvyh5")
+speaker = &"C"
+start = 29.56
+duration = 3.76
+stream = ExtResource("12_8v000")
+text = "我在隔壁放映室呢，门没锁，你们进来说。"
+
+[sub_resource type="Resource" id="Resource_c1bd1"]
+script = ExtResource("8_gvyh5")
+speaker = &"B"
+start = 39.982
+duration = 5.12
+stream = ExtResource("13_f27a2")
+text = "许禾，我把车留在门边。刚才送来的盒子，你打开过吗？"
+
+[sub_resource type="Resource" id="Resource_yrktd"]
+script = ExtResource("8_gvyh5")
+speaker = &"C"
+start = 49.502
+duration = 5.36
+stream = ExtResource("14_ufpht")
+text = "老梁，那只铁盒先别收走。把盒盖翻过来，看看里面的字。"
+
+[sub_resource type="Resource" id="Resource_kkr2i"]
+script = ExtResource("8_gvyh5")
+speaker = &"B"
+start = 59.262
+duration = 4.48
+stream = ExtResource("15_ige8f")
+text = "一个退字。奇怪，我那张收条上头怎么没写？"
+
+[sub_resource type="Resource" id="Resource_esw1g"]
+script = ExtResource("8_gvyh5")
+speaker = &"A"
+start = 68.142
+duration = 4.88
+stream = ExtResource("16_srgg8")
+text = "我是登记员小满。收条的白联在我这里，我来对一下。"
+
+[sub_resource type="Resource" id="Resource_vxvvh"]
+script = ExtResource("8_gvyh5")
+speaker = &"C"
+start = 77.422
+duration = 4.84
+stream = ExtResource("17_y38t3")
+text = "我是今天值班的放映员许禾。开场前，我检查过每一卷。"
+
+[sub_resource type="Resource" id="Resource_baq47"]
+script = ExtResource("8_gvyh5")
+speaker = &"B"
+start = 86.662
+duration = 4.28
+stream = ExtResource("18_2dlw4")
+text = "我只管收发。人家递过来一只盒，我就按盒号签字。"
+
+[sub_resource type="Resource" id="Resource_yquae"]
+script = ExtResource("8_gvyh5")
+speaker = &"A"
+start = 95.342
+duration = 5.68
+stream = ExtResource("19_gjy3l")
+text = "老梁，白联上写的是退盒。你签的是盒号，不是片名。"
+
+[sub_resource type="Resource" id="Resource_6oj1m"]
+script = ExtResource("8_gvyh5")
+speaker = &"C"
+start = 105.422
+duration = 4.16
+stream = ExtResource("20_1kkoi")
+text = "那卷片的接头松了，一提起来，外圈就往下滑。"
+
+[sub_resource type="Resource" id="Resource_7j1ol"]
+script = ExtResource("8_gvyh5")
+speaker = &"B"
+start = 113.982
+duration = 4.2
+stream = ExtResource("21_4w8nc")
+text = "许禾，所以你没敢把它装回去。那它现在搁在哪儿？"
+
+[sub_resource type="Resource" id="Resource_iv52k"]
+script = ExtResource("8_gvyh5")
+speaker = &"C"
+start = 122.582
+duration = 5.16
+stream = ExtResource("22_0e5jr")
+text = "在放映室的纸芯上。我换了个大纸芯，才没把片孔扯坏。"
+
+[sub_resource type="Resource" id="Resource_lwmxc"]
+script = ExtResource("8_gvyh5")
+speaker = &"A"
+start = 132.142
+duration = 4.68
+stream = ExtResource("23_j8oim")
+text = "交接本底下还压着一张蓝联。我方才只看见白的了。"
+
+[sub_resource type="Resource" id="Resource_akkga"]
+script = ExtResource("8_gvyh5")
+speaker = &"C"
+start = 141.222
+duration = 5.2
+stream = ExtResource("24_q7n1t")
+text = "小满，蓝联是给你的。上面画了个圆圈，旁边是我的签名。"
+
+[sub_resource type="Resource" id="Resource_xmi81"]
+script = ExtResource("8_gvyh5")
+speaker = &"B"
+start = 150.822
+duration = 4.68
+stream = ExtResource("25_0c4j5")
+text = "我就说怎么只听到盒盖响，一点胶片摩擦的声音都没有。"
+
+[sub_resource type="Resource" id="Resource_br0li"]
+script = ExtResource("8_gvyh5")
+speaker = &"A"
+start = 159.902
+duration = 5.12
+stream = ExtResource("26_yw1o0")
+text = "明白了，一张单登记片子，一张单退空盒，不能算一笔。"
+
+[sub_resource type="Resource" id="Resource_4r2rc"]
+script = ExtResource("8_gvyh5")
+speaker = &"C"
+start = 169.422
+duration = 4.68
+stream = ExtResource("27_hjk2v")
+text = "纸芯先留在我这儿。等接头干透，明早就能试放。"
+
+[sub_resource type="Resource" id="Resource_sh1fd"]
+script = ExtResource("8_gvyh5")
+speaker = &"B"
+start = 178.502
+duration = 6.28
+stream = ExtResource("28_ny16v")
+text = "那我的小车只带空盒走。小满，收条这回可别夹错页了。"
+
+[sub_resource type="Resource" id="Resource_25173"]
+script = ExtResource("8_gvyh5")
+speaker = &"A"
+start = 189.182
+duration = 4.6
+stream = ExtResource("29_d6y2i")
+text = "收到了。两张单各归各位，今晚这页可以合上了。"
+
+[resource]
+script = ExtResource("5_7jye4")
+id = &"case0"
+title = "教学 · 空盒交接"
+description = "闭馆前，有人发现片盒是空的。听完这次交接，找出胶片的去向。
+① 空格播放或暂停，拖动底部时间轴重听第一句话。
+② 点击隔壁放映室，或用方向键穿门。隔墙只有闷声，进屋才能记下原话。
+③ 留意称呼和工作，在「人物」里为三个编号指认姓名。
+④ 留在想调查的房间，用 [ 和 ] 重听前后两句清晰台词。
+⑤ 听到胶片去向时按 N 写批注。点笔记条目或时间轴小旗回听。
+⑥ 到「问题」选择答案后提交。身份和答案全部正确才算结案。"
+duration = 202.0
+map_scene = ExtResource("3_xgk4v")
+characters = Array[ExtResource("1_srx12")]([SubResource("Resource_h32og"), SubResource("Resource_3hbox"), SubResource("Resource_j1672")])
+voice_lines = Array[ExtResource("8_gvyh5")]([SubResource("Resource_skrgk"), SubResource("Resource_i2766"), SubResource("Resource_coryg"), SubResource("Resource_2jmle"), SubResource("Resource_c1bd1"), SubResource("Resource_yrktd"), SubResource("Resource_kkr2i"), SubResource("Resource_esw1g"), SubResource("Resource_vxvvh"), SubResource("Resource_baq47"), SubResource("Resource_yquae"), SubResource("Resource_6oj1m"), SubResource("Resource_7j1ol"), SubResource("Resource_iv52k"), SubResource("Resource_lwmxc"), SubResource("Resource_akkga"), SubResource("Resource_xmi81"), SubResource("Resource_br0li"), SubResource("Resource_4r2rc"), SubResource("Resource_sh1fd"), SubResource("Resource_25173")])
+questions = Array[ExtResource("4_cvv2i")]([SubResource("Resource_1q5i2"), SubResource("Resource_vling")])
+truth = "许禾发现接头松开，把胶片卷到大纸芯上，留在放映室等接头干透。老梁签收的是退回的空铁盒：盖内有个“退”字，白联上只记盒号。小满又找出带许禾签名的蓝联，才发现登记胶片和退空盒是两笔交接。"
+truth_beats = Array[ExtResource("7_jl8pg")]([SubResource("Resource_p3rm0"), SubResource("Resource_jr3bn"), SubResource("Resource_pgsul")])
+cover = "theatre"

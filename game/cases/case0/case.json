@@ -1,0 +1,436 @@
+{
+ "format": 1,
+ "id": "case0",
+ "title": "教学 · 空盒交接",
+ "description": "闭馆前，有人发现片盒是空的。听完这次交接，找出胶片的去向。\n① 空格播放或暂停，拖动底部时间轴重听第一句话。\n② 点击隔壁放映室，或用方向键穿门。隔墙只有闷声，进屋才能记下原话。\n③ 留意称呼和工作，在「人物」里为三个编号指认姓名。\n④ 留在想调查的房间，用 [ 和 ] 重听前后两句清晰台词。\n⑤ 听到胶片去向时按 N 写批注。点笔记条目或时间轴小旗回听。\n⑥ 到「问题」选择答案后提交。身份和答案全部正确才算结案。",
+ "duration": 202,
+ "truth": "许禾发现接头松开，把胶片卷到大纸芯上，留在放映室等接头干透。老梁签收的是退回的空铁盒：盖内有个“退”字，白联上只记盒号。小满又找出带许禾签名的蓝联，才发现登记胶片和退空盒是两笔交接。",
+ "cover": "theatre",
+ "map": {
+  "floors": [
+   "一层"
+  ],
+  "backdrop": "asphalt",
+  "rooms": [
+   {
+    "name": "交接室",
+    "floor": 0,
+    "polygon": [
+     [
+      40.0,
+      60.0
+     ],
+     [
+      420.0,
+      60.0
+     ],
+     [
+      420.0,
+      360.0
+     ],
+     [
+      40.0,
+      360.0
+     ]
+    ],
+    "floor_material": "wood"
+   },
+   {
+    "name": "放映室",
+    "floor": 0,
+    "polygon": [
+     [
+      460.0,
+      60.0
+     ],
+     [
+      840.0,
+      60.0
+     ],
+     [
+      840.0,
+      360.0
+     ],
+     [
+      460.0,
+      360.0
+     ]
+    ],
+    "floor_material": "concrete"
+   }
+  ],
+  "doors": [
+   {
+    "name": "交接室-放映室",
+    "room_a": "交接室",
+    "room_b": "放映室",
+    "position": [
+     440.0,
+     210.0
+    ],
+    "size": [
+     20.0,
+     40.0
+    ]
+   }
+  ],
+  "stairs": [],
+  "props": [
+   {
+    "room": "交接室",
+    "type": "desk",
+    "position": [
+     121,
+     135
+    ]
+   },
+   {
+    "room": "交接室",
+    "type": "filing_cabinet",
+    "position": [
+     343,
+     138
+    ]
+   },
+   {
+    "room": "交接室",
+    "type": "bench",
+    "position": [
+     222,
+     311
+    ]
+   },
+   {
+    "room": "放映室",
+    "type": "map_table",
+    "position": [
+     663,
+     139
+    ]
+   },
+   {
+    "room": "放映室",
+    "type": "crates",
+    "position": [
+     513,
+     314
+    ]
+   },
+   {
+    "room": "放映室",
+    "type": "drawers",
+    "position": [
+     766,
+     304
+    ]
+   }
+  ]
+ },
+ "characters": [
+  {
+   "id": "A",
+   "name": "小满",
+   "label": "1",
+   "color": "#d49b47",
+   "track": [
+    {
+     "t": 0.0,
+     "p": [
+      154.0,
+      206.0
+     ],
+     "m": "idle",
+     "room": "交接室"
+    }
+   ],
+   "description": "资料馆的登记员，每天闭馆前要核对交接本。",
+   "voice_prompt": "tools/voice_prompts/case6/E.wav",
+   "voice_prompt_text": "管家先生，老爷和夫人最近是不是吵架了？我看夫人总是闷闷不乐。"
+  },
+  {
+   "id": "B",
+   "name": "老梁",
+   "label": "2",
+   "color": "#709cb0",
+   "track": [
+    {
+     "t": 0.0,
+     "p": [
+      310.0,
+      220.0
+     ],
+     "m": "idle",
+     "room": "交接室"
+    },
+    {
+     "t": 37.72,
+     "p": [
+      310.0,
+      220.0
+     ],
+     "m": "walk",
+     "room": "交接室"
+    },
+    {
+     "t": 38.417,
+     "p": [
+      414.0,
+      210.0
+     ],
+     "m": "walk",
+     "room": "交接室"
+    },
+    {
+     "t": 38.763,
+     "p": [
+      466.0,
+      210.0
+     ],
+     "m": "walk",
+     "room": "放映室"
+    },
+    {
+     "t": 39.682,
+     "p": [
+      602.0,
+      188.0
+     ],
+     "m": "idle",
+     "room": "放映室"
+    }
+   ],
+   "description": "资料馆的夜班收发员，推着小车往返两间屋子。",
+   "voice_prompt": "tools/voice_prompts/case6/A.wav",
+   "voice_prompt_text": "托你的福，还死不了。倒是你，医学研究做得怎么样了？"
+  },
+  {
+   "id": "C",
+   "name": "许禾",
+   "label": "3",
+   "color": "#a18ac3",
+   "track": [
+    {
+     "t": 0.0,
+     "p": [
+      650.0,
+      230.0
+     ],
+     "m": "idle",
+     "room": "放映室"
+    }
+   ],
+   "description": "放映员，负责检查胶片、接片和试机。",
+   "voice_prompt": "tools/voice_prompts/case6/B.wav",
+   "voice_prompt_text": "爱？我早就没有了。当年是被迫嫁进来的。"
+  }
+ ],
+ "voice_lines": [
+  {
+   "speaker": "A",
+   "start": 2.0,
+   "duration": 4.96,
+   "text": "老梁，先别锁门。交接本上还有一卷片子没核销。",
+   "audio": "audio/A_24911a7c0c.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "B",
+   "start": 11.36,
+   "duration": 4.4,
+   "text": "小满，你翻到哪一页了？我记得自己签过字。",
+   "audio": "audio/B_2f0031a7aa.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "A",
+   "start": 20.16,
+   "duration": 5.0,
+   "text": "你看这只铁盒，拿起来轻飘飘的。片子怎么不见了？",
+   "audio": "audio/A_6252796153.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "C",
+   "start": 29.56,
+   "duration": 3.76,
+   "text": "我在隔壁放映室呢，门没锁，你们进来说。",
+   "audio": "audio/C_41a8ce94c3.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "B",
+   "start": 39.982,
+   "duration": 5.12,
+   "text": "许禾，我把车留在门边。刚才送来的盒子，你打开过吗？",
+   "audio": "audio/B_620c9039f0.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "C",
+   "start": 49.502,
+   "duration": 5.36,
+   "text": "老梁，那只铁盒先别收走。把盒盖翻过来，看看里面的字。",
+   "audio": "audio/C_ca2b2ca94f.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "B",
+   "start": 59.262,
+   "duration": 4.48,
+   "text": "一个退字。奇怪，我那张收条上头怎么没写？",
+   "audio": "audio/B_d785a91148.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "A",
+   "start": 68.142,
+   "duration": 4.88,
+   "text": "我是登记员小满。收条的白联在我这里，我来对一下。",
+   "audio": "audio/A_786081fce0.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "C",
+   "start": 77.422,
+   "duration": 4.84,
+   "text": "我是今天值班的放映员许禾。开场前，我检查过每一卷。",
+   "audio": "audio/C_684e12c965.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "B",
+   "start": 86.662,
+   "duration": 4.28,
+   "text": "我只管收发。人家递过来一只盒，我就按盒号签字。",
+   "audio": "audio/B_2e25bfa8f7.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "A",
+   "start": 95.342,
+   "duration": 5.68,
+   "text": "老梁，白联上写的是退盒。你签的是盒号，不是片名。",
+   "audio": "audio/A_96f7a94d00.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "C",
+   "start": 105.422,
+   "duration": 4.16,
+   "text": "那卷片的接头松了，一提起来，外圈就往下滑。",
+   "audio": "audio/C_b9686f908c.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "B",
+   "start": 113.982,
+   "duration": 4.2,
+   "text": "许禾，所以你没敢把它装回去。那它现在搁在哪儿？",
+   "audio": "audio/B_933d17f64f.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "C",
+   "start": 122.582,
+   "duration": 5.16,
+   "text": "在放映室的纸芯上。我换了个大纸芯，才没把片孔扯坏。",
+   "audio": "audio/C_1b45ee160d.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "A",
+   "start": 132.142,
+   "duration": 4.68,
+   "text": "交接本底下还压着一张蓝联。我方才只看见白的了。",
+   "audio": "audio/A_c969c30d2f.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "C",
+   "start": 141.222,
+   "duration": 5.2,
+   "text": "小满，蓝联是给你的。上面画了个圆圈，旁边是我的签名。",
+   "audio": "audio/C_4d0208514e.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "B",
+   "start": 150.822,
+   "duration": 4.68,
+   "text": "我就说怎么只听到盒盖响，一点胶片摩擦的声音都没有。",
+   "audio": "audio/B_59a94e98cd.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "A",
+   "start": 159.902,
+   "duration": 5.12,
+   "text": "明白了，一张单登记片子，一张单退空盒，不能算一笔。",
+   "audio": "audio/A_80d54b2055.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "C",
+   "start": 169.422,
+   "duration": 4.68,
+   "text": "纸芯先留在我这儿。等接头干透，明早就能试放。",
+   "audio": "audio/C_86fcd3e8e4.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "B",
+   "start": 178.502,
+   "duration": 6.28,
+   "text": "那我的小车只带空盒走。小满，收条这回可别夹错页了。",
+   "audio": "audio/B_c57057b8aa.ogg",
+   "tts": "cosyvoice"
+  },
+  {
+   "speaker": "A",
+   "start": 189.182,
+   "duration": 4.6,
+   "text": "收到了。两张单各归各位，今晚这页可以合上了。",
+   "audio": "audio/A_1abcc797ee.ogg",
+   "tts": "cosyvoice"
+  }
+ ],
+ "sfx": [],
+ "questions": [
+  {
+   "id": "q1",
+   "kind": "choice",
+   "prompt": "老梁签收的是什么？",
+   "options": [
+    "空铁盒",
+    "装片的铁盒",
+    "接片机"
+   ],
+   "answer": "空铁盒"
+  },
+  {
+   "id": "q2",
+   "kind": "choice",
+   "prompt": "胶片最后放在什么地方？",
+   "options": [
+    "交接室的抽屉",
+    "放映室的纸芯上",
+    "老梁的小车上"
+   ],
+   "answer": "放映室的纸芯上"
+  }
+ ],
+ "truth_beats": [
+  {
+   "t": 59.262,
+   "text": "放映室：老梁翻开盒盖，里面写了什么？"
+  },
+  {
+   "t": 95.342,
+   "text": "交接室：白联签的是片名还是盒号？"
+  },
+  {
+   "t": 122.582,
+   "text": "放映室：听许禾说明胶片的去向。"
+  }
+ ]
+}
