@@ -109,6 +109,11 @@ func _gui_input(event: InputEvent) -> void:
 
 
 func _press(pos: Vector2) -> void:
+	if pos.x < LABEL_WIDTH and pos.y >= RULER_HEIGHT:
+		var row := floori((pos.y - RULER_HEIGHT) / ROW_HEIGHT)
+		if row < case_data.characters.size():
+			item_selected.emit(case_data.characters[row])
+			return
 	var hit := _hit(pos)
 	if hit == null:
 		preview_requested.emit(x_to_time(pos.x))

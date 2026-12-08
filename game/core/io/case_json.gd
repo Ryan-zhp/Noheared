@@ -103,6 +103,7 @@ static func build_case(data: Dictionary, case_dir: String) -> CaseData:
 	for ch: Dictionary in data.get("characters", []):
 		var cd := CharacterData.new()
 		cd.id = StringName(ch.id)
+		cd.description = ch.get("description", "")
 		cd.display_name = ch.get("name", "")
 		cd.label = ch.get("label", String(ch.id))
 		cd.color = Color.from_string(ch.get("color", "#ffffff"), Color.WHITE)
@@ -181,6 +182,7 @@ static func export_case(c: CaseData, case_dir: String) -> Dictionary:
 			{
 				"id": String(ch.id),
 				"name": ch.display_name,
+				"description": ch.description,
 				"label": ch.label,
 				"color": "#" + ch.color.to_html(false),
 				"track": track

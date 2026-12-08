@@ -170,6 +170,7 @@ python3 tools/pacing.py case8 case9   # 有错误时退出码为 1
 | --- | --- |
 | `id` | 台词、音效引用它，短字母即可 |
 | `name` | 真实身份。玩家给棋子指认的名字要和它完全一致才算对；指认后棋子显示这个身份的头像 |
+| `description` | 可选，名单公开的身份简介：职业、与案件的关系或可辨认的特征；不要写编号或泄露真凶。缺少简介时校验器汇总为一条 WARN。时间轴点左侧角色名可在检查器编辑，再导出 JSON；剧本案件要同步改 `.play`。 |
 | `label` | 棋子上显示的编号 |
 | `color` | 棋子外圈和编号牌的颜色，尽量互相区分 |
 | `voice_prompt` / `voice_prompt_text` / `edge_voice` | 配音用，见第 6 节 |
@@ -405,6 +406,7 @@ godot --headless --path game --script res://addons/case_editor/import_cli.gd -- 
 
 ## 角色
 A 店主 #c0392b 店堂 120,150                 # id 名字 颜色 起始房间 [起点]，编号按顺序自动生成
+  简介 经营这家铺子多年，平时亲自记账。
   音色 tools/voice_prompts/case8/A.wav 参考音频里的原话。
 
 ## 问题

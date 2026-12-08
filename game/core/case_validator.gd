@@ -21,8 +21,11 @@ static func validate(c: CaseData, map: CaseMap) -> PackedStringArray:
 	if map:
 		_check_map(map, issues)
 
+	var missing := PackedStringArray()
 	var ids := {}
 	for ch in c.characters:
+		if ch.description.strip_edges().is_empty():
+			missing.append(ch.id)
 		if ids.has(ch.id):
 			issues.append("ERROR: 角色 id 重复：%s" % ch.id)
 		ids[ch.id] = true
@@ -33,6 +36,8 @@ static func validate(c: CaseData, map: CaseMap) -> PackedStringArray:
 			_check_track(ch, map, issues)
 			_check_furniture(ch, map, issues)
 
+	if not missing.is_empty():
+		issues.append("WARN: 角色缺少简介：%s" % "、".join(missing))
 	_check_lines(c, ids, issues)
 	_check_pacing(c, issues)
 	if map:

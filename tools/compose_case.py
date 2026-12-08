@@ -115,6 +115,7 @@ class Character:
     color: str
     room: str
     pos: Point
+    description: str = ""
     prompt: str = ""
     prompt_text: str = ""
     track: list[dict] = field(default_factory=list)
@@ -260,6 +261,9 @@ class Play:
                 elif section == "角色":
                     if indented and current_ch:
                         word, rest = line.split(None, 1)
+                        if word == "简介":
+                            current_ch.description = rest.strip()
+                            continue
                         if word != "音色":
                             raise PlayError(f"未知的角色属性 {word}")
                         path, prompt_text = rest.split(None, 1)
@@ -653,6 +657,8 @@ def build(case_id: str, check: bool) -> None:
     characters = []
     for i, ch in enumerate(play.characters.values(), start=1):
         c = {"id": ch.id, "name": ch.name, "label": str(i), "color": ch.color, "track": ch.track}
+        if ch.description:
+            c["description"] = ch.description
         prompt = (ch.prompt, ch.prompt_text) if ch.prompt else (
             old_chars.get(ch.id, {}).get("voice_prompt"), old_chars.get(ch.id, {}).get("voice_prompt_text"))
         if prompt[0]:

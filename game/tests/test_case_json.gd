@@ -21,11 +21,13 @@ func test_build_map_from_json() -> void:
 
 func test_export_round_trip_preserves_content() -> void:
 	var src := _source()
+	src.characters[0]["description"] = "经营店铺多年。"
 	var data := CaseJson.build_case(src, CASE_DIR)
 	var map: CaseMap = auto_free(CaseJson.build_map(src.map))
 	var exported := CaseJson.export_case(data, CASE_DIR)
 	exported["map"] = CaseJson.export_map(map)
 	var again := CaseJson.build_case(exported, CASE_DIR)
+	assert_str(again.characters[0].description).is_equal("经营店铺多年。")
 	assert_str(again.title).is_equal(data.title)
 	assert_int(again.characters.size()).is_equal(data.characters.size())
 	assert_int(again.voice_lines.size()).is_equal(data.voice_lines.size())
