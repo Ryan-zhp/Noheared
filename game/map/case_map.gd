@@ -9,6 +9,8 @@ const BACKDROP_SHADER := preload("res://map/backdrop.gdshader")
 const BACKGROUND_MARGIN := 3000.0
 ## 房间向外扩这么多合并成建筑轮廓，房间之间的窄缝就成了厚墙。
 const MASS_GROW := 28.0
+const PAPER_MARGIN := MASS_GROW + 18.0
+const PAPER_SHADOW := Vector2(5, 7)
 const MASS_SHADOW := Vector2(8, 11)
 ## 监听者离墙的最小距离。
 const WALK_MARGIN := 6.0
@@ -28,6 +30,7 @@ const ROUTE_SAMPLE := 3.0
 		_update_backdrop()
 
 var current_floor: int = -1
+var sheet_bounds := Rect2()
 
 var _background: ColorRect
 var _acoustics: Acoustics
@@ -62,8 +65,10 @@ func _update_backdrop() -> void:
 ## 建筑轮廓：每层的房间外扩后合并，先画投影再画成墙色。
 func _draw() -> void:
 	if not _mass.is_empty():
-		var sheet := get_bounds(current_floor).grow(MASS_GROW + 18)
-		draw_rect(Rect2(sheet.position + Vector2(5, 7), sheet.size), Color(0, 0, 0, 0.40))
+		var sheet := sheet_bounds
+		var shadow := Rect2(sheet.position + PAPER_SHADOW, sheet.size)
+		for spread: float in [6.0, 3.0, 0.0]:
+			draw_rect(shadow.grow(spread), Color(0.045, 0.026, 0.016, 0.32))
 		draw_rect(sheet, MapStyle.PLAN_PAPER)
 		draw_rect(sheet.grow(-6), Color("8c7e67"), false, 1.5)
 		# Drafting cross-marks stay on the margin, never on room names or tokens.
@@ -88,6 +93,12 @@ func _draw() -> void:
 
 func _rebuild_mass() -> void:
 	_mass.clear()
+	var rooms_rect := get_bounds(current_floor)
+	sheet_bounds = rooms_rect.grow(PAPER_MARGIN) if rooms_rect.has_area() else Rect2()
+	if _background and sheet_bounds.has_area():
+		var mat := _background.material as ShaderMaterial
+		mat.set_shader_parameter("sheet_origin", sheet_bounds.position)
+		mat.set_shader_parameter("sheet_size", sheet_bounds.size)
 	for r in get_rooms():
 		if current_floor >= 0 and r.floor_index != current_floor:
 			continue
@@ -143,6 +154,7 @@ func refresh() -> void:
 	if _background:
 		var b := get_bounds().grow(BACKGROUND_MARGIN)
 		_background.position = b.position
+		(_background.material as ShaderMaterial).set_shader_parameter("backdrop_origin", b.position)
 		_background.size = b.size
 
 

@@ -7,7 +7,8 @@ signal exit_requested
 const SIDE_WIDTH := 400.0
 const TOP_HEIGHT := 56.0
 const BOTTOM_HEIGHT := 110.0
-const FIT_PADDING := 0.96
+## 默认整层视图给纸边及投影预留桌面，不参与滚轮放大后的跟随。
+const DESK_INSET := 24.0
 const AUTOSAVE_INTERVAL := 10.0
 const ZOOM_STEP := 1.15
 const ZOOM_MAX := 3.0
@@ -128,10 +129,6 @@ func _build_hud() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
 
-	var lamp := _overlay_rect(root, preload("res://ui/hud/desk_light.gdshader"))
-	lamp.offset_top = TOP_HEIGHT
-	lamp.offset_bottom = -BOTTOM_HEIGHT
-	lamp.offset_right = -SIDE_WIDTH
 	_top = PanelContainer.new()
 	_top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_top.offset_bottom = TOP_HEIGHT
@@ -407,13 +404,13 @@ func _select_floor(index: int) -> void:
 func _fit_camera() -> void:
 	if _camera == null:
 		return
-	var bounds := map.get_bounds(map.current_floor)
+	var bounds := map.sheet_bounds
 	if bounds.size.x <= 0.0 or bounds.size.y <= 0.0:
 		return
-	var area := _map_area()
+	var area := _map_area().grow(-DESK_INSET)
 	if not area.has_area():
 		return
-	_fit_zoom = minf(area.size.x / bounds.size.x, area.size.y / bounds.size.y) * FIT_PADDING
+	_fit_zoom = minf(area.size.x / bounds.size.x, area.size.y / bounds.size.y)
 	_update_camera(1.0)
 
 
@@ -427,7 +424,7 @@ func _map_area() -> Rect2:
 func _update_camera(blend: float) -> void:
 	if _camera == null:
 		return
-	var bounds := map.get_bounds(map.current_floor)
+	var bounds := map.sheet_bounds
 	var z := _fit_zoom * _zoom_factor
 	var focus := bounds.get_center()
 	if _zoom_factor > 1.001 and listener.floor_index == map.current_floor:
