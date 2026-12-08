@@ -1016,6 +1016,7 @@
      "room": "院长室"
     }
    ],
+   "description": "白桦岭疗养院的院长。封山之后，院里的大小事务照旧要向他汇报。",
    "voice_prompt": "tools/voice_prompts/case6/A.wav",
    "voice_prompt_text": "托你的福，还死不了。倒是你，医学研究做得怎么样了？"
   },
@@ -1962,6 +1963,7 @@
      "room": "二层走廊"
     }
    ],
+   "description": "在院里工作了二十年的护士长，夜班排班和病房护理都由她安排。",
    "voice_prompt": "tools/voice_prompts/case6/B.wav",
    "voice_prompt_text": "爱？我早就没有了。当年是被迫嫁进来的。"
   },
@@ -2665,6 +2667,7 @@
      "room": "院长室"
     }
    ],
+   "description": "到院里不久的值班医生，巡房时常停下来听病人说话。",
    "voice_prompt": "tools/voice_prompts/case6/G.wav",
    "voice_prompt_text": "根据我的判断，毒药是在酒窖中被投入的，而非餐桌上。"
   },
@@ -2765,6 +2768,7 @@
      "room": "院长室"
     }
    ],
+   "description": "住三号病房的年轻病人，最近常因反复做梦而睡不着。",
    "voice_prompt": "tools/voice_prompts/case7/B.wav",
    "voice_prompt_text": "他说这样能帮苏晴姐讨回公道...我以为只是让天豪当众出丑..."
   },
@@ -3279,6 +3283,7 @@
      "room": "二层走廊"
     }
    ],
+   "description": "住五号房，以前在疗养院烧锅炉，认得楼里供暖的老管道。",
    "voice_prompt": "tools/voice_prompts/case7/G.wav",
    "voice_prompt_text": "因为有些债，总要有人来讨。法律讨不了的，就只能用我的方式了。"
   },
@@ -3910,6 +3915,7 @@
      "room": "院长室"
     }
    ],
+   "description": "来院快四年的护工，既要照看炉火，也常替院里跑腿搬东西。",
    "voice_prompt": "tools/voice_prompts/case6/I.wav",
    "voice_prompt_text": "老爷威胁要毁掉夫人的名誉。我...我没有选择。"
   },
@@ -4793,6 +4799,7 @@
      "room": "院长室"
     }
    ],
+   "description": "刚来没多久的护士，跟着护士长上夜班，遇到不懂的总会多问一句。",
    "voice_prompt": "tools/voice_prompts/case6/E.wav",
    "voice_prompt_text": "管家先生，老爷和夫人最近是不是吵架了？我看夫人总是闷闷不乐。"
   },
@@ -4875,6 +4882,7 @@
      "room": "院长室"
     }
    ],
+   "description": "在院里住了多年的老教授，夜深不眠时喜欢找人下棋。",
    "voice_prompt": "tools/voice_prompts/case6/F.wav",
    "voice_prompt_text": "什么？！那管家先生，您确定酒瓶在酒窖中是完好的吗？"
   }
@@ -8430,6 +8438,17 @@
    "loudness": 0.8
   },
   {
+   "time": 772.0,
+   "duration": 1.6,
+   "audio": "audio/sfx_thud.ogg",
+   "label": "保险柜门响",
+   "position": [
+    680.0,
+    125.0
+   ],
+   "loudness": 0.75
+  },
+  {
    "time": 1155.562,
    "duration": 1.6,
    "audio": "audio/sfx_thud.ogg",
@@ -8443,7 +8462,7 @@
    "audio": "audio/sfx_knock.ogg",
    "label": "开门声",
    "attach_to": "B",
-   "loudness": 0.6
+   "loudness": 0.75
   }
  ],
  "questions": [
@@ -8513,6 +8532,36 @@
    "prompt": "杀死宋院长的凶手是谁？",
    "options": [],
    "answer": "冯护士长"
+  }
+ ],
+ "truth_beats": [
+  {
+   "t": 297.53499999999997,
+   "text": "院长与护士长争论：手里有钥匙的人和下命令的人是谁？"
+  },
+  {
+   "t": 377.514,
+   "text": "棋盘旁，值班医生说出了另一个名字。"
+  },
+  {
+   "t": 524.655,
+   "text": "跟到西翼门口，听小梅认出半夜敲门的人。"
+  },
+  {
+   "t": 1029.92,
+   "text": "三号病房：这支针到底打了没有？"
+  },
+  {
+   "t": 1139.202,
+   "text": "回到院长室，留意同一支针的去向。"
+  },
+  {
+   "t": 1479.76,
+   "text": "阿强交代了箱子最后藏在哪里。"
+  },
+  {
+   "t": 1526.361,
+   "text": "白露记得两件事：谁锁了门，又是谁回来救她。"
   }
  ]
 }
