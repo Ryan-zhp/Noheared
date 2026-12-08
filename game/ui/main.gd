@@ -7,6 +7,12 @@ var _current: Node
 
 func _ready() -> void:
 	SaveGame.migrate_legacy_saves()
+	AppSettings.current.read()
+	TranslationServer.set_locale(
+		AppSettings.current.config.get_value("settings", "locale", TranslationServer.get_locale())
+	)
+	AppSettings.current.apply(get_window())
+	AppSettings.current.changed.connect(func() -> void: AppSettings.current.apply(get_window()))
 	_theme = UiTheme.build()
 	AudioBuses.setup()
 	get_window().title = tr("APP_TITLE")

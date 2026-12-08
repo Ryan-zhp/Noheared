@@ -8,8 +8,6 @@ const DESK := preload("res://art/title/desk.jpg")
 const CREAM := Color(0.95, 0.89, 0.76)
 const MENU_WIDTH := 0.3
 
-var _settings: AcceptDialog
-
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -111,32 +109,4 @@ static func menu_item(text: String, action: Callable, font_size: int = 30) -> Bu
 
 
 func _show_settings() -> void:
-	if _settings == null:
-		_settings = AcceptDialog.new()
-		_settings.title = tr("MENU_SETTINGS")
-		var grid := GridContainer.new()
-		grid.columns = 2
-		grid.add_theme_constant_override("h_separation", 16)
-		var vol_label := Label.new()
-		vol_label.text = tr("SETTINGS_VOLUME")
-		grid.add_child(vol_label)
-		var vol := HSlider.new()
-		vol.custom_minimum_size.x = 220
-		vol.min_value = 0.0
-		vol.max_value = 1.0
-		vol.step = 0.05
-		vol.value = db_to_linear(AudioServer.get_bus_volume_db(0))
-		vol.value_changed.connect(func(v: float) -> void: AudioServer.set_bus_volume_db(0, linear_to_db(v)))
-		grid.add_child(vol)
-		var fs_label := Label.new()
-		fs_label.text = tr("SETTINGS_FULLSCREEN")
-		grid.add_child(fs_label)
-		var fs := CheckBox.new()
-		fs.button_pressed = get_window().mode == Window.MODE_FULLSCREEN
-		fs.toggled.connect(
-			func(on: bool) -> void: get_window().mode = Window.MODE_FULLSCREEN if on else Window.MODE_WINDOWED
-		)
-		grid.add_child(fs)
-		_settings.add_child(grid)
-		add_child(_settings)
-	_settings.popup_centered()
+	SettingsDialog.open(self)

@@ -1,0 +1,79 @@
+class_name SettingsDialog
+extends AcceptDialog
+
+
+static func open(parent: Control) -> void:
+	var dialog := SettingsDialog.new()
+	dialog.theme = parent.theme
+	parent.add_child(dialog)
+	dialog.popup_centered(Vector2i(480, 0))
+
+
+func _ready() -> void:
+	title = tr("MENU_SETTINGS")
+	exclusive = true
+	visibility_changed.connect(
+		func() -> void:
+			if not visible:
+				queue_free()
+	)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 24)
+	grid.add_theme_constant_override("v_separation", 12)
+	var body := VBoxContainer.new()
+	add_child(body)
+	var heading := Label.new()
+	heading.text = title
+	heading.add_theme_font_size_override("font_size", 23)
+	body.add_child(heading)
+	body.add_child(HSeparator.new())
+	body.add_child(grid)
+	for key: String in ["master", "voice", "sfx", "steps"]:
+		_label(grid, "SETTINGS_" + key.to_upper())
+		_slider(grid, key, 0, 100, roundi(AppSettings.current.volume(key) * 100))
+	_label(grid, "SETTINGS_FONT")
+	_slider(grid, "font_size", 16, 38, AppSettings.current.font_size())
+	_label(grid, "SETTINGS_FULLSCREEN")
+	var fs := CheckButton.new()
+	fs.text = tr("SETTINGS_FULLSCREEN")
+	fs.button_pressed = AppSettings.current.config.get_value("settings", "fullscreen", false)
+	fs.toggled.connect(func(on: bool) -> void: AppSettings.current.put("fullscreen", on))
+	grid.add_child(fs)
+	_label(grid, "SETTINGS_LANGUAGE")
+	var lang := OptionButton.new()
+	lang.add_item("中文")
+	lang.add_item("English")
+	var locale: String = AppSettings.current.config.get_value("settings", "locale", TranslationServer.get_locale())
+	lang.select(1 if locale.begins_with("en") else 0)
+	lang.item_selected.connect(func(i: int) -> void: AppSettings.current.put("locale", "en" if i else "zh_CN"))
+	grid.add_child(lang)
+
+
+func _label(grid: GridContainer, key: String) -> void:
+	var label := Label.new()
+	label.text = tr(key)
+	grid.add_child(label)
+
+
+func _slider(grid: GridContainer, key: String, low: int, high: int, initial: int) -> void:
+	var row := HBoxContainer.new()
+	grid.add_child(row)
+	var slider := HSlider.new()
+	slider.custom_minimum_size.x = 160
+	slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	slider.min_value = low
+	slider.max_value = high
+	slider.step = 1
+	slider.value = initial
+	row.add_child(slider)
+	var value := Label.new()
+	value.custom_minimum_size.x = 48
+	var format := "%d" if key == "font_size" else "%d%%"
+	value.text = format % initial
+	row.add_child(value)
+	slider.value_changed.connect(
+		func(v: float) -> void:
+			value.text = format % v
+			AppSettings.current.put(key, int(v) if key == "font_size" else v / 100.0)
+	)

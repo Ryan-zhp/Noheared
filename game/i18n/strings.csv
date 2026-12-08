@@ -59,3 +59,9 @@ RECAP_TIMES,关键时刻 · 点击回听,Key moments · select to revisit
 RECAP_CLOSE,返回现场,Return to the scene
 MUFFLED,……（听不清）,… (muffled)
 SFX_PREFIX,【声音】,[Sound]
+SETTINGS_MASTER,总音量,Master volume
+SETTINGS_VOICE,语音,Voice
+SETTINGS_SFX,音效,Sound effects
+SETTINGS_STEPS,脚步,Footsteps
+SETTINGS_FONT,字幕字号,Subtitle size
+SETTINGS_LANGUAGE,界面语言（重启生效）,Language (after restart)

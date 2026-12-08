@@ -21,8 +21,8 @@ func setup(names: Callable) -> void:
 	_label.scroll_active = false
 	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label.add_theme_font_size_override("normal_font_size", 22)
-	_label.add_theme_font_size_override("bold_font_size", 22)
+	_apply_font_size()
+	AppSettings.current.changed.connect(_apply_font_size)
 	_label.add_theme_constant_override("outline_size", 8)
 	_label.add_theme_color_override("font_outline_color", Color(0.02, 0.03, 0.04, 0.92))
 	_label.add_theme_constant_override("line_separation", 6)
@@ -52,3 +52,8 @@ func show_lines(active: Array[CueScheduler.ActiveLine], case_data: CaseData) -> 
 
 func _escape(s: String) -> String:
 	return s.replace("[", "[lb]")
+
+
+func _apply_font_size() -> void:
+	for key: String in ["normal_font_size", "bold_font_size", "italics_font_size"]:
+		_label.add_theme_font_size_override(key, AppSettings.current.font_size())

@@ -113,7 +113,7 @@ func _update_voices(t: float, listener_room: StringName) -> void:
 		keep[i] = true
 		var pose := actors.get_pose(line.speaker)
 		var pos := pose.position if pose else Vector2.ZERO
-		_drive(_voice, i, line.stream, t - line.start, pos, result, line.volume_db)
+		_drive(_voice, i, line.stream, t - line.start, pos, result, line.volume_db + AppSettings.current.gain("voice"))
 	_release_missing(_voice, keep)
 	actors.set_speaking(speaking)
 
@@ -138,7 +138,7 @@ func _update_sfx(t: float, listener_room: StringName) -> void:
 		if ev.stream == null:
 			continue
 		keep[i] = true
-		_drive(_sfx, i, ev.stream, t - ev.time, pos, result, ev.volume_db)
+		_drive(_sfx, i, ev.stream, t - ev.time, pos, result, ev.volume_db + AppSettings.current.gain("sfx"))
 	_release_missing(_sfx, keep)
 
 
@@ -159,7 +159,9 @@ func _update_footsteps(listener_room: StringName) -> void:
 			_footsteps[c.id] = em
 		var result := acoustics.resolve(listener_room, actors.get_room_name(c.id), FOOTSTEP_LOUDNESS)
 		em.global_position = pose.position
-		em.set_target(result.bus, result.gain_db + FOOTSTEP_GAIN_DB, result.audible())
+		em.set_target(
+			result.bus, result.gain_db + FOOTSTEP_GAIN_DB + AppSettings.current.gain("steps"), result.audible()
+		)
 		if not em.playing or em.stream != stream:
 			em.start(stream, randf() * 0.4, false, clock.speed)
 

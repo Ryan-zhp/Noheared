@@ -181,6 +181,15 @@ func _build_hud() -> void:
 	root.add_child(instructions)
 	help.pressed.connect(func() -> void: instructions.popup_centered())
 	top_row.add_child(help)
+	var settings := Button.new()
+	settings.text = "⚙"
+	settings.tooltip_text = tr("MENU_SETTINGS")
+	settings.pressed.connect(
+		func() -> void:
+			clock.pause()
+			SettingsDialog.open(root)
+	)
+	top_row.add_child(settings)
 
 	var side_bg := ColorRect.new()
 	side_bg.color = Color(UiTheme.BG, 1.0)
@@ -231,7 +240,7 @@ func _display_name(character_id: StringName) -> String:
 
 func _process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	if not (_recap and _recap.visible):
+	if get_window().has_focus() and not (_recap and _recap.visible):
 		listener.step(direction, Input.is_action_pressed("move_run"), delta)
 	listener.modulate.a = 1.0 if listener.floor_index == map.current_floor else 0.0
 	_update_camera(minf(delta * CAMERA_FOLLOW, 1.0))
