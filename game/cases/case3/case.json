@@ -1278,6 +1278,7 @@
      "room": "仓库"
     }
    ],
+   "description": "美术馆馆长，借展手续最后要由他签字。",
    "voice_prompt": "tools/voice_prompts/case6/A.wav",
    "voice_prompt_text": "托你的福，还死不了。倒是你，医学研究做得怎么样了？"
   },
@@ -1459,6 +1460,7 @@
      "room": "仓库"
     }
    ],
+   "description": "保安，值班时盯监控屏，展柜有动静就要赶到现场。",
    "voice_prompt": "tools/voice_prompts/case6/J.wav",
    "voice_prompt_text": "夫人，请留步。在查清真相之前，所有人都不能离开。"
   },
@@ -1766,6 +1768,7 @@
      "room": "修复画室"
     }
    ],
+   "description": "馆里的修复师，与画布、颜料和维护记录打交道。",
    "voice_prompt": "tools/voice_prompts/case6/G.wav",
    "voice_prompt_text": "根据我的判断，毒药是在酒窖中被投入的，而非餐桌上。"
   },
@@ -2127,6 +2130,7 @@
      "room": "仓库"
     }
    ],
+   "description": "负责策展，清册上作品的去向和每次借还都要核对。",
    "voice_prompt": "tools/voice_prompts/case6/H.wav",
    "voice_prompt_text": "叔叔好！好久不见，您看起来还是那么精神。"
   },
@@ -2290,6 +2294,7 @@
      "room": "修复画室"
     }
    ],
+   "description": "画家，对笔触很敏感，能从一幅画的角落认出收笔的习惯。",
    "voice_prompt": "tools/voice_prompts/case6/I.wav",
    "voice_prompt_text": "老爷威胁要毁掉夫人的名誉。我...我没有选择。"
   },
@@ -2750,6 +2755,7 @@
      "room": "仓库"
     }
    ],
+   "description": "前来看展的收藏家，对特展厅的藏品很有兴趣。",
    "voice_prompt": "tools/voice_prompts/case7/E.wav",
    "voice_prompt_text": "赵老板，久仰大名。这座酒店的建筑风格真是令人叹为观止。"
   },
@@ -3129,6 +3135,7 @@
      "room": "仓库"
     }
    ],
+   "description": "馆里的清洁工，闭馆后仍要打扫，熟悉各处熄灯的次序。",
    "voice_prompt": "tools/voice_prompts/case7/D.wav",
    "voice_prompt_text": "老天爷...我在这个厨房做了二十年，竟然不知道这里发生了这么多事。"
   }
@@ -4731,7 +4738,30 @@
    "tts": "cosyvoice"
   }
  ],
- "sfx": [],
+ "sfx": [
+  {
+   "time": 641.8,
+   "duration": 1.6,
+   "audio": "audio/sfx_impact.ogg",
+   "label": "展柜倾倒",
+   "position": [
+    1020.0,
+    130.0
+   ],
+   "loudness": 1.0
+  },
+  {
+   "time": 667.0,
+   "duration": 1.6,
+   "audio": "audio/sfx_thud.ogg",
+   "label": "木箱合盖",
+   "position": [
+    900.0,
+    510.0
+   ],
+   "loudness": 0.8
+  }
+ ],
  "questions": [
   {
    "id": "q1",
@@ -4795,6 +4825,32 @@
     "周宁"
    ],
    "answer": "韩松"
+  }
+ ],
+ "truth_beats": [
+  {
+   "t": 181.367,
+   "text": "看左下角：韩松怎么认出自己的笔触？"
+  },
+  {
+   "t": 341.754,
+   "text": "档案室找到的出库单，看日期还要看签名。"
+  },
+  {
+   "t": 642.0,
+   "text": "特展厅一声响，把谁从监控屏前引开了？"
+  },
+  {
+   "t": 664.103,
+   "text": "仓库的箱盖合上前，听清箱子上的标记。"
+  },
+  {
+   "t": 857.051,
+   "text": "吴嫂记住的星期二，和今晚柜子倒地不是同一晚。"
+  },
+  {
+   "t": 1007.931,
+   "text": "转账的日子进一步区分了调包和藏画的时间。"
   }
  ]
 }
