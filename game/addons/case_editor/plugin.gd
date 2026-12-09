@@ -12,6 +12,7 @@ var _palette: PropPalette
 var _dialog: EditorFileDialog
 var _drag: Prop
 var _drag_from: Vector2
+var _drag_rotation: float
 var _drag_offset: Vector2
 
 
@@ -64,6 +65,7 @@ func _forward_canvas_gui_input(event: InputEvent) -> bool:
 		return true
 	if event is InputEventMouseMotion and _drag:
 		_drag.position = (to_map * event.position + _drag_offset).round()
+		_drag.snap(root.room_at(_drag.position, &"", _drag.floor_index))
 		return true
 	if event is InputEventMouseButton:
 		return _mouse_button(root, event, to_map * event.position)
@@ -93,6 +95,7 @@ func _start_drag(root: CaseMap, p: Vector2) -> bool:
 	EditorInterface.get_selection().clear()
 	EditorInterface.get_selection().add_node(hit)
 	_drag = hit
+	_drag_rotation = hit.rotation
 	_drag_from = hit.position
 	_drag_offset = hit.position - p
 	return true
@@ -122,6 +125,7 @@ func _place(root: CaseMap, type: String, p: Vector2) -> void:
 	prop.name = type
 	prop.position = p
 	prop.room_name = room.room_name
+	prop.snap(room)
 	var ur := get_undo_redo()
 	ur.create_action("放置家具 %s" % type)
 	ur.add_do_method(group, "add_child", prop, true)
@@ -146,6 +150,8 @@ func _commit_drag(root: CaseMap) -> bool:
 	var new_room := room.room_name if room else prop.room_name
 	var ur := get_undo_redo()
 	ur.create_action("移动家具")
+	ur.add_do_property(prop, "rotation", prop.rotation)
+	ur.add_undo_property(prop, "rotation", _drag_rotation)
 	ur.add_do_property(prop, "position", to)
 	ur.add_do_property(prop, "room_name", new_room)
 	ur.add_do_method(root, "refresh")

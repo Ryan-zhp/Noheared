@@ -22,6 +22,7 @@ const MIN_DOOR_HALF_WIDTH := 10.0
 const ROUTE_CELL := 6.0
 const ROUTE_SAMPLE := 3.0
 
+@export var stair_style := ""
 @export var floor_names: PackedStringArray = PackedStringArray(["一层"])
 ## 建筑外的地面材质（`art/exterior/`），为空时是纯色。
 @export var backdrop: Texture2D:

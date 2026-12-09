@@ -83,6 +83,8 @@ static func build_map(m: Dictionary, source: CaseSource = null, summary := false
 	var map := CaseMap.new()
 	map.name = "CaseMap"
 	map.floor_names = PackedStringArray(m.get("floors", ["一层"]))
+	map.stair_style = m.get("stair_style", "")
+	var stair_texture := catalog.image("stairs", "stairs", map.stair_style)
 	map.backdrop = catalog.image("materials/exterior", "exterior", m.get("backdrop", ""))
 	var rooms := _group(map, "Rooms")
 	var doors := _group(map, "Doors")
@@ -97,6 +99,8 @@ static func build_map(m: Dictionary, source: CaseSource = null, summary := false
 			poly.append(_vec(p))
 		room.polygon = poly
 		room.floor_texture = catalog.image("materials/floors", "floors", r.get("floor_material", ""))
+		room.wall_material = r.get("wall_material", "")
+		room.wall_texture = catalog.image("materials/walls", "walls", room.wall_material)
 		room.outdoor = bool(r.get("outdoor", false))
 		_attach(rooms, room, map)
 	for d: Dictionary in m.get("doors", []):
@@ -106,6 +110,10 @@ static func build_map(m: Dictionary, source: CaseSource = null, summary := false
 		door.room_b = d.room_b
 		door.position = _vec(d.position)
 		door.size = _vec(d.get("size", [24, 10]))
+		door.style = d.get("style", "")
+		if door.style:
+			door.open_texture = catalog.image("doors", "doors", door.style + "_open")
+			door.closed_texture = catalog.image("doors", "doors", door.style + "_closed")
 		door.open = bool(d.get("open", true))
 		_attach(doors, door, map)
 	for s: Dictionary in m.get("stairs", []):
@@ -114,6 +122,7 @@ static func build_map(m: Dictionary, source: CaseSource = null, summary := false
 		stair.room_a = s.room_a
 		stair.room_b = s.room_b
 		stair.position = _vec(s.end_a)
+		stair.style_texture = stair_texture
 		stair.end_b = _vec(s.end_b)
 		_attach(stairs, stair, map)
 	var props := _group(map, "Props")
@@ -124,6 +133,8 @@ static func build_map(m: Dictionary, source: CaseSource = null, summary := false
 		catalog.apply(prop, p.type)
 		prop.position = _vec(p.position)
 		prop.room_name = p.get("room", "")
+		prop.wall = int(p.get("wall", -1))
+		prop.snap(map.get_room(prop.room_name))
 		prop.flip_h = bool(p.get("flip", false))
 		_attach(props, prop, map)
 	return map
@@ -277,6 +288,8 @@ static func export_case(c: CaseData, case_dir: String) -> Dictionary:
 
 static func export_map(map: CaseMap) -> Dictionary:
 	var m := {"floors": Array(map.floor_names), "rooms": [], "doors": [], "stairs": [], "props": []}
+	if map.stair_style:
+		m["stair_style"] = map.stair_style
 	if map.backdrop:
 		m["backdrop"] = PropCatalog.floor_id(map.backdrop)
 	for r in map.get_rooms():
@@ -287,11 +300,15 @@ static func export_map(map: CaseMap) -> Dictionary:
 		var room := {"name": r.room_name, "floor": r.floor_index, "polygon": poly}
 		if r.floor_texture:
 			room["floor_material"] = PropCatalog.floor_id(r.floor_texture)
+		if r.wall_material:
+			room["wall_material"] = r.wall_material
 		if r.outdoor:
 			room["outdoor"] = true
 		m.rooms.append(room)
 	for p in map.get_props():
 		var prop := {"type": p.prop_type, "position": [p.position.x, p.position.y], "room": p.room_name}
+		if p.wall >= 0:
+			prop["wall"] = p.wall
 		if p.flip_h:
 			prop["flip"] = true
 		m.props.append(prop)
@@ -310,6 +327,8 @@ static func export_map(map: CaseMap) -> Dictionary:
 				}
 			)
 		)
+		if d.style:
+			m.doors[-1]["style"] = d.style
 	for s in map.get_stairs():
 		(
 			m

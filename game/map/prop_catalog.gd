@@ -53,7 +53,8 @@ func apply(prop: Prop, id: String) -> void:
 		return
 	prop.texture = image("props", "props", id)
 	prop.size = Vector2(e.size[0], e.size[1])
-	prop.blocks = bool(e.get("block", true))
+	prop.wall_mount = e.get("mount", "") == "wall"
+	prop.blocks = bool(e.get("block", not prop.wall_mount))
 	prop.rug = bool(e.get("rug", false))
 
 

@@ -23,6 +23,8 @@ const FOOTPRINT := 0.82
 @export var blocks: bool = true
 ## 地毯：不阻挡、不画阴影。导入时排在其它家具前面，所以画在它们下面。
 @export var rug: bool = false
+@export var wall_mount := false
+@export var wall := -1
 @export var room_name: String = ""
 
 var floor_index: int = 0
@@ -42,9 +44,20 @@ func set_light(light: float, warm: float) -> void:
 
 
 ## 阻挡监听者的范围（地图坐标）。
+func snap(room: Room) -> void:
+	if not wall_mount or room == null or room.polygon.size() < 3:
+		return
+	var i := wall if wall >= 0 and wall < room.polygon.size() else room.closest_wall(position)
+	var a := room.position + room.polygon[i]
+	var b := room.position + room.polygon[(i + 1) % room.polygon.size()]
+	var n := room.wall_normal(i)
+	position = Geometry2D.get_closest_point_to_segment(position, a, b) + n * (size.y * 0.5 + MapStyle.WALL_WIDTH * 0.5)
+	rotation = n.angle() - PI * 0.5
+
+
 func footprint() -> Rect2:
 	var s := size * FOOTPRINT
-	return Rect2(position - s * 0.5, s)
+	return transform * Rect2(-s * 0.5, s) if wall_mount else Rect2(position - s * 0.5, s)
 
 
 func rect() -> Rect2:
@@ -52,6 +65,13 @@ func rect() -> Rect2:
 
 
 func blocks_point(map_point: Vector2, margin: float) -> bool:
+	if wall_mount:
+		return (
+			blocks
+			and Rect2(-size * FOOTPRINT * 0.5, size * FOOTPRINT).grow(margin).has_point(
+				transform.affine_inverse() * map_point
+			)
+		)
 	return blocks and footprint().grow(margin).has_point(map_point)
 
 

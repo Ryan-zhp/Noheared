@@ -5,6 +5,9 @@ extends Node2D
 ## 通道几何（`end_a` / `end_b` / `axis` / `half_width`）由 CaseMap.refresh() 根据两侧房间算出：
 ## 相邻房间共用一面墙时两端重合，房间之间有空隙时是一段走道。
 
+@export var style := ""
+@export var open_texture: Texture2D
+@export var closed_texture: Texture2D
 @export var room_a: String = ""
 @export var room_b: String = ""
 @export var size: Vector2 = Vector2(24, 10):
@@ -92,6 +95,13 @@ func _draw() -> void:
 	draw_line(a - span, a + span, passage, MapStyle.WALL_WIDTH)
 	if not a.is_equal_approx(b):
 		draw_line(b - span, b + span, passage, MapStyle.WALL_WIDTH)
+	var tex := open_texture if open else closed_texture
+	if tex:
+		var extent := Vector2(2 * half_width, 2 * half_width * tex.get_height() / maxf(tex.get_width(), 1))
+		draw_set_transform(a, n.angle())
+		draw_texture_rect(tex, Rect2(-extent * 0.5, extent), false)
+		draw_set_transform(Vector2.ZERO)
+		return
 	var hinge := a + span
 	var leaf := -n if not open else (-n * 0.5 - axis * 0.866)
 	draw_line(hinge, hinge + leaf * 2.0 * half_width, MapStyle.INK, 1.5, true)

@@ -7,6 +7,8 @@ extends Node2D
 	set(value):
 		room_name = value
 		queue_redraw()
+@export var wall_material := ""
+@export var wall_texture: Texture2D
 @export var floor_index: int = 0
 @export var polygon: PackedVector2Array = PackedVector2Array():
 	set(value):
@@ -84,7 +86,7 @@ func get_center() -> Vector2:
 
 ## 墙上离 `map_point` 最近的点（地图坐标）。
 func closest_wall_point(map_point: Vector2) -> Vector2:
-	var i := _closest_wall(map_point)
+	var i := closest_wall(map_point)
 	var a := polygon[i]
 	var b := polygon[(i + 1) % polygon.size()]
 	return position + Geometry2D.get_closest_point_to_segment(map_point - position, a, b)
@@ -92,11 +94,11 @@ func closest_wall_point(map_point: Vector2) -> Vector2:
 
 ## 离 `map_point` 最近那面墙的方向（单位向量）。
 func closest_wall_direction(map_point: Vector2) -> Vector2:
-	var i := _closest_wall(map_point)
+	var i := closest_wall(map_point)
 	return (polygon[(i + 1) % polygon.size()] - polygon[i]).normalized()
 
 
-func _closest_wall(map_point: Vector2) -> int:
+func closest_wall(map_point: Vector2) -> int:
 	var local := map_point - position
 	var best := 0
 	var best_d := INF
@@ -122,6 +124,25 @@ func clamp_point(map_point: Vector2, margin: float = 10.0) -> Vector2:
 	return Vector2(clampf(map_point.x, b.position.x, b.end.x), clampf(map_point.y, b.position.y, b.end.y))
 
 
+func wall_normal(index: int) -> Vector2:
+	var a := polygon[index]
+	var b := polygon[(index + 1) % polygon.size()]
+	var n := (b - a).normalized().orthogonal()
+	return n if contains_point(position + (a + b) * 0.5 + n * 0.1) else -n
+
+
+func _draw_wall() -> void:
+	for i in polygon.size():
+		var a := polygon[i]
+		var b := polygon[(i + 1) % polygon.size()]
+		var inset := wall_normal(i) * MapStyle.WALL_WIDTH * 0.5
+		var quad := PackedVector2Array([a, b, b + inset, a + inset])
+		var uvs := PackedVector2Array()
+		for v in quad:
+			uvs.append(v / MapStyle.FLOOR_TILE)
+		draw_colored_polygon(quad, Color.WHITE, uvs, wall_texture)
+
+
 func _draw() -> void:
 	if polygon.size() < 3:
 		return
@@ -140,7 +161,10 @@ func _draw() -> void:
 		draw_polyline(outline, MapStyle.RAILING, MapStyle.RAILING_WIDTH, true)
 	else:
 		draw_polyline(outline, MapStyle.WALL_SHADE, MapStyle.WALL_SHADE_WIDTH, true)
-		draw_polyline(outline, MapStyle.WALL, MapStyle.WALL_WIDTH, true)
+		if wall_texture:
+			_draw_wall()
+		else:
+			draw_polyline(outline, MapStyle.WALL, MapStyle.WALL_WIDTH, true)
 	if _label:
 		_label.queue_redraw()
 

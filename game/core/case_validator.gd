@@ -90,6 +90,14 @@ static func _check_map(map: CaseMap, issues: PackedStringArray, summary: bool) -
 		var room := map.get_room(p.room_name)
 		if room == null or not room.contains_point(p.position):
 			issues.append("ERROR: 家具 %s 不在房间 %s 里" % [p.name, p.room_name])
+		if room and p.wall_mount:
+			var anchor := room.closest_wall_point(p.position)
+			for door in map.get_doors():
+				if (
+					room.room_name in [door.room_a, door.room_b]
+					and anchor.distance_to(door.mouth(room.room_name, 0)) < door.half_width
+				):
+					issues.append("WARN: 墙饰挡住门 %s" % door.name)
 		if not summary and p.texture == null:
 			issues.append("WARN: 家具 %s 的类型 %s 不在家具目录里" % [p.name, p.prop_type])
 

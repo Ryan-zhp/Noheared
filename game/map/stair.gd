@@ -8,6 +8,7 @@ const TREADS := 5
 ## 鼠标落在楼梯口图标外扩这么多像素内也算指着它。
 const PICK_MARGIN := 8.0
 
+@export var style_texture: Texture2D
 @export var room_a: String = ""
 @export var room_b: String = ""
 @export var end_b: Vector2 = Vector2.ZERO:
@@ -86,21 +87,24 @@ func _draw_end(at: Vector2, destination: String, rise: int, label_below: bool, h
 	if hot:
 		draw_rect(rect.grow(7.0), Color(MapStyle.AMBER, 0.18))
 		draw_rect(rect.grow(4.0), Color(MapStyle.AMBER, 0.95), false, 2.0)
-	draw_rect(Rect2(rect.position + Vector2(2, 3), rect.size), Color(0, 0, 0, 0.45))
-	draw_rect(rect, MapStyle.DOOR_FLOOR)
-	for i in range(TREADS):
-		var x := rect.position.x + rect.size.x * i / TREADS
-		var shade := 0.10 + 0.08 * i
-		draw_rect(Rect2(x, rect.position.y, rect.size.x / TREADS, rect.size.y), Color(1, 0.9, 0.75, shade))
-		draw_line(Vector2(x, rect.position.y), Vector2(x, rect.end.y), MapStyle.WALL, 1.5)
-	draw_rect(rect, MapStyle.AMBER if hot else MapStyle.WALL, false, 2.5)
-	var y := at.y
-	var tip := Vector2(rect.end.x - 5, y) if going_up else Vector2(rect.position.x + 5, y)
-	var tail := Vector2(rect.position.x + 5, y) if going_up else Vector2(rect.end.x - 5, y)
-	var back := (tail - tip).normalized()
-	draw_line(tail, tip, MapStyle.AMBER, 2.0, true)
-	draw_line(tip, tip + back.rotated(0.6) * 6.0, MapStyle.AMBER, 2.0, true)
-	draw_line(tip, tip + back.rotated(-0.6) * 6.0, MapStyle.AMBER, 2.0, true)
+	if style_texture:
+		draw_texture_rect(style_texture, rect, false)
+	else:
+		draw_rect(Rect2(rect.position + Vector2(2, 3), rect.size), Color(0, 0, 0, 0.45))
+		draw_rect(rect, MapStyle.DOOR_FLOOR)
+		for i in range(TREADS):
+			var x := rect.position.x + rect.size.x * i / TREADS
+			var shade := 0.10 + 0.08 * i
+			draw_rect(Rect2(x, rect.position.y, rect.size.x / TREADS, rect.size.y), Color(1, 0.9, 0.75, shade))
+			draw_line(Vector2(x, rect.position.y), Vector2(x, rect.end.y), MapStyle.WALL, 1.5)
+		draw_rect(rect, MapStyle.AMBER if hot else MapStyle.WALL, false, 2.5)
+		var y := at.y
+		var tip := Vector2(rect.end.x - 5, y) if going_up else Vector2(rect.position.x + 5, y)
+		var tail := Vector2(rect.position.x + 5, y) if going_up else Vector2(rect.end.x - 5, y)
+		var back := (tail - tip).normalized()
+		draw_line(tail, tip, MapStyle.AMBER, 2.0, true)
+		draw_line(tip, tip + back.rotated(0.6) * 6.0, MapStyle.AMBER, 2.0, true)
+		draw_line(tip, tip + back.rotated(-0.6) * 6.0, MapStyle.AMBER, 2.0, true)
 	var font := ThemeDB.fallback_font
 	var arrow := "⇅ " if rise == 0 else ("▲ " if going_up else "▼ ")
 	var anchor := Vector2(at.x, rect.end.y if label_below else rect.position.y)

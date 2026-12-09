@@ -82,3 +82,44 @@ func test_folder_and_wrapped_zip_read_data_and_reject_conflicts() -> void:
 	DirAccess.remove_absolute(path)
 	DirAccess.remove_absolute(root.path_join("wrapped.zip"))
 	DirAccess.remove_absolute(root)
+
+
+func test_pack_styles_and_wall_furniture() -> void:
+	var data := CaseLibrary.by_id(&"case0").json.duplicate(true)
+	var path := "user://map-fixture-%d" % Time.get_ticks_usec()
+	var assets := [
+		"props/clock.png", "materials/walls/brick.png", "doors/oak_open.png", "doors/oak_closed.png", "stairs/iron.png"
+	]
+	var img := Image.create_empty(8, 8, false, Image.FORMAT_RGB8)
+	for asset: String in assets:
+		DirAccess.make_dir_recursive_absolute(path.path_join(asset.get_base_dir()))
+		img.save_png(path.path_join(asset))
+	CaseJson.write_json(
+		path.path_join("props/catalog.json"), {"clock": {"size": [20, 18], "mount": "wall", "block": true}}
+	)
+	var d: Dictionary = data.map.doors[0]
+	d.style = "oak"
+	data.map.rooms[0].wall_material = "brick"
+	data.map.stair_style = "iron"
+	data.map.stairs = [{"room_a": d.room_a, "room_b": d.room_b, "end_a": [100, 100], "end_b": [600, 100]}]
+	data.map.props = [{"type": "clock", "position": d.position, "room": d.room_a}]
+	var source := CaseSource.new(path)
+	var map: CaseMap = auto_free(CaseJson.build_map(data.map, source))
+	map.refresh()
+	var prop := map.get_props()[0]
+	var room := map.get_room(prop.room_name)
+	assert_bool(room.contains_point(prop.position)).is_true()
+	assert_bool(map.is_walkable(prop.position, room.floor_index)).is_false()
+	assert_object(map.get_rooms()[0].wall_texture).is_not_null()
+	assert_object(map.get_stairs()[0].style_texture).is_not_null()
+	assert_object(map.get_doors()[0].open_texture).is_not_null()
+	assert_float(room.closest_wall_point(prop.position).distance_to(prop.position)).is_equal_approx(
+		9 + MapStyle.WALL_WIDTH * 0.5, 0.01
+	)
+	var issues := CaseValidator.validate(CaseJson.build_case(data, source, false), map, source)
+	assert_bool(Array(issues).any(func(s: String) -> bool: return s.contains("墙饰挡住门"))).is_true()
+	DirAccess.remove_absolute(path.path_join("props/catalog.json"))
+	for asset: String in assets:
+		DirAccess.remove_absolute(path.path_join(asset))
+	for sub in ["props", "doors", "stairs", "materials/walls", "materials", ""]:
+		DirAccess.remove_absolute(path.path_join(sub))

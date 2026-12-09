@@ -87,6 +87,7 @@ class Room:
     y2: float
     material: str = ""
     outdoor: bool = False
+    wall_material: str = ""
 
     @property
     def center(self) -> Point:
@@ -106,6 +107,7 @@ class Link:
     position: Point = (0.0, 0.0)
     size: Point = (0.0, 0.0)
     closed: bool = False
+    style: str = ""
 
 
 @dataclass
@@ -127,6 +129,7 @@ class Play:
     def __init__(self, case_id: str, text: str):
         self.case_id = case_id
         self.header: dict[str, str] = {}
+        self.stair_style = ""
         self.floors: list[str] = []
         self.rooms: dict[str, Room] = {}
         self.links: list[Link] = []
@@ -300,12 +303,16 @@ class Play:
         kind = words[0]
         if kind == "楼层":
             self.floors = words[1:]
+        elif kind == "楼梯样式":
+            self.stair_style = words[1]
         elif kind == "房间":
             name, floor, p1, p2 = words[1], int(words[2]), parse_point(words[3]), parse_point(words[4])
             room = Room(name, floor, p1[0], p1[1], p2[0], p2[1])
             for opt in words[5:]:
                 if opt == "户外":
                     room.outdoor = True
+                elif opt.startswith("墙="):
+                    room.wall_material = opt.split("=", 1)[1]
                 elif opt.startswith("地板="):
                     room.material = opt.split("=", 1)[1]
                 else:
@@ -315,6 +322,7 @@ class Play:
             a, b = self._room(words[1]), self._room(words[2])
             at = next((parse_point(w) for w in words[3:] if w.startswith("@")), None)
             link = self._make_door(a, b, at)
+            link.style = next((w.split("=", 1)[1] for w in words[3:] if w.startswith("样式=")), "")
             link.closed = "关" in words[3:]
             self.links.append(link)
         elif kind == "楼梯":
@@ -644,12 +652,15 @@ def build(case_id: str, check: bool) -> None:
         material = r.material or old_rooms.get(r.name, {}).get("floor_material", "")
         if material:
             room["floor_material"] = material
+        if r.wall_material:
+            room["wall_material"] = r.wall_material
         if r.outdoor:
             room["outdoor"] = True
         rooms.append(room)
     doors = [
         {"name": l.name, "room_a": l.a, "room_b": l.b, "position": list(l.position), "size": list(l.size)}
         | ({"open": False} if l.closed else {})
+        | ({"style": l.style} if l.style else {})
         for l in play.links
         if not l.stair
     ]
@@ -687,6 +698,7 @@ def build(case_id: str, check: bool) -> None:
         "truth": h.get("真相", ""),
         "cover": h.get("封面", ""),
         "map": {
+            **({"stair_style": play.stair_style} if play.stair_style else {}),
             "floors": play.floors or ["一层"],
             "backdrop": h.get("外景", ""),
             "rooms": rooms,
