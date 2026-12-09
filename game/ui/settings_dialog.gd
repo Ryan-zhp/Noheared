@@ -55,6 +55,20 @@ func _ready() -> void:
 	intro.select(maxi(INTRO_MODES.find(AppSettings.current.intro_mode()), 0))
 	intro.item_selected.connect(func(i: int) -> void: AppSettings.current.put("intro", INTRO_MODES[i]))
 	grid.add_child(intro)
+	_label(grid, "REEL_DIRECTORY")
+	var open_dir := Button.new()
+	open_dir.text = tr("REEL_OPEN_DIR")
+	open_dir.pressed.connect(
+		func() -> void:
+			if DirAccess.make_dir_recursive_absolute(CaseLibrary.USER_ROOT) == OK:
+				OS.shell_open(ProjectSettings.globalize_path(CaseLibrary.USER_ROOT))
+	)
+	grid.add_child(open_dir)
+	_label(grid, "REEL_DEVELOPER")
+	var dev := CheckButton.new()
+	dev.button_pressed = AppSettings.current.developer()
+	dev.toggled.connect(func(on: bool) -> void: AppSettings.current.put("developer", on))
+	grid.add_child(dev)
 	if SHOW_LANGUAGE_PICKER:
 		_add_language_picker(grid)
 

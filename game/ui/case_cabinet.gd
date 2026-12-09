@@ -1,49 +1,38 @@
 class_name CaseCabinet
 extends Control
-## 档案室：拉开的抽屉里竖着一排案卷。后面的只露出标签，最前面一份露出正面（名字和海报）；
-## 滚轮 / 方向键翻阅，点击标签直接翻到那一份，点击最前面的档案把它取出、展开成卷宗。
 
 signal case_chosen(pack: CasePack)
 signal back_requested
 
 const DESK := preload("res://art/title/desk.jpg")
 const PHOTO_DIR := "res://art/title/photo_%s.png"
-## 界面按这个尺寸排版，再整体缩放到窗口。
-const STAGE := Vector2(1600, 1000)
-const FILE_SIZE := Vector2(820, 600)
-const FILE_X := (1600.0 - 820.0) * 0.5
-const FRONT_Y := 400.0
-## 每往后一份，档案上移这么多，露出标签。
-const STEP := 38.0
-const DRAWER_Y := 850.0
-const TAB_SIZE := Vector2(236, 46)
-const SLIDE := 0.28
-const MANILA := Color(0.84, 0.72, 0.50)
-const MANILA_DARK := Color(0.58, 0.46, 0.29)
-const PAPER := Color(0.96, 0.93, 0.86)
-const INK := Color(0.20, 0.13, 0.08)
-const INK_SOFT := Color(0.36, 0.27, 0.18)
-const STAMP := Color(0.64, 0.12, 0.10)
-const CREAM := Color(0.95, 0.89, 0.76)
-const STEEL := Color(0.20, 0.165, 0.13)
-
-## 回到档案室时停在上次看的那一份。
-static var _last_front := 0
-
-var _stage: Control
-var _shelf: Control
-var _index_scroll: ScrollContainer
-var _index := VBoxContainer.new()
-var _counter: Label
-var _packs: Array[CasePack] = []
-var _cases: Array[CaseData] = []
-var _files: Array[Control] = []
-var _bodies: Array[Control] = []
-var _tabs: Array[Control] = []
-var _faces: Array[Control] = []
-var _front := 0
-var _lifted := false
+const STAGE := Vector2(1600, 900)
+const MANILA := Color("cbb683")
+const MANILA_DARK := Color("917b57")
+const PAPER := ArchivePaper.SHEET
+const INK := ArchivePaper.INK
+const INK_SOFT := ArchivePaper.MUTED
+const STAMP := ArchivePaper.OXBLOOD
+const CREAM := ArchivePaper.CARD
+const STEEL := Color("312d29")
+static var _last_path := ""
+var _stage := Control.new()
+var _packs: Array[CasePack]
+var _saves := {}
+var _layer_tabs := HBoxContainer.new()
+var _rows := VBoxContainer.new()
+var _scroll := ScrollContainer.new()
+var _details := Panel.new()
+var _top := HBoxContainer.new()
+var _search := LineEdit.new()
+var _filter := 0
+var _sort := 0
+var _chips: Array[Button] = []
+var _visible: Array[CasePack] = []
+var _spines := {}
+var _selected: CasePack
 var _dossier: Control
+var _reject_button: Button
 
 
 func _ready() -> void:
@@ -53,47 +42,75 @@ func _ready() -> void:
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.modulate = Color(0.32, 0.29, 0.27)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bg.modulate = Color(0.42, 0.36, 0.30)
 	add_child(bg)
-	var vignette := TextureRect.new()
-	var gradient := GradientTexture2D.new()
-	gradient.fill = GradientTexture2D.FILL_RADIAL
-	gradient.fill_from = Vector2(0.5, 0.55)
-	gradient.fill_to = Vector2(1.1, 1.1)
-	gradient.gradient = Gradient.new()
-	gradient.gradient.set_color(0, Color(0, 0, 0, 0))
-	gradient.gradient.set_color(1, Color(0, 0, 0, 0.85))
-	vignette.texture = gradient
-	vignette.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	vignette.stretch_mode = TextureRect.STRETCH_SCALE
-	vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(vignette)
-
-	_stage = Control.new()
-	_stage.size = STAGE
-	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_stage)
-	_build_frame()
-	_shelf = Control.new()
-	_shelf.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_stage.add_child(_shelf)
-	for pack in CaseLibrary.list_packs():
-		var data := pack.summary
-		if not pack.rejected():
-			_packs.append(pack)
-			_cases.append(data)
-			_files.append(_make_file(_cases.size() - 1))
-			_shelf.add_child(_files[-1])
-	_build_index()
-	_build_drawer_front()
-	if _files.is_empty():
-		_stage.add_child(_text(tr("CASE_NONE"), Vector2(FILE_X, 420), FILE_SIZE.x, 22, CREAM, UiTheme.serif_font()))
-	_front = clampi(_last_front, 0, maxi(_files.size() - 1, 0))
-	_arrange(false)
+	_stage.size = STAGE
+	_stage.add_child(_top)
+	_top.position = Vector2(42, 30)
+	_top.add_theme_constant_override("separation", 12)
+	_top.add_child(_line(tr("CABINET_TITLE") + "   /   ", 38, CREAM, UiTheme.serif_font()))
+	for key: String in ["REEL_ALL", "REEL_OPEN", "REEL_SOLVED"]:
+		var chip := _chip(tr(key), _set_filter.bind(_chips.size()))
+		_chips.append(chip)
+		_top.add_child(chip)
+	var order := OptionButton.new()
+	for key: String in ["REEL_NUMBER", "REEL_DURATION", "REEL_CAST"]:
+		order.add_item(tr(key))
+	order.item_selected.connect(
+		func(i: int) -> void:
+			_sort = i
+			_rebuild()
+	)
+	_top.add_child(order)
+	_search.placeholder_text = tr("REEL_SEARCH")
+	_search.custom_minimum_size.x = 270
+	_search.clear_button_enabled = true
+	_search.text_changed.connect(func(_s: String) -> void: _rebuild())
+	_top.add_child(_search)
+	if AppSettings.current.developer():
+		_top.add_child(_chip(tr("REEL_SCAN"), _scan.bind(true)))
+	_reject_button = _chip("", _jump_reject)
+	_top.add_child(_reject_button)
+	var back := _chip(tr("BACK_MENU"), back_requested.emit)
+	back.position = Vector2(1460, 32)
+	_stage.add_child(back)
+	var rack := Panel.new()
+	rack.position = Vector2(40, 108)
+	rack.size = Vector2(1000, 745)
+	rack.add_theme_stylebox_override("panel", _box(Color("191817"), Color("605447"), 5, 8))
+	_stage.add_child(rack)
+	var index_scroll := ScrollContainer.new()
+	index_scroll.position = Vector2(16, 681)
+	index_scroll.size = Vector2(968, 54)
+	index_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	index_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	rack.add_child(index_scroll)
+	index_scroll.add_child(_layer_tabs)
+	_scroll.position = Vector2(16, 12)
+	_scroll.size = rack.size - Vector2(32, 88)
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	rack.add_child(_scroll)
+	_scroll.add_child(_rows)
+	_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_scroll.get_v_scroll_bar().value_changed.connect(_redraw_spines)
+	_stage.add_child(_details)
+	_details.position = Vector2(1080, 110)
+	_details.size = Vector2(468, 738)
+	_details.add_theme_stylebox_override("panel", _box(PAPER, MANILA_DARK, 5, 3))
+	_scan(false)
 	resized.connect(_fit)
 	_fit()
+
+
+func _chip(label: String, action: Callable) -> Button:
+	var b := Button.new()
+	b.text = label
+	b.focus_mode = Control.FOCUS_NONE
+	ArchivePaper.button(b)
+	b.add_theme_font_size_override("font_size", 20)
+	b.pressed.connect(action)
+	return b
 
 
 func _fit() -> void:
@@ -102,344 +119,235 @@ func _fit() -> void:
 	_stage.position = (size - STAGE * s) * 0.5
 
 
-func _input(event: InputEvent) -> void:
-	if _dossier:
-		if event.is_action_pressed("ui_cancel"):
-			_close()
-		elif event.is_action_pressed("ui_accept"):
-			case_chosen.emit(_packs[_front])
-		else:
-			return
-		get_viewport().set_input_as_handled()
-		return
-	var step := 0
-	if event is InputEventMouseButton and event.pressed:
-		if _index_scroll.get_global_rect().has_point(event.position):
-			return
-		if event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			step = 1
-		elif event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			step = -1
-	elif event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down"):
-		step = 1
-	elif event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up"):
-		step = -1
-	elif event.is_action_pressed("ui_accept"):
-		_open(_front)
-		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_cancel"):
-		back_requested.emit()
-		get_viewport().set_input_as_handled()
-	if step != 0:
-		_flip_to(_front + step)
-		get_viewport().set_input_as_handled()
+func _scan(refresh: bool) -> void:
+	_packs = CaseLibrary.list_packs(refresh)
+	_saves.clear()
+	for pack in _packs:
+		if not pack.rejected() and FileAccess.file_exists(SaveGame.path_for(pack.summary.id)):
+			_saves[pack] = SaveGame.load_for(pack.summary.id)
+	var count := _packs.filter(func(p: CasePack) -> bool: return p.rejected()).size()
+	_reject_button.visible = count > 0
+	_reject_button.text = tr("REEL_RETURNS") % count
+	_rebuild()
 
 
-func _tab_label(data: CaseData) -> String:
-	var title := data.title.trim_prefix("教学 · ") if data.is_tutorial() else data.title
-	return "%s   %s" % [ArchivePaper.file_tag(data), title]
+func _set_filter(i: int) -> void:
+	_filter = i
+	_rebuild()
 
 
-## 索引不按堆叠深度截断；大于抽屉容量时仍可滚动到任何一份。
-func _build_index() -> void:
-	_stage.add_child(_text(tr("ARCHIVE_INDEX"), Vector2(66, 264), 250, 18, MANILA, UiTheme.serif_font()))
-	_index_scroll = ScrollContainer.new()
-	_index_scroll.position = Vector2(60, 308)
-	_index_scroll.size = Vector2(262, 510)
-	_index_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_stage.add_child(_index_scroll)
-	_index_scroll.add_child(_index)
-	_index.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for i in _cases.size():
-		var tab := Button.new()
-		tab.text = _tab_label(_cases[i])
-		tab.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		tab.toggle_mode = true
-		tab.focus_mode = Control.FOCUS_NONE
-		tab.add_theme_font_override("font", UiTheme.serif_font())
-		tab.add_theme_font_size_override("font_size", 20)
-		_style_index_tab(tab)
-		tab.pressed.connect(
-			func() -> void:
-				if _front == i:
-					tab.set_pressed_no_signal(true)
-					_open(i)
-				else:
-					_flip_to(i)
+func _clear(parent: Node) -> void:
+	for node in parent.get_children():
+		parent.remove_child(node)
+		node.queue_free()
+
+
+func _rebuild() -> void:
+	_clear(_rows)
+	_clear(_layer_tabs)
+	_spines.clear()
+	_visible.clear()
+	for i in _chips.size():
+		_chips[i].modulate = Color.WHITE if i == _filter else Color("b7aa98")
+	var layers := ReelIndex.layers(_packs, _saves, _filter, _sort, _search.text)
+	var restore: CasePack
+	for layer: String in layers:
+		_add_layer(layer, layers[layer])
+	for pack in _visible:
+		if pack.source.root == _last_path:
+			restore = pack
+	if _visible.is_empty():
+		_rows.add_child(_line(tr("REEL_EMPTY"), 22, CREAM, UiTheme.serif_font()))
+	_select(restore if restore else (_visible[0] if _visible else null))
+
+
+func _add_layer(layer: String, row: Array) -> void:
+	var title := str(
+		(
+			{
+				ReelIndex.COLLECTION: tr("REEL_COLLECTION"),
+				ReelIndex.UNFILED: tr("REEL_UNFILED"),
+				ReelIndex.REJECTED: tr("REEL_REJECT")
+			}
+			. get(layer, layer.substr(1))
 		)
-		_index.add_child(tab)
+	)
+	_layer_tabs.add_child(_chip(title, _select.bind(row[0])))
+	var authors := PackedStringArray()
+	var solved := 0
+	for pack: CasePack in row:
+		var author := str(pack.json.get("author", ""))
+		if author and not pack.source.builtin() and author not in authors:
+			authors.append(author)
+		if _saves.has(pack) and _saves[pack].solved:
+			solved += 1
+	var bar := PanelContainer.new()
+	bar.add_theme_stylebox_override("panel", ArchivePaper.surface(Color("ad9064"), 6))
+	_rows.add_child(bar)
+	var head := HBoxContainer.new()
+	bar.add_child(head)
+	var plate := _line(
+		"  ●   %s    %s      ·      %s" % [title, " / ".join(authors), tr("REEL_COUNT") % [solved, row.size()]],
+		20,
+		INK,
+		UiTheme.serif_font()
+	)
+	plate.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(plate)
+	var sc := ScrollContainer.new()
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	sc.custom_minimum_size.y = 246
+	for sign_value: int in [-1, 1]:
+		head.add_child(_chip("‹" if sign_value < 0 else "›", func() -> void: sc.scroll_horizontal += sign_value * 300))
+	_rows.add_child(sc)
+	var line := HBoxContainer.new()
+	line.add_theme_constant_override("separation", 1)
+	sc.add_child(line)
+	for pack: CasePack in row:
+		var spine := ReelSpine.new()
+		spine.pack = pack
+		spine.save = _saves.get(pack)
+		spine.fresh = not _saves.has(pack)
+		spine.developer = AppSettings.current.developer()
+		spine.pressed.connect(_select.bind(pack))
+		line.add_child(spine)
+		_visible.append(pack)
+		_spines[pack] = spine
+	sc.get_h_scroll_bar().value_changed.connect(_redraw_spines)
 
 
-func _style_index_tab(tab: Button) -> void:
-	var rule := UiTheme.box(Color.TRANSPARENT)
-	rule.border_color = Color(MANILA, 0.25)
-	rule.border_width_bottom = 1
-	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
-		var style := rule.duplicate() as StyleBoxFlat
-		var selected := state.contains("pressed")
-		style.bg_color = MANILA_DARK if selected else (Color(MANILA, 0.12) if state == "hover" else Color.TRANSPARENT)
-		tab.add_theme_stylebox_override(state, style)
-		var key := "font_color" if state == "normal" else "font_" + state + "_color"
-		tab.add_theme_color_override(key, INK if selected else CREAM)
+func _redraw_spines(_value: float) -> void:
+	for spine: ReelSpine in _spines.values():
+		if not spine._requested:
+			spine.queue_redraw()
 
 
-func _build_frame() -> void:
-	var serif := UiTheme.serif_font()
-	_stage.add_child(_text(tr("CABINET_TITLE"), Vector2(64, 56), 300, 46, CREAM, serif))
-	_stage.add_child(_text(tr("CABINET_HINT"), Vector2(66, 124), 250, 16, Color(CREAM, 0.55), serif, 4))
-	var back := TitleScreen.menu_item(tr("BACK_MENU"), back_requested.emit, 26)
-	back.position = Vector2(52, 900)
-	_stage.add_child(back)
-	_counter = _text("", Vector2(1330, 912), 220, 22, Color(CREAM, 0.7), UiTheme.mono_font())
-	_counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_stage.add_child(_counter)
-	var well := Panel.new()
-	well.position = Vector2(FILE_X - 44, 24)
-	well.size = Vector2(FILE_SIZE.x + 88, DRAWER_Y)
-	var style := _box(Color(0.05, 0.05, 0.05, 0.8), STEEL.darkened(0.3), 6)
-	style.border_width_left = 14
-	style.border_width_right = 14
-	style.border_width_top = 6
-	style.corner_radius_bottom_left = 0
-	style.corner_radius_bottom_right = 0
-	well.add_theme_stylebox_override("panel", style)
-	well.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_stage.add_child(well)
+func _select(pack: CasePack) -> void:
+	_selected = pack
+	for p: CasePack in _spines:
+		_spines[p].selected = p == pack
+		_spines[p].queue_redraw()
+	_clear(_details)
+	_details.visible = pack != null
+	if not pack:
+		return
+	_last_path = pack.source.root
+	var spine: ReelSpine = _spines[pack]
+	var sc: ScrollContainer = spine.get_parent().get_parent()
+	sc.ensure_control_visible.call_deferred(spine)
+	_scroll.ensure_control_visible.call_deferred(sc)
+	_build_details(pack)
 
 
-func _build_drawer_front() -> void:
-	var front := Panel.new()
-	front.position = Vector2(FILE_X - 76, DRAWER_Y)
-	front.size = Vector2(FILE_SIZE.x + 152, STAGE.y - DRAWER_Y + 80)
-	var style := _box(STEEL, STEEL.lightened(0.25), 8)
-	style.border_width_left = 0
-	style.border_width_right = 0
-	style.border_width_bottom = 0
-	style.border_width_top = 4
-	style.shadow_color = Color(0, 0, 0, 0.6)
-	style.shadow_size = 18
-	style.shadow_offset = Vector2(0, -6)
-	front.add_theme_stylebox_override("panel", style)
-	_stage.add_child(front)
-	var holder := Panel.new()
-	holder.size = Vector2(280, 54)
-	holder.position = Vector2((front.size.x - holder.size.x) * 0.5, 22)
-	holder.add_theme_stylebox_override("panel", _box(PAPER, Color(0.66, 0.55, 0.30), 3, 3))
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	front.add_child(holder)
-	var label := _text(tr("CABINET_LABEL"), Vector2(0, 12), holder.size.x, 22, INK, UiTheme.serif_font())
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	holder.add_child(label)
-	var handle := Panel.new()
-	handle.size = Vector2(200, 22)
-	handle.position = Vector2((front.size.x - handle.size.x) * 0.5, 96)
-	var grip := _box(Color(0.11, 0.09, 0.07), STEEL.lightened(0.35), 11)
-	grip.border_width_left = 0
-	grip.border_width_right = 0
-	grip.border_width_bottom = 0
-	grip.border_width_top = 2
-	handle.add_theme_stylebox_override("panel", grip)
-	handle.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	front.add_child(handle)
-
-
-func _make_file(index: int) -> Control:
-	var data := _cases[index]
-	var root := Control.new()
-	root.size = FILE_SIZE
-	root.pivot_offset = Vector2(FILE_SIZE.x * 0.5, 0)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var save := SaveGame.load_for(data.id)
+func _build_details(pack: CasePack) -> void:
+	var data := pack.summary
 	var serif := UiTheme.serif_font()
 	var mono := UiTheme.mono_font()
-
-	var tab := Panel.new()
-	tab.size = TAB_SIZE
-	tab.position = Vector2(24 + (index % 3) * (FILE_SIZE.x - 48 - TAB_SIZE.x) * 0.5, 2 - TAB_SIZE.y)
-	var tab_style := _box(MANILA, MANILA_DARK, 0, 1)
-	tab_style.corner_radius_top_left = 10
-	tab_style.corner_radius_top_right = 10
-	tab_style.border_width_bottom = 0
-	tab.add_theme_stylebox_override("panel", tab_style)
-	tab.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	root.add_child(tab)
-	var tab_label := _text(_tab_label(data), Vector2(16, 9), TAB_SIZE.x - 32, 20, INK, serif, 1)
-	tab.add_child(tab_label)
-	if save.solved:
-		tab_label.size.x -= 44
-		var mark := _text(tr("CASE_STAMP"), Vector2(TAB_SIZE.x - 62, 13), 52, 14, STAMP, serif)
-		mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		tab.add_child(mark)
-
-	var body := Panel.new()
-	body.size = FILE_SIZE
-	var body_style := _box(MANILA, MANILA_DARK, 4, 1)
-	body_style.shadow_color = Color(0, 0, 0, 0.45)
-	body_style.shadow_size = 14
-	body_style.shadow_offset = Vector2(0, -4)
-	body.add_theme_stylebox_override("panel", body_style)
-	body.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	root.add_child(body)
-	# 正面内容只在最前面那份上显示，后面的档案只露出空白的封皮和标签。
-	var face := Control.new()
-	face.size = FILE_SIZE
-	face.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.add_child(face)
-	var frame := _photo(_poster(data), Vector2(316, 416), 8)
-	frame.position = Vector2(40, 30)
-	frame.rotation_degrees = -1.2
-	face.add_child(frame)
-
-	var x := 396.0
-	face.add_child(_text(ArchivePaper.file_label(data), Vector2(x, 38), 380, 18, INK_SOFT, mono))
-	face.add_child(_text(data.title, Vector2(x, 70), 390, 46, INK, serif, 2))
-	var rule := ColorRect.new()
-	rule.color = Color(INK, 0.35)
-	rule.position = Vector2(x, 200)
-	rule.size = Vector2(370, 2)
-	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	face.add_child(rule)
-	var info := (
-		"%s\n%s"
+	var x := 30
+	_details.add_child(_text(ArchivePaper.file_label(data), Vector2(x, 22), 410, 19, INK_SOFT, mono, 1))
+	var picture := _photo(_poster(data) if not pack.rejected() else null, Vector2(146, 193), 6)
+	picture.position = Vector2(287, 75)
+	picture.rotation_degrees = 3
+	_details.add_child(picture)
+	_details.add_child(_text(data.title, Vector2(x, 87), 245, 35, INK, serif, 3))
+	var status := tr("REEL_OPEN")
+	if _saves.has(pack) and _saves[pack].solved:
+		status = tr("CASE_SOLVED") + " · " + _saves[pack].grade_label()
+	_details.add_child(_text(status, Vector2(x, 217), 235, 21, STAMP, serif))
+	var meta := (
+		"%s   ·   %s"
 		% [tr("CASE_DURATION") % UiTheme.format_time(data.duration), tr("CASE_CHARACTERS") % data.characters.size()]
 	)
-	if save.best_score > 0.0:
-		info += "\n" + tr("CASE_BEST") % int(round(save.best_score * 100.0))
-	if save.solved:
-		info += "   ·   " + tr("CASE_GRADE") % save.grade_label()
-	face.add_child(_text(info, Vector2(x, 218), 370, 17, INK_SOFT, mono))
-	face.add_child(_text(tr("CABINET_OPEN"), Vector2(x, 396), 370, 22, Color(STAMP, 0.85), serif))
-	if save.solved:
-		var stamp := _stamp()
-		stamp.position = Vector2(600, 300)
-		face.add_child(stamp)
+	_details.add_child(_text(meta, Vector2(x, 298), 410, 20, INK, mono, 2))
+	if not pack.source.builtin():
+		_details.add_child(
+			_text(
+				"%s   %s   %s" % [tr("REEL_EXTERNAL"), pack.json.get("author", ""), pack.json.get("version", "")],
+				Vector2(x, 340),
+				410,
+				20,
+				STAMP,
+				serif,
+				2
+			)
+		)
+	var info := ScrollContainer.new()
+	info.position = Vector2(x, 405)
+	info.size = Vector2(408, 230)
+	info.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_details.add_child(info)
+	var body := data.description.get_slice("\n", 0)
+	if pack.rejected():
+		for reason in pack.issues:
+			if reason.begins_with("ERROR"):
+				body = reason
+				break
+	if AppSettings.current.developer():
+		body += "\n\n" + pack.source.describe() + "\n" + "\n".join(pack.issues)
+	var label := _line(body, 21, INK, serif)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.add_child(label)
+	var take := _button(tr("CABINET_OPEN"), STAMP, CREAM)
+	take.disabled = pack.rejected()
+	take.position = Vector2(x, 660)
+	take.pressed.connect(_open)
+	_details.add_child(take)
 
-	tab.gui_input.connect(func(event: InputEvent) -> void: _on_click(event, index))
-	body.gui_input.connect(func(event: InputEvent) -> void: _on_click(event, index))
-	tab.mouse_entered.connect(func() -> void: tab.self_modulate = Color(1.12, 1.08, 1.0))
-	tab.mouse_exited.connect(func() -> void: tab.self_modulate = Color.WHITE)
-	body.mouse_entered.connect(func() -> void: _lift(index, true))
-	body.mouse_exited.connect(func() -> void: _lift(index, false))
-	_bodies.append(body)
-	_tabs.append(tab)
-	_faces.append(face)
-	return root
+
+func _jump_reject() -> void:
+	_search.clear()
+	_set_filter(0)
+	for pack in _visible:
+		if pack.rejected():
+			_select(pack)
+			return
 
 
-func _on_click(event: InputEvent, index: int) -> void:
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		if index == _front:
-			_open(index)
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		if _dossier:
+			_close()
 		else:
-			_flip_to(index)
-
-
-func _lift(index: int, on: bool) -> void:
-	if index == _front and _dossier == null and _lifted != on:
-		_lifted = on
-		_arrange(true)
-
-
-func _flip_to(index: int) -> void:
-	index = clampi(index, 0, _files.size() - 1)
-	if index == _front or _files.is_empty():
-		return
-	_front = index
-	_lifted = false
-	_arrange(true)
-
-
-## 按与最前面那份的距离摆放每份档案；翻过去的落到抽屉面板后面。
-func _arrange(animate: bool) -> void:
-	for i in _files.size():
-		var d := i - _front
-		var pos := Vector2(FILE_X, FRONT_Y - d * STEP)
-		var s := 1.0 - 0.022 * d
-		var shade := 1.0 - 0.045 * d
-		var alpha := 1.0
-		if d < 0:
-			pos.y = DRAWER_Y + 40
-			s = 1.0
-			shade = 1.0
-			alpha = 0.0
-		elif pos.y < TAB_SIZE.y + 32:
-			pos.y = TAB_SIZE.y + 32
-			s = 0.8
-			shade = 0.4
-			alpha = 0.0
-		elif d == 0 and _lifted:
-			pos.y -= 14
-		_bodies[i].mouse_filter = Control.MOUSE_FILTER_STOP if d == 0 else Control.MOUSE_FILTER_IGNORE
-		_tabs[i].mouse_filter = (Control.MOUSE_FILTER_STOP if d >= 0 and alpha > 0 else Control.MOUSE_FILTER_IGNORE)
-		_place(_files[i], pos, Vector2(s, s), Color(shade, shade, shade * 0.96, alpha), animate)
-		(_index.get_child(i) as Button).set_pressed_no_signal(i == _front)
-		var face_alpha := 1.0 if d <= 0 else 0.0
-		if animate:
-			_faces[i].create_tween().tween_property(_faces[i], "modulate:a", face_alpha, SLIDE)
+			back_requested.emit()
+	elif event.is_action_pressed("ui_accept"):
+		if _dossier:
+			case_chosen.emit(_selected)
 		else:
-			_faces[i].modulate.a = face_alpha
-	var order := range(_files.size())
-	order.sort_custom(func(a: int, b: int) -> bool: return _rank(a) < _rank(b))
-	for k in order.size():
-		_shelf.move_child(_files[order[k]], k)
-	if not _files.is_empty():
-		_index_scroll.ensure_control_visible.call_deferred(_index.get_child(_front))
-		_counter.text = ArchivePaper.file_label(_cases[_front])
-	_last_front = _front
-
-
-## 绘制顺序：最深的先画，最前面的后画，翻过去的压在最上面（它们正往下落）。
-func _rank(i: int) -> int:
-	var d := i - _front
-	return -d if d >= 0 else 100 - d
-
-
-func _place(node: Control, pos: Vector2, s: Vector2, color: Color, animate: bool) -> void:
-	if node.has_meta("tween"):
-		(node.get_meta("tween") as Tween).kill()
-	if not animate:
-		node.position = pos
-		node.scale = s
-		node.modulate = color
+			_open()
+	elif not _dossier and not _visible.is_empty():
+		var step := 0
+		if event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down"):
+			step = 1
+		if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up"):
+			step = -1
+		if not step:
+			return
+		_select(_visible[clampi(_visible.find(_selected) + step, 0, _visible.size() - 1)])
+	else:
 		return
-	var t := node.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	t.tween_property(node, "position", pos, SLIDE)
-	t.tween_property(node, "scale", s, SLIDE)
-	t.tween_property(node, "modulate", color, SLIDE)
-	node.set_meta("tween", t)
+	get_viewport().set_input_as_handled()
 
 
-func _open(index: int) -> void:
-	if _dossier or index != _front or _files.is_empty():
+func _open() -> void:
+	if not _selected or _selected.rejected() or _dossier:
 		return
-	var file := _files[index]
-	_place(file, file.position - Vector2(0, 220), file.scale, Color(1, 1, 1, 0), true)
-	_dossier = _make_dossier(index)
-	_dossier.modulate.a = 0.0
-	_dossier.scale = Vector2.ONE * 0.95
+	_dossier = _make_dossier(_packs.find(_selected))
+	_dossier.scale = Vector2.ONE * 0.88
+	_dossier.position = Vector2(96, 10)
 	_stage.add_child(_dossier)
-	var t := _dossier.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	t.tween_property(_dossier, "modulate:a", 1.0, 0.25).set_delay(0.1)
-	t.tween_property(_dossier, "scale", Vector2.ONE, 0.3).set_delay(0.1)
 
 
 func _close() -> void:
-	if _dossier == null:
-		return
-	var old := _dossier
-	_dossier = null
-	old.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var t := old.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC)
-	t.tween_property(old, "modulate:a", 0.0, 0.18)
-	t.tween_property(old, "scale", Vector2.ONE * 0.95, 0.18)
-	t.chain().tween_callback(old.queue_free)
-	_lifted = false
-	_arrange(true)
+	if _dossier:
+		_dossier.queue_free()
+		_dossier = null
 
 
-## 取出的档案摊开：左页贴着海报，右页是案情说明、涉案人物和开始按钮。
 func _make_dossier(index: int) -> Control:
-	var data := _cases[index]
+	var data := _packs[index].summary
 	var save := SaveGame.load_for(data.id)
 	var serif := UiTheme.serif_font()
 	var mono := UiTheme.mono_font()

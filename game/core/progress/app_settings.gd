@@ -32,6 +32,10 @@ func gain(key: String) -> float:
 	return linear_to_db(maxf(volume(key), 0.00001))
 
 
+func developer() -> bool:
+	return config.get_value("settings", "developer", false)
+
+
 func font_size() -> int:
 	return clampi(int(config.get_value("settings", "font_size", 22)), 16, 38)
 

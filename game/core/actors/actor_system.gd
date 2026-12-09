@@ -30,7 +30,7 @@ func setup(data: CaseData, case_map: CaseMap, timeline: TimelineClock) -> void:
 		add_child(dot)
 		dots[c.id] = dot
 		_ordered.append(dot)
-	_ordered.sort_custom(func(a: ActorDot, b: ActorDot) -> bool: return a.character.id < b.character.id)
+	_ordered.sort_custom(func(a: ActorDot, b: ActorDot) -> bool: return String(a.character.id) < String(b.character.id))
 	update_at(clock.time)
 
 
@@ -79,7 +79,9 @@ func _merge_overlapping(centers: Dictionary[ActorDot, Vector2], groups: Dictiona
 			if centers[a].distance_to(centers[b]) * pixels_per_unit >= a.radius() + b.radius() + TOKEN_GAP:
 				continue
 			var members := groups[a] + groups[b]
-			members.sort_custom(func(x: ActorDot, y: ActorDot) -> bool: return x.character.id < y.character.id)
+			members.sort_custom(
+				func(x: ActorDot, y: ActorDot) -> bool: return String(x.character.id) < String(y.character.id)
+			)
 			_spread(members, centers, groups)
 			return true
 	return false
@@ -94,7 +96,14 @@ func _spread(members: Array, centers: Dictionary[ActorDot, Vector2], groups: Dic
 	center /= members.size()
 	var step := TAU / members.size()
 	var arm := (largest + TOKEN_GAP * 0.5) / (sin(step * 0.5) * pixels_per_unit)
+	# StringName 的内部顺序随资源加载顺序改变。以离组中心最近的人为锚点；
+	# 同距离按稳定的文本 ID 解平，余下成员沿圆周按 ID 排列。
 	var first: ActorDot = members[0]
+	for dot: ActorDot in members:
+		if dot.position.distance_squared_to(center) < first.position.distance_squared_to(center):
+			first = dot
+	members.erase(first)
+	members.push_front(first)
 	var direction := (first.position - center).angle() if first.position != center else PI
 	for i in members.size():
 		centers[members[i]] = center + Vector2.from_angle(direction + step * i) * arm

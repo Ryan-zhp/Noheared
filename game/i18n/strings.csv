@@ -100,3 +100,22 @@ INTRO_FIRST,每个案件首次进入时,First time per case
 INTRO_ALWAYS,每次进入,Every time
 INTRO_OFF,关闭,Off
 INTRO_SKIP,点击或按任意键跳过,Click or press any key to skip
+REEL_ALL,全部,All
+REEL_OPEN,未结,Open
+REEL_SOLVED,已结,Closed
+REEL_NUMBER,编号,File number
+REEL_DURATION,时长,Duration
+REEL_CAST,人数,Cast size
+REEL_SEARCH,检索标题 · 作者 · 系列,Search title · author · series
+REEL_SCAN,重新扫描案件,Rescan cases
+REEL_RETURNS,退件 %d,Returns %d
+REEL_REJECT,退件,Returns
+REEL_NEW,新到,New
+REEL_EMPTY,没有匹配的卷宗。,No matching files.
+REEL_COLLECTION,馆藏,Collection
+REEL_UNFILED,未归档,Unfiled
+REEL_COUNT,已结 %d / 共 %d,Closed %d / %d
+REEL_EXTERNAL,外来卷宗,Guest file
+REEL_DIRECTORY,案件目录,Case directory
+REEL_OPEN_DIR,打开,Open
+REEL_DEVELOPER,开发者模式,Developer mode
