@@ -1,7 +1,7 @@
 @tool
 class_name CaseSource
 extends RefCounted
-## Data-only reader. Never pass an external filename to ResourceLoader.
+## 只读数据读取器，绝不把外部文件名传给 ResourceLoader。
 
 const MAX_ZIP := 1024 * 1024 * 1024
 const MAX_MEMBER := 64 * 1024 * 1024
@@ -86,7 +86,7 @@ func _open_zip() -> void:
 			_prefix = folder
 
 
-## ZIPReader lacks a size query. Check the ZIP32 central directory before inflating any entry.
+## ZIPReader 没有提供大小查询；解压条目前先检查 ZIP32 中央目录。
 func _bounded_directory(file: FileAccess) -> bool:
 	var length := file.get_length()
 	file.seek(maxi(0, length - 65557))

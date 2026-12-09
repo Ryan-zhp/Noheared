@@ -24,12 +24,14 @@ backdrop = ExtResource("2_d1ru3")
 [node name="交接室" type="Node2D" parent="Rooms" unique_id=1492834862]
 script = ExtResource("3_00pl5")
 room_name = "交接室"
+floor_material = "wood"
 polygon = PackedVector2Array(40, 60, 420, 60, 420, 360, 40, 360)
 floor_texture = ExtResource("4_7x34p")
 
 [node name="放映室" type="Node2D" parent="Rooms" unique_id=670501266]
 script = ExtResource("3_00pl5")
 room_name = "放映室"
+floor_material = "concrete"
 polygon = PackedVector2Array(460, 60, 840, 60, 840, 360, 460, 360)
 floor_texture = ExtResource("5_fqybp")
 

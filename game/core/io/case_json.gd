@@ -98,7 +98,8 @@ static func build_map(m: Dictionary, source: CaseSource = null, summary := false
 		for p: Array in r.polygon:
 			poly.append(_vec(p))
 		room.polygon = poly
-		room.floor_texture = catalog.image("materials/floors", "floors", r.get("floor_material", ""))
+		room.floor_material = r.get("floor_material", "")
+		room.floor_texture = catalog.image("materials/floors", "floors", room.floor_material)
 		room.wall_material = r.get("wall_material", "")
 		room.wall_texture = catalog.image("materials/walls", "walls", room.wall_material)
 		room.outdoor = bool(r.get("outdoor", false))
@@ -298,8 +299,8 @@ static func export_map(map: CaseMap) -> Dictionary:
 			var g := p + r.position
 			poly.append([g.x, g.y])
 		var room := {"name": r.room_name, "floor": r.floor_index, "polygon": poly}
-		if r.floor_texture:
-			room["floor_material"] = PropCatalog.floor_id(r.floor_texture)
+		if r.floor_material:
+			room["floor_material"] = r.floor_material
 		if r.wall_material:
 			room["wall_material"] = r.wall_material
 		if r.outdoor:

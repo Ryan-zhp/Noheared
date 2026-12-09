@@ -79,3 +79,13 @@ func test_tutorial_is_first_and_its_short_two_room_recording_validates_cleanly()
 	assert_int(map.get_rooms().size()).is_equal(2)
 	assert_int(map.get_doors().size()).is_equal(1)
 	assert_array(Array(CaseValidator.validate(tutorial, map))).is_empty()
+
+
+func test_floor_material_round_trip_uses_explicit_name() -> void:
+	var src := _source()
+	var expected := "explicit-floor-id"
+	src.map.rooms[0]["floor_material"] = expected
+	var map: CaseMap = auto_free(CaseJson.build_map(src.map))
+	assert_str(map.get_rooms()[0].floor_material).is_equal(expected)
+	var exported := CaseJson.export_map(map)
+	assert_str(exported.rooms[0].floor_material).is_equal(expected)

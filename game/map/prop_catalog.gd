@@ -1,7 +1,7 @@
 @tool
 class_name PropCatalog
 extends RefCounted
-## A pack-local view; overrides never change the shared furniture catalogue.
+## 包内家具目录视图；覆盖项不会修改游戏共用家具目录。
 
 var source: CaseSource
 var entries: Dictionary

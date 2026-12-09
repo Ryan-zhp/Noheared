@@ -1,7 +1,7 @@
 @tool
 class_name PackSchema
 extends RefCounted
-## Check JSON types before passing untrusted data to the typed scene builders.
+## 在把不可信数据交给强类型场景构建器前，先检查 JSON 字段类型。
 
 const KEY := {"!t": "number", "!p": "vec", "m": "text", "room": "text"}
 const CHARACTER := {

@@ -42,16 +42,15 @@ func _draw() -> void:
 	var mono := UiTheme.mono_font()
 	_load_visible()
 	if _photo:
-		draw_texture_rect(_photo, Rect2(paper.position + Vector2(8, 7), Vector2(41, 50)), false)
-	var label := pack.summary.title.trim_prefix("教学 · ").left(5)
+		draw_texture_rect(_photo, Rect2(paper.position + Vector2(8, 5), Vector2(41, 50)), false)
+	var label := pack.summary.title.trim_prefix("教学 · ")
 	var x := paper.position.x
 	var y := paper.position.y
-	for i in label.length():
-		draw_string(serif, Vector2(x, y + 79 + i * 19), label[i], HORIZONTAL_ALIGNMENT_CENTER, 56, 18, ink)
+	_draw_title(serif, label, Vector2(x, y + 82), 56, 18, ink)
 	draw_string(
 		mono,
 		Vector2(x, y + paper.size.y - 17),
-		ArchivePaper.file_tag(pack.summary).left(6),
+		_fit_text(mono, ArchivePaper.file_tag(pack.summary), 56, 14),
 		HORIZONTAL_ALIGNMENT_CENTER,
 		56,
 		14,
@@ -70,7 +69,8 @@ func _draw() -> void:
 	if save and save.solved:
 		tag = tr("REEL_SOLVED") + " " + save.grade_label()
 	if tag:
-		draw_set_transform(at + Vector2(5, 42), -0.12)
+		# 贴条放在海报下方，避免遮住案件小图。
+		draw_set_transform(at + Vector2(5, -3), -0.12)
 		draw_rect(Rect2(0, 0, 72, 22), ArchivePaper.OXBLOOD if not fresh or pack.rejected() else Color("77562c"))
 		draw_string(serif, Vector2(0, 17), tag, HORIZONTAL_ALIGNMENT_CENTER, 72, 14, ArchivePaper.CARD)
 		draw_set_transform(Vector2.ZERO)
@@ -90,3 +90,50 @@ func _load_visible() -> void:
 	_photo = pack.art("poster") if not pack.rejected() else null
 	if not _photo and CaseSource.safe_id(pack.summary.cover):
 		_photo = CaseSource.new("res://art/title").texture("photo_%s.png" % pack.summary.cover)
+
+
+func _draw_title(font: Font, text: String, origin: Vector2, width: float, size: int, color: Color) -> void:
+	var clean := text.strip_edges()
+	if clean.is_empty():
+		return
+	var latin := true
+	for character in clean:
+		if not ("abcdefghijklmnopqrstuvwxyz0123456789 -_./".contains(character.to_lower())):
+			latin = false
+			break
+	if latin:
+		draw_string(
+			font,
+			origin + Vector2(0, 0),
+			_fit_text(font, clean, width, size),
+			HORIZONTAL_ALIGNMENT_CENTER,
+			width,
+			size,
+			color
+		)
+		return
+	var title := clean
+	var current_size := size
+	var max_height := 96
+	while title.length() * (current_size + 1) > max_height and current_size > 10:
+		current_size -= 1
+	if title.length() * (current_size + 1) > max_height:
+		var visible_count := maxi(1, int(max_height / float(current_size + 1)) - 1)
+		title = title.left(visible_count) + "…"
+	for i in title.length():
+		draw_string(
+			font,
+			Vector2(origin.x, origin.y + i * (current_size + 1)),
+			title[i],
+			HORIZONTAL_ALIGNMENT_CENTER,
+			width,
+			current_size,
+			color
+		)
+
+
+func _fit_text(font: Font, text: String, width: float, size: int) -> String:
+	var result := text
+	while result.length() > 1 and font.get_string_size(result, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width - 4:
+		result = result.left(result.length() - 2) + "…"
+	return result

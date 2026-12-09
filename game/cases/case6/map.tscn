@@ -40,42 +40,49 @@ backdrop = ExtResource("2_ljwxx")
 [node name="大厅" type="Node2D" parent="Rooms" unique_id=1928621748]
 script = ExtResource("3_ulmam")
 room_name = "大厅"
+floor_material = "marble"
 polygon = PackedVector2Array(50, 50, 400, 50, 400, 250, 50, 250)
 floor_texture = ExtResource("4_d2coe")
 
 [node name="餐厅" type="Node2D" parent="Rooms" unique_id=598810661]
 script = ExtResource("3_ulmam")
 room_name = "餐厅"
+floor_material = "wood"
 polygon = PackedVector2Array(450, 50, 750, 50, 750, 250, 450, 250)
 floor_texture = ExtResource("5_ux2vd")
 
 [node name="厨房" type="Node2D" parent="Rooms" unique_id=1790618935]
 script = ExtResource("3_ulmam")
 room_name = "厨房"
+floor_material = "checker"
 polygon = PackedVector2Array(800, 50, 1050, 50, 1050, 250, 800, 250)
 floor_texture = ExtResource("6_6vk7q")
 
 [node name="书房" type="Node2D" parent="Rooms" unique_id=308449163]
 script = ExtResource("3_ulmam")
 room_name = "书房"
+floor_material = "parquet"
 polygon = PackedVector2Array(50, 280, 300, 280, 300, 460, 50, 460)
 floor_texture = ExtResource("7_ay4df")
 
 [node name="会客厅" type="Node2D" parent="Rooms" unique_id=59414361]
 script = ExtResource("3_ulmam")
 room_name = "会客厅"
+floor_material = "wood"
 polygon = PackedVector2Array(350, 280, 600, 280, 600, 460, 350, 460)
 floor_texture = ExtResource("5_ux2vd")
 
 [node name="画室" type="Node2D" parent="Rooms" unique_id=697724923]
 script = ExtResource("3_ulmam")
 room_name = "画室"
+floor_material = "wood"
 polygon = PackedVector2Array(650, 280, 850, 280, 850, 460, 650, 460)
 floor_texture = ExtResource("5_ux2vd")
 
 [node name="主人卧室" type="Node2D" parent="Rooms" unique_id=1143916424]
 script = ExtResource("3_ulmam")
 room_name = "主人卧室"
+floor_material = "carpet"
 floor_index = 1
 polygon = PackedVector2Array(50, 500, 300, 500, 300, 700, 50, 700)
 floor_texture = ExtResource("8_vurtn")
@@ -83,6 +90,7 @@ floor_texture = ExtResource("8_vurtn")
 [node name="客房A" type="Node2D" parent="Rooms" unique_id=1630806940]
 script = ExtResource("3_ulmam")
 room_name = "客房A"
+floor_material = "wood"
 floor_index = 1
 polygon = PackedVector2Array(350, 500, 550, 500, 550, 700, 350, 700)
 floor_texture = ExtResource("5_ux2vd")
@@ -90,6 +98,7 @@ floor_texture = ExtResource("5_ux2vd")
 [node name="客房B" type="Node2D" parent="Rooms" unique_id=1327898010]
 script = ExtResource("3_ulmam")
 room_name = "客房B"
+floor_material = "wood"
 floor_index = 1
 polygon = PackedVector2Array(600, 500, 800, 500, 800, 700, 600, 700)
 floor_texture = ExtResource("5_ux2vd")
@@ -97,6 +106,7 @@ floor_texture = ExtResource("5_ux2vd")
 [node name="客房C" type="Node2D" parent="Rooms" unique_id=1365314790]
 script = ExtResource("3_ulmam")
 room_name = "客房C"
+floor_material = "wood"
 floor_index = 1
 polygon = PackedVector2Array(850, 500, 1050, 500, 1050, 700, 850, 700)
 floor_texture = ExtResource("5_ux2vd")

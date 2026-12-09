@@ -132,7 +132,7 @@ python3 tools/pacing.py case8 case9   # 有错误时退出码为 1
 - `name` 在整个案件中唯一，地图上显示在房间左上角的半透明底板上。房间名和楼梯目的地随相机缩放补偿；远处的房间保留部分原色，即使听不见也能辨认家具。
 - `polygon` 按顺序给出顶点，推荐矩形。同一层的房间**不能重叠**（校验报错）；可以共用一面墙，也可以留 20–50 的缝（缝会画成厚墙）。
 - `floor` 是 `map.floors` 的下标。多层建筑的各层放在不同的 y 区间，不要重叠。
-- `floor_material`：`wood` `parquet` `checker` `carpet` `marble` `deck` `flagstone` `grass` `concrete`（不写则由 `furnish.py` 按房间名里的关键词选，更具体的词优先，例如「总经理室 / 副总室 / 财务室」先于「办公室」，「会议室」「茶水间」「前台」各自有模板）。
+- `floor_material`：可选 `wood`、`parquet`、`checker`、`carpet`、`marble`、`deck`、`flagstone`、`grass`、`concrete`。不写时由 `furnish.py` 按房间名关键词选择，更具体的词优先（如「总经理室 / 副总室 / 财务室」优先于「办公室」；「会议室」「茶水间」「前台」各有模板）。
 - `outdoor: true`：花园、甲板、露台等，画围栏而不是墙。
 
 ### 3.2 门 `doors`

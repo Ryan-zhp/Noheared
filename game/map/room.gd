@@ -7,6 +7,7 @@ extends Node2D
 	set(value):
 		room_name = value
 		queue_redraw()
+@export var floor_material := ""
 @export var wall_material := ""
 @export var wall_texture: Texture2D
 @export var floor_index: int = 0

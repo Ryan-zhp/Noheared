@@ -35,24 +35,28 @@ backdrop = ExtResource("2_20bew")
 [node name="书房" type="Node2D" parent="Rooms" unique_id=1254271153]
 script = ExtResource("3_1s5gx")
 room_name = "书房"
+floor_material = "parquet"
 polygon = PackedVector2Array(100, 50, 400, 50, 400, 250, 100, 250)
 floor_texture = ExtResource("4_kxcuu")
 
 [node name="客厅" type="Node2D" parent="Rooms" unique_id=1183313391]
 script = ExtResource("3_1s5gx")
 room_name = "客厅"
+floor_material = "wood"
 polygon = PackedVector2Array(450, 50, 850, 50, 850, 400, 450, 400)
 floor_texture = ExtResource("5_e2ltp")
 
 [node name="厨房" type="Node2D" parent="Rooms" unique_id=589719051]
 script = ExtResource("3_1s5gx")
 room_name = "厨房"
+floor_material = "checker"
 polygon = PackedVector2Array(100, 300, 400, 300, 400, 550, 100, 550)
 floor_texture = ExtResource("6_uxjkr")
 
 [node name="花园" type="Node2D" parent="Rooms" unique_id=471456021]
 script = ExtResource("3_1s5gx")
 room_name = "花园"
+floor_material = "grass"
 polygon = PackedVector2Array(450, 400, 850, 400, 850, 550, 450, 550)
 floor_texture = ExtResource("7_d7oea")
 outdoor = true

@@ -49,7 +49,7 @@ func _ready() -> void:
 	_stage.add_child(_top)
 	_top.position = Vector2(42, 30)
 	_top.add_theme_constant_override("separation", 12)
-	_top.add_child(_line(tr("CABINET_TITLE") + "   /   ", 38, CREAM, UiTheme.serif_font()))
+	_top.add_child(_line(tr("CABINET_TITLE"), 38, CREAM, UiTheme.serif_font()))
 	for key: String in ["REEL_ALL", "REEL_OPEN", "REEL_SOLVED"]:
 		var chip := _chip(tr(key), _set_filter.bind(_chips.size()))
 		_chips.append(chip)
@@ -57,6 +57,11 @@ func _ready() -> void:
 	var order := OptionButton.new()
 	for key: String in ["REEL_NUMBER", "REEL_DURATION", "REEL_CAST"]:
 		order.add_item(tr(key))
+	order.add_theme_font_override("font", UiTheme.serif_font())
+	order.add_theme_font_size_override("font_size", 19)
+	order.add_theme_color_override("font_color", INK)
+	order.add_theme_stylebox_override("normal", _box(Color("f2dfbb"), Color("8d3027"), 7, 2))
+	order.add_theme_stylebox_override("hover", _box(Color("faedcf"), Color("8d3027"), 7, 2))
 	order.item_selected.connect(
 		func(i: int) -> void:
 			_sort = i
@@ -148,7 +153,17 @@ func _rebuild() -> void:
 	_spines.clear()
 	_visible.clear()
 	for i in _chips.size():
-		_chips[i].modulate = Color.WHITE if i == _filter else Color("b7aa98")
+		_chips[i].modulate = Color.WHITE
+		var active := i == _filter
+		var selected_style := _box(
+			Color("8d3027") if active else Color("e6d4b0"),
+			Color("f2d18b") if active else Color("a68d68"),
+			9,
+			3 if active else 1
+		)
+		_chips[i].add_theme_stylebox_override("normal", selected_style)
+		_chips[i].add_theme_stylebox_override("hover", selected_style)
+		_chips[i].add_theme_color_override("font_color", CREAM if active else INK)
 	var layers := ReelIndex.layers(_packs, _saves, _filter, _sort, _search.text)
 	var restore: CasePack
 	for layer: String in layers:
@@ -186,12 +201,10 @@ func _add_layer(layer: String, row: Array) -> void:
 	_rows.add_child(bar)
 	var head := HBoxContainer.new()
 	bar.add_child(head)
-	var plate := _line(
-		"  ●   %s    %s      ·      %s" % [title, " / ".join(authors), tr("REEL_COUNT") % [solved, row.size()]],
-		20,
-		INK,
-		UiTheme.serif_font()
-	)
+	var author_text := "    " + " / ".join(authors) if not authors.is_empty() else ""
+	var separator := "      ·      " if not authors.is_empty() else "      "
+	var count_text := tr("REEL_COUNT") % [solved, row.size()]
+	var plate := _line("  ●   %s%s%s%s" % [title, author_text, separator, count_text], 20, INK, UiTheme.serif_font())
 	plate.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(plate)
@@ -252,15 +265,16 @@ func _build_details(pack: CasePack) -> void:
 	picture.rotation_degrees = 3
 	_details.add_child(picture)
 	_details.add_child(_text(data.title, Vector2(x, 87), 245, 35, INK, serif, 3))
-	var status := tr("REEL_OPEN")
-	if _saves.has(pack) and _saves[pack].solved:
-		status = tr("CASE_SOLVED") + " · " + _saves[pack].grade_label()
-	_details.add_child(_text(status, Vector2(x, 217), 235, 21, STAMP, serif))
-	var meta := (
-		"%s   ·   %s"
-		% [tr("CASE_DURATION") % UiTheme.format_time(data.duration), tr("CASE_CHARACTERS") % data.characters.size()]
-	)
-	_details.add_child(_text(meta, Vector2(x, 298), 410, 20, INK, mono, 2))
+	if not pack.rejected():
+		var status := tr("REEL_OPEN")
+		if _saves.has(pack) and _saves[pack].solved:
+			status = tr("CASE_SOLVED") + " · " + _saves[pack].grade_label()
+		_details.add_child(_text(status, Vector2(x, 217), 235, 21, STAMP, serif))
+		var meta := (
+			"%s   ·   %s"
+			% [tr("CASE_DURATION") % UiTheme.format_time(data.duration), tr("CASE_CHARACTERS") % data.characters.size()]
+		)
+		_details.add_child(_text(meta, Vector2(x, 298), 410, 20, INK, mono, 2))
 	if not pack.source.builtin():
 		_details.add_child(
 			_text(
@@ -278,17 +292,24 @@ func _build_details(pack: CasePack) -> void:
 	info.size = Vector2(408, 230)
 	info.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_details.add_child(info)
-	var body := data.description.get_slice("\n", 0)
+	var body := data.description if AppSettings.current.developer() else data.description.get_slice("\n", 0)
 	if pack.rejected():
+		var errors := PackedStringArray()
 		for reason in pack.issues:
-			if reason.begins_with("ERROR"):
-				body = reason
-				break
+			if reason.begins_with("ERROR") and reason not in errors:
+				errors.append(reason)
+		body = "\n".join(errors)
 	if AppSettings.current.developer():
-		body += "\n\n" + pack.source.describe() + "\n" + "\n".join(pack.issues)
+		var diagnostics := PackedStringArray()
+		for reason in pack.issues:
+			if reason not in diagnostics and not body.contains(reason):
+				diagnostics.append(reason)
+		body += "\n\n" + pack.source.describe() + ("\n" + "\n".join(diagnostics) if not diagnostics.is_empty() else "")
 	var label := _line(body, 21, INK, serif)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.custom_minimum_size.x = info.size.x
+	label.size = Vector2(info.size.x, 0)
 	info.add_child(label)
 	var take := _button(tr("CABINET_OPEN"), STAMP, CREAM)
 	take.disabled = pack.rejected()
