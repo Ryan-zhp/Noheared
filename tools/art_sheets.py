@@ -129,9 +129,7 @@ CATALOG = {
     "map_table": {"width": 56},
 }
 
-PORTRAITS_OUT = ROOT / "game" / "art" / "portraits"
-POSTERS_OUT = ROOT / "game" / "art" / "posters"
-SCREENS_OUT = ROOT / "game" / "art" / "screens"
+CASES = ROOT / "game" / "cases"
 # portraits_<n>.jpg：洋红底 3x3 肖像表，每格对应 "<案件>/<角色 ID>"，空串表示不用
 PORTRAITS = {
     # 旧版 case1–3 的人物已经换过；不能再切出他们的头像，即便角色 ID 恰好相同。
@@ -276,31 +274,34 @@ def portraits() -> None:
             left = x0 + border + (inner - face) // 2
             top = y0 + border
             crop = rgb[top : top + face, left : left + face].astype(np.uint8)
-            out = PORTRAITS_OUT / f"{key}.jpg"
+            case, person = key.split("/")
+            out = CASES / case / "art" / "portraits" / f"{person}.jpg"
             out.parent.mkdir(parents=True, exist_ok=True)
             Image.fromarray(crop).resize((PORTRAIT_SIZE, PORTRAIT_SIZE), Image.LANCZOS).save(out, quality=90)
 
 
 def posters() -> None:
-    POSTERS_OUT.mkdir(parents=True, exist_ok=True)
     for src in sorted(SOURCES.glob("poster_*.jpg")):
         img = Image.open(src).convert("RGB")
         w, h = img.size
         cw = min(w, h * 3 // 4)
         ch = cw * 4 // 3
         img = img.crop(((w - cw) // 2, (h - ch) // 2, (w + cw) // 2, (h + ch) // 2))
-        img.resize(POSTER_SIZE, Image.LANCZOS).save(POSTERS_OUT / f"{src.stem.removeprefix('poster_')}.jpg", quality=86)
+        out = CASES / src.stem.removeprefix("poster_") / "art"
+        out.mkdir(parents=True, exist_ok=True)
+        img.resize(POSTER_SIZE, Image.LANCZOS).save(out / "poster.jpg", quality=86)
 
 
 def screens() -> None:
-    SCREENS_OUT.mkdir(parents=True, exist_ok=True)
     sw, sh = SCREEN_SIZE
     for src in sorted(SOURCES.glob("screen_*.jpg")):
         img = Image.open(src).convert("RGB")
         w, h = img.size
         cw, ch = (w, w * sh // sw) if w * sh <= h * sw else (h * sw // sh, h)
         img = img.crop(((w - cw) // 2, (h - ch) // 2, (w + cw) // 2, (h + ch) // 2))
-        img.resize(SCREEN_SIZE, Image.LANCZOS).save(SCREENS_OUT / f"{src.stem.removeprefix('screen_')}.jpg", quality=86)
+        out = CASES / src.stem.removeprefix("screen_") / "art"
+        out.mkdir(parents=True, exist_ok=True)
+        img.resize(SCREEN_SIZE, Image.LANCZOS).save(out / "screen.jpg", quality=86)
 
 
 def write_catalog() -> None:

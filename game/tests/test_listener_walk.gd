@@ -108,9 +108,11 @@ func test_unreachable_room_keeps_position() -> void:
 
 
 func test_every_door_in_cases_is_walkable() -> void:
-	for path in CaseLibrary.list_case_paths():
-		var data := CaseLibrary.load_case(path)
-		var case_map: CaseMap = auto_free(data.map_scene.instantiate())
+	for pack in CaseLibrary.list_packs():
+		if not pack.source.builtin():
+			continue
+		var data := pack.summary
+		var case_map: CaseMap = auto_free(pack.build_map())
 		case_map.refresh()
 		var walker: Listener = auto_free(Listener.new())
 		walker.setup(case_map)
@@ -148,9 +150,11 @@ func test_furniture_blocks_and_click_route_goes_around() -> void:
 
 
 func test_furniture_never_cuts_off_doors_or_stairs() -> void:
-	for path in CaseLibrary.list_case_paths():
-		var data := CaseLibrary.load_case(path)
-		var case_map: CaseMap = auto_free(data.map_scene.instantiate())
+	for pack in CaseLibrary.list_packs():
+		if not pack.source.builtin():
+			continue
+		var data := pack.summary
+		var case_map: CaseMap = auto_free(pack.build_map())
 		case_map.refresh()
 		for room in case_map.get_rooms():
 			var exits: Array[Vector2] = []

@@ -11,7 +11,7 @@ const MAX_OPENING := 10.0
 const MAX_TAIL := 15.0
 
 
-static func validate(c: CaseData, map: CaseMap) -> PackedStringArray:
+static func validate(c: CaseData, map: CaseMap, source: CaseSource = null) -> PackedStringArray:
 	var issues := PackedStringArray()
 	if c.truth.strip_edges().is_empty():
 		issues.append("WARN: 缺少案件真相")
@@ -24,7 +24,7 @@ static func validate(c: CaseData, map: CaseMap) -> PackedStringArray:
 		issues.append("ERROR: 缺少地图")
 
 	if map:
-		_check_map(map, issues)
+		_check_map(map, issues, source != null)
 
 	var missing := PackedStringArray()
 	var ids := {}
@@ -43,7 +43,7 @@ static func validate(c: CaseData, map: CaseMap) -> PackedStringArray:
 
 	if not missing.is_empty():
 		issues.append("WARN: 角色缺少简介：%s" % "、".join(missing))
-	_check_lines(c, ids, issues)
+	_check_lines(c, ids, issues, source)
 	_check_pacing(c, issues)
 	if map:
 		_check_speech_positions(c, map, issues)
@@ -64,7 +64,7 @@ static func validate(c: CaseData, map: CaseMap) -> PackedStringArray:
 
 
 ## 同层房间不能重叠；门必须贴着它连接的两个房间，否则监听者走不过去；家具必须在所属房间内。
-static func _check_map(map: CaseMap, issues: PackedStringArray) -> void:
+static func _check_map(map: CaseMap, issues: PackedStringArray, summary: bool) -> void:
 	var rooms := map.get_rooms()
 	for i in rooms.size():
 		for j in range(i + 1, rooms.size()):
@@ -90,7 +90,7 @@ static func _check_map(map: CaseMap, issues: PackedStringArray) -> void:
 		var room := map.get_room(p.room_name)
 		if room == null or not room.contains_point(p.position):
 			issues.append("ERROR: 家具 %s 不在房间 %s 里" % [p.name, p.room_name])
-		if p.texture == null:
+		if not summary and p.texture == null:
 			issues.append("WARN: 家具 %s 的类型 %s 不在家具目录里" % [p.name, p.prop_type])
 
 
@@ -187,7 +187,7 @@ static func _check_pacing(c: CaseData, issues: PackedStringArray) -> void:
 		issues.append("WARN: 最后一声之后还有 %.1fs 留白（上限 %.0fs）" % [c.duration - t, MAX_TAIL])
 
 
-static func _check_lines(c: CaseData, ids: Dictionary, issues: PackedStringArray) -> void:
+static func _check_lines(c: CaseData, ids: Dictionary, issues: PackedStringArray, source: CaseSource) -> void:
 	var last_end := {}
 	var sorted := c.voice_lines.duplicate()
 	sorted.sort_custom(func(a: VoiceLine, b: VoiceLine) -> bool: return a.start < b.start)
@@ -202,7 +202,7 @@ static func _check_lines(c: CaseData, ids: Dictionary, issues: PackedStringArray
 		if last_end.get(line.speaker, -INF) > line.start + 0.01:
 			issues.append("WARN: 角色 %s 在 %.1fs 的台词与上一句重叠" % [line.speaker, line.start])
 		last_end[line.speaker] = maxf(last_end.get(line.speaker, -INF), line.end_time())
-		if line.stream == null:
+		if (line.audio_path.is_empty() or not source.exists(line.audio_path)) if source else line.stream == null:
 			missing_audio += 1
 	if missing_audio > 0:
 		issues.append("WARN: %d 句台词没有语音（只显示字幕）" % missing_audio)

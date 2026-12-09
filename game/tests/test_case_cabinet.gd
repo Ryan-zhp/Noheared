@@ -7,7 +7,7 @@ func test_index_reaches_every_case_and_last_tab_is_inside_drawer() -> void:
 	var original := cabinet._front
 	cabinet._front = 0
 	cabinet._arrange(false)
-	assert_int(cabinet._index.get_child_count()).is_equal(CaseLibrary.list_case_paths().size())
+	assert_int(cabinet._index.get_child_count()).is_equal(CaseLibrary.list_packs().size())
 	var last := cabinet._cases.size() - 1
 	assert_int(last).is_greater(6)
 	for i in range(mini(last + 1, 9)):
@@ -36,7 +36,8 @@ func test_only_tutorial_help_repeats_the_dossier_guide() -> void:
 	for id in ["case0", "case1"]:
 		var game: Game = auto_free(Game.new())
 		game.persist = false
-		game.case_data = CaseLibrary.load_case("res://cases/%s/case.tres" % id)
+		game.case_data = CaseLibrary.by_id(id).build_case()
+		game.map = CaseLibrary.by_id(game.case_data.id).build_map()
 		game.ui_theme = UiTheme.build()
 		add_child(game)
 		var dialogs := game.find_children("*", "AcceptDialog", true, false)

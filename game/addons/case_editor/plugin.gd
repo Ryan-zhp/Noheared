@@ -24,9 +24,18 @@ func _enter_tree() -> void:
 	_palette.name = "家具"
 	_palette.flip_requested.connect(_flip_selected)
 	add_control_to_dock(DOCK_SLOT_RIGHT_UL, _palette)
+	scene_changed.connect(_scene_changed)
 	add_tool_menu_item(MENU_IMPORT, _ask_import)
 	add_tool_menu_item(MENU_EXPORT, _export)
 	add_tool_menu_item(MENU_VALIDATE, func() -> void: _dock.validate())
+
+
+func _scene_changed(root: Node) -> void:
+	if root is CaseMap and root.scene_file_path:
+		_palette.catalog = PropCatalog.new(CaseSource.new(root.scene_file_path.get_base_dir()))
+	else:
+		_palette.catalog = PropCatalog.new()
+	_palette.reload()
 
 
 func _exit_tree() -> void:
@@ -109,7 +118,7 @@ func _place(root: CaseMap, type: String, p: Vector2) -> void:
 		root.add_child(group)
 		group.owner = root
 	var prop := Prop.new()
-	PropCatalog.apply(prop, type)
+	_palette.catalog.apply(prop, type)
 	prop.name = type
 	prop.position = p
 	prop.room_name = room.room_name
@@ -212,7 +221,7 @@ func _export() -> void:
 		push_warning("先在时间轴面板中打开一个已保存的案件")
 		return
 	var dir := data.resource_path.get_base_dir()
-	var err := CaseJson.write_json(dir.path_join("case.json"), CaseJson.export_case(data, dir))
+	var err := CaseJson.export_editor(data, dir)
 	if err == OK:
 		print("已导出 ", dir.path_join("case.json"))
 	else:

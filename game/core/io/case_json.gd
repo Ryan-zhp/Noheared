@@ -2,7 +2,7 @@
 class_name CaseJson
 extends RefCounted
 ## case.json <-> CaseData + 地图场景 的互相转换。
-## JSON 便于脚本批量生成内容；运行时只读 case.tres 和 map.tscn。
+## 运行时与编辑器共用构造器；仅编辑器持久化场景。
 
 const FORMAT := 1
 const MOVEMENT_NAMES := {"idle": TrackKey.Movement.IDLE, "walk": TrackKey.Movement.WALK, "run": TrackKey.Movement.RUN}
@@ -12,7 +12,8 @@ const KIND_NAMES := {"choice": Question.Kind.CHOICE, "character": Question.Kind.
 ## 读取 `<case_dir>/case.json`，生成并保存 `map.tscn` 和 `case.tres`。返回生成的 CaseData。
 static func import_dir(case_dir: String) -> CaseData:
 	var json_path := case_dir.path_join("case.json")
-	var text := FileAccess.get_file_as_string(json_path)
+	var source := CaseSource.new(case_dir)
+	var text := source.text("case.json")
 	if text == "":
 		push_error("读不到 %s" % json_path)
 		return null
@@ -23,7 +24,7 @@ static func import_dir(case_dir: String) -> CaseData:
 	var data: Dictionary = parsed
 
 	var map_path := case_dir.path_join("map.tscn")
-	var map := build_map(data.get("map", {}))
+	var map := build_map(data.get("map", {}), source)
 	var packed := PackedScene.new()
 	var err := packed.pack(map)
 	map.free()
@@ -41,7 +42,7 @@ static func import_dir(case_dir: String) -> CaseData:
 		push_error("保存地图失败：%s" % error_string(err))
 		return null
 
-	var case_data := build_case(data, case_dir)
+	var case_data := build_case(data, source)
 	case_data.map_scene = ResourceLoader.load(map_path, "", ResourceLoader.CACHE_MODE_REPLACE)
 	err = ResourceSaver.save(case_data, case_dir.path_join("case.tres"))
 	if err != OK:
@@ -77,11 +78,12 @@ static func _keep_node_ids(packed: PackedScene, previous: PackedScene) -> void:
 	packed._bundled = bundle
 
 
-static func build_map(m: Dictionary) -> CaseMap:
+static func build_map(m: Dictionary, source: CaseSource = null, summary := false) -> CaseMap:
+	var catalog := PropCatalog.new(source, summary)
 	var map := CaseMap.new()
 	map.name = "CaseMap"
 	map.floor_names = PackedStringArray(m.get("floors", ["一层"]))
-	map.backdrop = PropCatalog.exterior_texture(m.get("backdrop", ""))
+	map.backdrop = catalog.image("materials/exterior", "exterior", m.get("backdrop", ""))
 	var rooms := _group(map, "Rooms")
 	var doors := _group(map, "Doors")
 	var stairs := _group(map, "Stairs")
@@ -94,7 +96,7 @@ static func build_map(m: Dictionary) -> CaseMap:
 		for p: Array in r.polygon:
 			poly.append(_vec(p))
 		room.polygon = poly
-		room.floor_texture = PropCatalog.floor_texture(r.get("floor_material", ""))
+		room.floor_texture = catalog.image("materials/floors", "floors", r.get("floor_material", ""))
 		room.outdoor = bool(r.get("outdoor", false))
 		_attach(rooms, room, map)
 	for d: Dictionary in m.get("doors", []):
@@ -119,7 +121,7 @@ static func build_map(m: Dictionary) -> CaseMap:
 		var p: Dictionary = m.props[i]
 		var prop := Prop.new()
 		prop.name = "%s_%d" % [p.type, i]
-		PropCatalog.apply(prop, p.type)
+		catalog.apply(prop, p.type)
 		prop.position = _vec(p.position)
 		prop.room_name = p.get("room", "")
 		prop.flip_h = bool(p.get("flip", false))
@@ -127,9 +129,9 @@ static func build_map(m: Dictionary) -> CaseMap:
 	return map
 
 
-static func build_case(data: Dictionary, case_dir: String) -> CaseData:
+static func build_case(data: Dictionary, source: CaseSource, with_audio := true) -> CaseData:
 	var c := CaseData.new()
-	c.id = StringName(data.get("id", case_dir.get_file()))
+	c.id = StringName(data.get("id", source.root.get_file()))
 	c.title = data.get("title", "")
 	c.description = data.get("description", "")
 	c.duration = float(data.get("duration", 60.0))
@@ -165,7 +167,9 @@ static func build_case(data: Dictionary, case_dir: String) -> CaseData:
 		line.text = l.get("text", "")
 		line.volume_db = float(l.get("volume_db", 0.0))
 		line.loudness = float(l.get("loudness", 0.5))
-		line.stream = _load_stream(case_dir, l.get("audio", ""))
+		line.audio_path = l.get("audio", "")
+		if with_audio and line.audio_path:
+			line.stream = source.audio(line.audio_path)
 		c.voice_lines.append(line)
 	c.sort_voice_lines()
 
@@ -178,7 +182,8 @@ static func build_case(data: Dictionary, case_dir: String) -> CaseData:
 		ev.loudness = float(s.get("loudness", 0.5))
 		ev.volume_db = float(s.get("volume_db", 0.0))
 		ev.label = s.get("label", "")
-		ev.stream = _load_stream(case_dir, s.get("audio", ""))
+		if s.get("audio", "") and with_audio:
+			ev.stream = source.audio(s.audio)
 		c.sfx_events.append(ev)
 
 	for q: Dictionary in data.get("questions", []):
@@ -330,16 +335,6 @@ static func write_json(path: String, data: Dictionary) -> Error:
 	return OK
 
 
-static func _load_stream(case_dir: String, rel: String) -> AudioStream:
-	if rel == "":
-		return null
-	var path := case_dir.path_join(rel)
-	if not ResourceLoader.exists(path):
-		push_warning("音频不存在或尚未导入：%s" % path)
-		return null
-	return load(path) as AudioStream
-
-
 static func _group(map: CaseMap, group_name: String) -> Node2D:
 	var g := Node2D.new()
 	g.name = group_name
@@ -373,3 +368,46 @@ static func _invert(d: Dictionary) -> Dictionary:
 	for k: Variant in d:
 		out[d[k]] = k
 	return out
+
+
+## Compare the editable projection, not the source JSON (which also holds author-only fields).
+static func export_editor(c: CaseData, dir: String) -> Error:
+	var source := CaseSource.new(dir)
+	var original: Variant = JSON.parse_string(source.text("case.json"))
+	if not original is Dictionary:
+		return ERR_PARSE_ERROR
+	var previous := build_case(original, source)
+	var before := export_case(previous, dir)
+	var map := build_map(original.map, source)
+	before["map"] = export_map(map)
+	map.free()
+	var current := export_case(c, dir)
+	if before == current:
+		return OK
+	return write_json(dir.path_join("case.json"), _merge_changes(original, before, current))
+
+
+static func _merge_changes(original: Variant, before: Variant, current: Variant) -> Variant:
+	if before == current:
+		return original
+	if original is Dictionary and before is Dictionary and current is Dictionary:
+		var result: Dictionary = original.duplicate()
+		for key: String in before:
+			if not current.has(key):
+				result.erase(key)
+		for key: String in current:
+			if not before.has(key) or before[key] != current[key]:
+				result[key] = _merge_changes(original.get(key), before.get(key), current[key])
+		return result
+	if (
+		original is Array
+		and before is Array
+		and current is Array
+		and original.size() == before.size()
+		and before.size() == current.size()
+	):
+		var rows := []
+		for i in current.size():
+			rows.append(_merge_changes(original[i], before[i], current[i]))
+		return rows
+	return current

@@ -23,11 +23,11 @@ func test_export_round_trip_preserves_content() -> void:
 	var src := _source()
 	src["truth_beats"] = [{"t": 2.5, "text": "钥匙响了"}]
 	src.characters[0]["description"] = "经营店铺多年。"
-	var data := CaseJson.build_case(src, CASE_DIR)
+	var data := CaseJson.build_case(src, CaseSource.new(CASE_DIR))
 	var map: CaseMap = auto_free(CaseJson.build_map(src.map))
 	var exported := CaseJson.export_case(data, CASE_DIR)
 	exported["map"] = CaseJson.export_map(map)
-	var again := CaseJson.build_case(exported, CASE_DIR)
+	var again := CaseJson.build_case(exported, CaseSource.new(CASE_DIR))
 	assert_str(again.characters[0].description).is_equal("经营店铺多年。")
 	assert_float(again.truth_beats[0].time).is_equal(2.5)
 	assert_str(again.truth_beats[0].text).is_equal("钥匙响了")
@@ -45,7 +45,10 @@ func test_export_round_trip_preserves_content() -> void:
 
 
 func test_imported_cases_validate_without_errors() -> void:
-	for path in CaseLibrary.list_case_paths():
+	for pack in CaseLibrary.list_packs():
+		if not pack.source.builtin():
+			continue
+		var path := pack.source.root.path_join("case.tres")
 		var data: CaseData = load(path)
 		var map: CaseMap = auto_free(data.map_scene.instantiate())
 		var errors := Array(CaseValidator.validate(data, map)).filter(
@@ -55,7 +58,10 @@ func test_imported_cases_validate_without_errors() -> void:
 
 
 func test_imported_cases_never_talk_while_walking() -> void:
-	for path in CaseLibrary.list_case_paths():
+	for pack in CaseLibrary.list_packs():
+		if not pack.source.builtin():
+			continue
+		var path := pack.source.root.path_join("case.tres")
 		var data: CaseData = load(path)
 		var map: CaseMap = auto_free(data.map_scene.instantiate())
 		var walking := Array(CaseValidator.validate(data, map)).filter(
@@ -65,11 +71,11 @@ func test_imported_cases_never_talk_while_walking() -> void:
 
 
 func test_tutorial_is_first_and_its_short_two_room_recording_validates_cleanly() -> void:
-	var tutorial := CaseLibrary.load_case(CaseLibrary.list_case_paths()[0])
+	var tutorial := CaseLibrary.list_packs()[0].build_case()
 	assert_str(String(tutorial.id)).is_equal("case0")
 	assert_float(tutorial.duration).is_between(180.0, 300.0)
 	assert_int(tutorial.characters.size()).is_equal(3)
-	var map: CaseMap = auto_free(tutorial.map_scene.instantiate())
+	var map: CaseMap = auto_free(CaseLibrary.by_id(tutorial.id).build_map())
 	assert_int(map.get_rooms().size()).is_equal(2)
 	assert_int(map.get_doors().size()).is_equal(1)
 	assert_array(Array(CaseValidator.validate(tutorial, map))).is_empty()

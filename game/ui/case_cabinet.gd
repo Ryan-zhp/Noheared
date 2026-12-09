@@ -3,7 +3,7 @@ extends Control
 ## 档案室：拉开的抽屉里竖着一排案卷。后面的只露出标签，最前面一份露出正面（名字和海报）；
 ## 滚轮 / 方向键翻阅，点击标签直接翻到那一份，点击最前面的档案把它取出、展开成卷宗。
 
-signal case_chosen(path: String)
+signal case_chosen(pack: CasePack)
 signal back_requested
 
 const DESK := preload("res://art/title/desk.jpg")
@@ -35,7 +35,7 @@ var _shelf: Control
 var _index_scroll: ScrollContainer
 var _index := VBoxContainer.new()
 var _counter: Label
-var _paths: PackedStringArray = []
+var _packs: Array[CasePack] = []
 var _cases: Array[CaseData] = []
 var _files: Array[Control] = []
 var _bodies: Array[Control] = []
@@ -79,10 +79,10 @@ func _ready() -> void:
 	_shelf = Control.new()
 	_shelf.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(_shelf)
-	for path in CaseLibrary.list_case_paths():
-		var data := CaseLibrary.load_case(path)
-		if data:
-			_paths.append(path)
+	for pack in CaseLibrary.list_packs():
+		var data := pack.summary
+		if not pack.rejected():
+			_packs.append(pack)
 			_cases.append(data)
 			_files.append(_make_file(_cases.size() - 1))
 			_shelf.add_child(_files[-1])
@@ -107,7 +107,7 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_pressed("ui_cancel"):
 			_close()
 		elif event.is_action_pressed("ui_accept"):
-			case_chosen.emit(_paths[_front])
+			case_chosen.emit(_packs[_front])
 		else:
 			return
 		get_viewport().set_input_as_handled()
@@ -534,7 +534,7 @@ func _make_dossier(index: int) -> Control:
 	buttons.add_theme_constant_override("separation", 24)
 	col.add_child(buttons)
 	var start := _button(tr("DOSSIER_START"), STAMP, CREAM)
-	start.pressed.connect(func() -> void: case_chosen.emit(_paths[index]))
+	start.pressed.connect(func() -> void: case_chosen.emit(_packs[index]))
 	buttons.add_child(start)
 	var put_back := _button(tr("DOSSIER_BACK"), Color(INK, 0.0), INK)
 	put_back.pressed.connect(_close)

@@ -11,6 +11,8 @@ extends Resource
 ## 0..1，越大越能穿透房间。喊叫、尖叫用高值。
 @export_range(0.0, 1.0) var loudness: float = 0.5
 
+var audio_path := ""
+
 
 func end_time() -> float:
 	return start + duration

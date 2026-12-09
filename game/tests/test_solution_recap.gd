@@ -3,7 +3,7 @@ extends GdUnitTestSuite
 
 func test_open_only_after_solving_and_jump_in_time_order() -> void:
 	var game := Game.new()
-	var data: CaseData = load("res://cases/case4/case.tres").duplicate()
+	var data: CaseData = CaseLibrary.by_id(&"case4").build_case()
 	var later := TruthBeat.new()
 	later.time = 25.0
 	later.text = "门响"
@@ -13,6 +13,7 @@ func test_open_only_after_solving_and_jump_in_time_order() -> void:
 	data.truth_beats = [later, first]
 	game.case_data = data
 	game.persist = false
+	game.map = CaseLibrary.by_id(game.case_data.id).build_map()
 	game.ui_theme = UiTheme.build()
 	add_child(game)
 	auto_free(game)
@@ -38,8 +39,9 @@ func test_open_only_after_solving_and_jump_in_time_order() -> void:
 
 func test_nameplate_and_ballot_use_chosen_names_without_marking_them_correct() -> void:
 	var game: Game = auto_free(Game.new())
-	game.case_data = load("res://cases/case0/case.tres")
+	game.case_data = CaseLibrary.by_id(&"case0").build_case()
 	game.persist = false
+	game.map = CaseLibrary.by_id(game.case_data.id).build_map()
 	game.ui_theme = UiTheme.build()
 	add_child(game)
 	var people := game.case_data.characters

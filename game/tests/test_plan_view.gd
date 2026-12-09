@@ -6,8 +6,9 @@ func test_whole_sheet_inside_map_pane() -> void:
 	for id: String in ["case0", "case6", "case8"]:
 		var game := Game.new()
 		game.persist = false
+		game.map = CaseLibrary.by_id(id).build_map()
 		game.ui_theme = UiTheme.build()
-		game.case_data = load("res://cases/%s/case.tres" % id)
+		game.case_data = CaseLibrary.by_id(id).build_case()
 		add_child(game)
 		await await_idle_frame()
 		for floor_index in game.map.floor_count():

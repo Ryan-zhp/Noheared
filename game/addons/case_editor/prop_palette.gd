@@ -6,6 +6,7 @@ signal flip_requested
 
 const THUMB := 56
 
+var catalog := PropCatalog.new()
 var _list: ItemList
 var _ids: PackedStringArray = []
 
@@ -32,9 +33,9 @@ func _ready() -> void:
 
 func reload() -> void:
 	_list.clear()
-	_ids = PropCatalog.ids()
+	_ids = PackedStringArray(catalog.entries.keys())
 	for id in _ids:
-		var tex: Texture2D = load(PropCatalog.PROPS_DIR + id + ".png")
+		var tex: Texture2D = catalog.image("props", "props", id)
 		var i := _list.add_item(id, tex)
 		_list.set_item_tooltip(i, id)
 

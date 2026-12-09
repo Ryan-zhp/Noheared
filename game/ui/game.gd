@@ -59,7 +59,6 @@ func _ready() -> void:
 
 	_world = Node2D.new()
 	add_child(_world)
-	map = case_data.map_scene.instantiate() as CaseMap
 	_world.add_child(map)
 	actors = ActorSystem.new()
 	_world.add_child(actors)

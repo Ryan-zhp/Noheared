@@ -35,14 +35,15 @@ func show_cabinet() -> void:
 	_swap(cabinet)
 
 
-func start_case(path: String) -> void:
-	var data := CaseLibrary.load_case(path)
-	if data == null:
-		push_error("无法加载案件：%s" % path)
+func start_case(pack: CasePack) -> void:
+	if pack == null or pack.rejected():
+		push_error("无法加载退件")
 		return
 	var game := Game.new()
 	game.ui_theme = _theme
+	var data := pack.build_case()
 	game.case_data = data
+	game.map = pack.build_map()
 	game.exit_requested.connect(show_cabinet)
 	_swap(game)
 	if AppSettings.current.wants_intro(data.id):

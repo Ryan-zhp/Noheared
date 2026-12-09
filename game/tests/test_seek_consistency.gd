@@ -1,7 +1,7 @@
 extends GdUnitTestSuite
 ## 拖动、倒退后的状态必须与顺序播放到同一时刻完全一致。
 
-const CASE_PATH := "res://cases/case5/case.tres"
+const CASE_ID := &"case5"
 
 
 func test_active_line_indices() -> void:
@@ -14,9 +14,10 @@ func test_active_line_indices() -> void:
 
 
 func test_game_state_after_seek_matches_sequential_playback() -> void:
-	var data: CaseData = load(CASE_PATH)
+	var data: CaseData = CaseLibrary.by_id(CASE_ID).build_case()
 	var game := Game.new()
 	game.case_data = data
+	game.map = CaseLibrary.by_id(CASE_ID).build_map()
 	game.persist = false
 	game.ui_theme = UiTheme.build()
 	add_child(game)
@@ -91,7 +92,8 @@ func test_clear_line_targets_use_candidate_pose_not_last_played_frame() -> void:
 
 func test_line_jump_after_rewind_matches_sequential_state() -> void:
 	var game: Game = auto_free(Game.new())
-	game.case_data = load(CASE_PATH)
+	game.case_data = CaseLibrary.by_id(CASE_ID).build_case()
+	game.map = CaseLibrary.by_id(CASE_ID).build_map()
 	game.persist = false
 	game.ui_theme = UiTheme.build()
 	add_child(game)
