@@ -1,12 +1,28 @@
 class_name CaseCabinet
 extends Control
+## 档案室：一面三层的片盒架，一层一个系列，系列多于三个时整层翻页；
+## 选中的片盒打开放在右侧书桌上，旁边压一张卷宗卡。取出档案后进入卷宗页。
 
 signal case_chosen(pack: CasePack)
 signal back_requested
 
 const DESK := preload("res://art/title/desk.jpg")
+const ROOM := preload("res://art/archive/room.jpg")
+const OPEN_CAN := preload("res://art/archive/open_can.png")
+const PLATE := preload("res://art/archive/plate.png")
+const TAG := preload("res://art/archive/tag_small.png")
+const TAPE := preload("res://art/archive/tape.png")
+const CARD := preload("res://art/archive/card.png")
 const PHOTO_DIR := "res://art/title/photo_%s.png"
 const STAGE := Vector2(1600, 900)
+## 以下坐标量自 room.jpg（舞台 1600×900）：三层隔板上沿、架子内侧左右边。
+const BAY_FLOORS: Array[float] = [359.0, 594.0, 821.0]
+const BAY_HEIGHT := 206.0
+const SHELF_LEFT := 66.0
+const SHELF_RIGHT := 1004.0
+const SPINE_GAP := 0.0
+const DESK_CAN := Rect2(1036, 270, 390, 233)
+const CARD_RECT := Rect2(1044, 492, 532, 392)
 const MANILA := Color("cbb683")
 const MANILA_DARK := Color("917b57")
 const PAPER := ArchivePaper.SHEET
@@ -14,23 +30,30 @@ const INK := ArchivePaper.INK
 const INK_SOFT := ArchivePaper.MUTED
 const STAMP := ArchivePaper.OXBLOOD
 const CREAM := ArchivePaper.CARD
-const STEEL := Color("312d29")
+const ENGRAVING := Color("1c1209")
 static var _last_path := ""
 var _stage := Control.new()
 var _packs: Array[CasePack]
 var _saves := {}
-var _layer_tabs := HBoxContainer.new()
-var _rows := VBoxContainer.new()
-var _scroll := ScrollContainer.new()
-var _details := Panel.new()
-var _top := HBoxContainer.new()
 var _search := LineEdit.new()
 var _filter := 0
 var _sort := 0
 var _chips: Array[Button] = []
+## 当前筛选下的全部片盒（按层、层内顺序），与是否翻到那一层无关。
 var _visible: Array[CasePack] = []
+## 每层：{"key", "title", "packs"}
+var _layers: Array[Dictionary] = []
+var _first := 0
+var _offsets := {}
+var _bays: Array[Control] = []
+var _plates: Array[NinePatchRect] = []
+var _arrows: Array[Array] = []
 var _spines := {}
 var _selected: CasePack
+var _desk := Control.new()
+var _empty: Label
+var _page_up: Button
+var _page_down: Button
 var _dossier: Control
 var _reject_button: Button
 
@@ -42,78 +65,172 @@ func _ready() -> void:
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.modulate = Color(0.42, 0.36, 0.30)
+	bg.modulate = Color(0.22, 0.19, 0.16)
 	add_child(bg)
 	add_child(_stage)
 	_stage.size = STAGE
-	_stage.add_child(_top)
-	_top.position = Vector2(42, 30)
-	_top.add_theme_constant_override("separation", 12)
-	_top.add_child(_line(tr("CABINET_TITLE"), 38, CREAM, UiTheme.serif_font()))
-	for key: String in ["REEL_ALL", "REEL_OPEN", "REEL_SOLVED"]:
-		var chip := _chip(tr(key), _set_filter.bind(_chips.size()))
-		_chips.append(chip)
-		_top.add_child(chip)
-	var order := OptionButton.new()
-	for key: String in ["REEL_NUMBER", "REEL_DURATION", "REEL_CAST"]:
-		order.add_item(tr(key))
-	order.add_theme_font_override("font", UiTheme.serif_font())
-	order.add_theme_font_size_override("font_size", 19)
-	order.add_theme_color_override("font_color", INK)
-	order.add_theme_stylebox_override("normal", _box(Color("f2dfbb"), Color("8d3027"), 7, 2))
-	order.add_theme_stylebox_override("hover", _box(Color("faedcf"), Color("8d3027"), 7, 2))
-	order.item_selected.connect(
-		func(i: int) -> void:
-			_sort = i
-			_rebuild()
-	)
-	_top.add_child(order)
-	_search.placeholder_text = tr("REEL_SEARCH")
-	_search.custom_minimum_size.x = 270
-	_search.clear_button_enabled = true
-	_search.text_changed.connect(func(_s: String) -> void: _rebuild())
-	_top.add_child(_search)
-	if AppSettings.current.developer():
-		_top.add_child(_chip(tr("REEL_SCAN"), _scan.bind(true)))
-	_reject_button = _chip("", _jump_reject)
-	_top.add_child(_reject_button)
-	var back := _chip(tr("BACK_MENU"), back_requested.emit)
-	back.position = Vector2(1460, 32)
-	_stage.add_child(back)
-	var rack := Panel.new()
-	rack.position = Vector2(40, 108)
-	rack.size = Vector2(1000, 745)
-	rack.add_theme_stylebox_override("panel", _box(Color("191817"), Color("605447"), 5, 8))
-	_stage.add_child(rack)
-	var index_scroll := ScrollContainer.new()
-	index_scroll.position = Vector2(16, 681)
-	index_scroll.size = Vector2(968, 54)
-	index_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	index_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	rack.add_child(index_scroll)
-	index_scroll.add_child(_layer_tabs)
-	_scroll.position = Vector2(16, 12)
-	_scroll.size = rack.size - Vector2(32, 88)
-	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	rack.add_child(_scroll)
-	_scroll.add_child(_rows)
-	_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_scroll.get_v_scroll_bar().value_changed.connect(_redraw_spines)
-	_stage.add_child(_details)
-	_details.position = Vector2(1080, 110)
-	_details.size = Vector2(468, 738)
-	_details.add_theme_stylebox_override("panel", _box(PAPER, MANILA_DARK, 5, 3))
+	var room := TextureRect.new()
+	room.texture = ROOM
+	room.size = STAGE
+	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.add_child(room)
+	_build_top()
+	_build_shelf()
+	_desk.size = STAGE
+	_desk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage.add_child(_desk)
 	_scan(false)
 	resized.connect(_fit)
 	_fit()
 
 
+func _build_top() -> void:
+	var top := HBoxContainer.new()
+	top.position = Vector2(40, 22)
+	top.add_theme_constant_override("separation", 10)
+	_stage.add_child(top)
+	var title := _line(tr("CABINET_TITLE"), 34, CREAM, UiTheme.serif_font())
+	title.custom_minimum_size.x = 150
+	top.add_child(title)
+	for key: String in ["REEL_ALL", "REEL_OPEN", "REEL_SOLVED"]:
+		var chip := _chip(tr(key), _set_filter.bind(_chips.size()))
+		_chips.append(chip)
+		top.add_child(chip)
+	var order := OptionButton.new()
+	for key: String in ["REEL_NUMBER", "REEL_DURATION", "REEL_CAST"]:
+		order.add_item(tr(key))
+	_tag_button(order)
+	order.item_selected.connect(
+		func(i: int) -> void:
+			_sort = i
+			_rebuild()
+	)
+	top.add_child(order)
+	_search.placeholder_text = tr("REEL_SEARCH")
+	_search.custom_minimum_size = Vector2(300, 44)
+	_search.clear_button_enabled = true
+	_search.add_theme_font_override("font", UiTheme.serif_font())
+	_search.add_theme_font_size_override("font_size", 18)
+	_search.add_theme_color_override("font_color", INK)
+	_search.add_theme_color_override("font_placeholder_color", Color(INK_SOFT, 0.8))
+	_search.add_theme_color_override("caret_color", INK)
+	var field := _box(Color("d6c39d"), Color("8a7354"), 3, 1)
+	field.content_margin_left = 12
+	field.content_margin_right = 8
+	_search.add_theme_stylebox_override("normal", field)
+	_search.add_theme_stylebox_override("focus", _box(Color("e2d0aa"), STAMP, 3, 1))
+	_search.text_changed.connect(func(_s: String) -> void: _rebuild())
+	top.add_child(_search)
+	if AppSettings.current.developer():
+		top.add_child(_chip(tr("REEL_SCAN"), _scan.bind(true)))
+	_reject_button = _chip("", _jump_reject)
+	top.add_child(_reject_button)
+	var back := _chip(tr("BACK_MENU"), back_requested.emit)
+	back.position = Vector2(1480, 22)
+	_stage.add_child(back)
+
+
+func _build_shelf() -> void:
+	for i in BAY_FLOORS.size():
+		var bay := Control.new()
+		bay.position = Vector2(SHELF_LEFT, BAY_FLOORS[i] - BAY_HEIGHT)
+		bay.size = Vector2(SHELF_RIGHT - SHELF_LEFT, BAY_HEIGHT)
+		bay.clip_contents = true
+		bay.gui_input.connect(_bay_input.bind(i))
+		_stage.add_child(bay)
+		_bays.append(bay)
+		var arrows: Array[Button] = []
+		for step: int in [-1, 1]:
+			var arrow := _round_button("‹" if step < 0 else "›", _slide.bind(i, step))
+			arrow.position = Vector2(
+				SHELF_LEFT + 4 if step < 0 else SHELF_RIGHT - 38, BAY_FLOORS[i] - BAY_HEIGHT * 0.55
+			)
+			_stage.add_child(arrow)
+			arrows.append(arrow)
+		_arrows.append(arrows)
+		var plate := NinePatchRect.new()
+		plate.texture = PLATE
+		plate.patch_margin_left = 32
+		plate.patch_margin_right = 32
+		plate.size = Vector2(380, 48)
+		plate.position = Vector2((SHELF_LEFT + SHELF_RIGHT - plate.size.x) * 0.5, BAY_FLOORS[i] - 4)
+		plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var words := _line("", 19, ENGRAVING, UiTheme.serif_font())
+		words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		words.position = Vector2(34, 1)
+		words.size = plate.size - Vector2(68, 0)
+		words.clip_text = true
+		words.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		plate.add_child(words)
+		_stage.add_child(plate)
+		_plates.append(plate)
+	_page_up = _round_button("▲", _page.bind(-1))
+	_page_up.position = Vector2(SHELF_RIGHT + 2, 150)
+	_stage.add_child(_page_up)
+	_page_down = _round_button("▼", _page.bind(1))
+	_page_down.position = Vector2(SHELF_RIGHT + 2, 780)
+	_stage.add_child(_page_down)
+	_empty = _line(tr("REEL_EMPTY"), 24, CREAM, UiTheme.serif_font())
+	_empty.position = Vector2(SHELF_LEFT, BAY_FLOORS[1] - 120)
+	_empty.size = Vector2(SHELF_RIGHT - SHELF_LEFT, 40)
+	_empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_stage.add_child(_empty)
+
+
+func _tag_style(tint: Color) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = TAG
+	style.texture_margin_left = 30
+	style.texture_margin_right = 10
+	style.texture_margin_top = 12
+	style.texture_margin_bottom = 12
+	style.content_margin_left = 30
+	style.content_margin_right = 14
+	style.content_margin_top = 6
+	style.content_margin_bottom = 8
+	style.modulate_color = tint
+	return style
+
+
+func _tag_button(b: Button, active := false) -> void:
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.custom_minimum_size.y = 46
+	b.add_theme_font_override("font", UiTheme.serif_font())
+	b.add_theme_font_size_override("font_size", 19)
+	var rest := Color.WHITE if active else Color(0.66, 0.60, 0.53)
+	b.add_theme_stylebox_override("normal", _tag_style(rest))
+	b.add_theme_stylebox_override("hover", _tag_style(Color.WHITE if active else Color(0.86, 0.80, 0.72)))
+	b.add_theme_stylebox_override("pressed", _tag_style(Color.WHITE))
+	b.add_theme_stylebox_override("disabled", _tag_style(Color(0.45, 0.42, 0.38)))
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	for key: String in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(key, STAMP if active else INK)
+
+
 func _chip(label: String, action: Callable) -> Button:
 	var b := Button.new()
 	b.text = label
+	_tag_button(b)
+	b.pressed.connect(action)
+	return b
+
+
+func _round_button(label: String, action: Callable) -> Button:
+	var b := Button.new()
+	b.text = label
 	b.focus_mode = Control.FOCUS_NONE
-	ArchivePaper.button(b)
-	b.add_theme_font_size_override("font_size", 20)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.custom_minimum_size = Vector2(32, 32)
+	b.size = b.custom_minimum_size
+	b.add_theme_font_size_override("font_size", 16)
+	for state: String in ["normal", "hover", "pressed", "disabled"]:
+		var fill := Color("2a221b") if state != "hover" else Color("4a3a2a")
+		b.add_theme_stylebox_override(state, _box(Color(fill, 0.92), Color("a4875a"), 16, 1))
+	for key: String in ["font_color", "font_hover_color", "font_pressed_color"]:
+		b.add_theme_color_override(key, Color("e2c58e"))
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.pressed.connect(action)
 	return b
 
@@ -148,174 +265,279 @@ func _clear(parent: Node) -> void:
 
 
 func _rebuild() -> void:
-	_clear(_rows)
-	_clear(_layer_tabs)
-	_spines.clear()
-	_visible.clear()
 	for i in _chips.size():
-		_chips[i].modulate = Color.WHITE
-		var active := i == _filter
-		var selected_style := _box(
-			Color("8d3027") if active else Color("e6d4b0"),
-			Color("f2d18b") if active else Color("a68d68"),
-			9,
-			3 if active else 1
-		)
-		_chips[i].add_theme_stylebox_override("normal", selected_style)
-		_chips[i].add_theme_stylebox_override("hover", selected_style)
-		_chips[i].add_theme_color_override("font_color", CREAM if active else INK)
-	var layers := ReelIndex.layers(_packs, _saves, _filter, _sort, _search.text)
+		_tag_button(_chips[i], i == _filter)
+	var rows := ReelIndex.layers(_packs, _saves, _filter, _sort, _search.text)
+	_layers.clear()
+	_visible.clear()
+	for key: String in rows:
+		var row: Array = rows[key]
+		_layers.append({"key": key, "title": _layer_title(key), "packs": row})
+		for pack: CasePack in row:
+			_visible.append(pack)
+	_first = clampi(_first, 0, maxi(0, _layers.size() - _bays.size()))
 	var restore: CasePack
-	for layer: String in layers:
-		_add_layer(layer, layers[layer])
 	for pack in _visible:
 		if pack.source.root == _last_path:
 			restore = pack
-	if _visible.is_empty():
-		_rows.add_child(_line(tr("REEL_EMPTY"), 22, CREAM, UiTheme.serif_font()))
+	_empty.visible = _visible.is_empty()
+	_show_layers()
 	_select(restore if restore else (_visible[0] if _visible else null))
 
 
-func _add_layer(layer: String, row: Array) -> void:
-	var title := str(
-		(
-			{
-				ReelIndex.COLLECTION: tr("REEL_COLLECTION"),
-				ReelIndex.UNFILED: tr("REEL_UNFILED"),
-				ReelIndex.REJECTED: tr("REEL_REJECT")
-			}
-			. get(layer, layer.substr(1))
-		)
-	)
-	_layer_tabs.add_child(_chip(title, _select.bind(row[0])))
+func _layer_title(key: String) -> String:
+	var names := {
+		ReelIndex.COLLECTION: tr("REEL_COLLECTION"),
+		ReelIndex.UNFILED: tr("REEL_UNFILED"),
+		ReelIndex.REJECTED: tr("REEL_REJECT")
+	}
+	return str(names.get(key, key.substr(1)))
+
+
+## 铭牌：系列名 · 作者 · 已结 x / 共 y；退件层只写份数。
+func _plate_text(layer: Dictionary) -> String:
+	var row: Array = layer.packs
+	var parts := PackedStringArray([layer.title])
+	if layer.key == ReelIndex.REJECTED:
+		parts.append(tr("REEL_REJECT_COUNT") % row.size())
+		return "  ·  ".join(parts)
 	var authors := PackedStringArray()
 	var solved := 0
 	for pack: CasePack in row:
-		var author := str(pack.json.get("author", ""))
-		if author and not pack.source.builtin() and author not in authors:
+		var author := str(pack.json.get("author", "")).strip_edges()
+		if author and not pack.source.builtin() and author not in authors and author != layer.title:
 			authors.append(author)
 		if _saves.has(pack) and _saves[pack].solved:
 			solved += 1
-	var bar := PanelContainer.new()
-	bar.add_theme_stylebox_override("panel", ArchivePaper.surface(Color("ad9064"), 6))
-	_rows.add_child(bar)
-	var head := HBoxContainer.new()
-	bar.add_child(head)
-	var author_text := "    " + " / ".join(authors) if not authors.is_empty() else ""
-	var separator := "      ·      " if not authors.is_empty() else "      "
-	var count_text := tr("REEL_COUNT") % [solved, row.size()]
-	var plate := _line("  ●   %s%s%s%s" % [title, author_text, separator, count_text], 20, INK, UiTheme.serif_font())
-	plate.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(plate)
-	var sc := ScrollContainer.new()
-	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	sc.custom_minimum_size.y = 246
-	for sign_value: int in [-1, 1]:
-		head.add_child(_chip("‹" if sign_value < 0 else "›", func() -> void: sc.scroll_horizontal += sign_value * 300))
-	_rows.add_child(sc)
-	var line := HBoxContainer.new()
-	line.add_theme_constant_override("separation", 1)
-	sc.add_child(line)
-	for pack: CasePack in row:
-		var spine := ReelSpine.new()
-		spine.pack = pack
-		spine.save = _saves.get(pack)
-		spine.fresh = not _saves.has(pack)
-		spine.developer = AppSettings.current.developer()
-		spine.pressed.connect(_select.bind(pack))
-		line.add_child(spine)
-		_visible.append(pack)
-		_spines[pack] = spine
-	sc.get_h_scroll_bar().value_changed.connect(_redraw_spines)
+	if not authors.is_empty():
+		parts.append(" / ".join(authors))
+	parts.append(tr("REEL_COUNT") % [solved, row.size()])
+	return "  ·  ".join(parts)
 
 
-func _redraw_spines(_value: float) -> void:
-	for spine: ReelSpine in _spines.values():
-		if not spine._requested:
-			spine.queue_redraw()
+func _show_layers() -> void:
+	_spines.clear()
+	for i in _bays.size():
+		var bay := _bays[i]
+		_clear(bay)
+		var index := _first + i
+		var has_layer := index < _layers.size()
+		_plates[i].visible = has_layer
+		for arrow: Button in _arrows[i]:
+			arrow.visible = false
+		if not has_layer:
+			continue
+		var layer := _layers[index]
+		(_plates[i].get_child(0) as Label).text = _plate_text(layer)
+		for pack: CasePack in layer.packs:
+			var spine := ReelSpine.new()
+			spine.pack = pack
+			spine.save = _saves.get(pack)
+			spine.fresh = not _saves.has(pack)
+			spine.developer = AppSettings.current.developer()
+			spine.selected = pack == _selected
+			spine.pressed.connect(_select.bind(pack))
+			bay.add_child(spine)
+			_spines[pack] = spine
+		_place(i)
+	_page_up.visible = _layers.size() > _bays.size()
+	_page_down.visible = _page_up.visible
+	_page_up.disabled = _first == 0
+	_page_down.disabled = _first + _bays.size() >= _layers.size()
+
+
+func _overflow(bay_index: int) -> float:
+	var count := _bays[bay_index].get_child_count()
+	return maxf(0.0, count * (ReelSpine.SIZE.x + SPINE_GAP) + 12.0 - _bays[bay_index].size.x)
+
+
+## 按横向偏移摆好一层片盒；滑出架子的片盒隐藏，不画也不读海报。
+func _place(bay_index: int) -> void:
+	var bay := _bays[bay_index]
+	var key: String = _layers[_first + bay_index].key
+	var limit := _overflow(bay_index)
+	var offset := clampf(_offsets.get(key, 0.0), 0.0, limit)
+	_offsets[key] = offset
+	var x := 6.0 - offset
+	for spine: ReelSpine in bay.get_children():
+		spine.position = Vector2(x, BAY_HEIGHT - ReelSpine.SIZE.y)
+		spine.visible = x + ReelSpine.SIZE.x > 0 and x < bay.size.x
+		x += ReelSpine.SIZE.x + SPINE_GAP
+	_arrows[bay_index][0].visible = offset > 0.5
+	_arrows[bay_index][1].visible = offset < limit - 0.5
+
+
+func _slide(bay_index: int, step: int) -> void:
+	if _first + bay_index >= _layers.size():
+		return
+	var key: String = _layers[_first + bay_index].key
+	_offsets[key] = _offsets.get(key, 0.0) + step * (ReelSpine.SIZE.x + SPINE_GAP) * 4
+	_place(bay_index)
+
+
+func _page(step: int) -> void:
+	var first := clampi(_first + step, 0, maxi(0, _layers.size() - _bays.size()))
+	if first == _first:
+		return
+	_first = first
+	_show_layers()
+
+
+func _bay_input(event: InputEvent, bay_index: int) -> void:
+	if not (event is InputEventMouseButton and event.pressed):
+		return
+	var button := (event as InputEventMouseButton).button_index
+	var sideways := (event as InputEventMouseButton).shift_pressed
+	if (
+		button in [MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]
+		or (sideways and button in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN])
+	):
+		_slide(bay_index, -1 if button in [MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_UP] else 1)
+	elif button in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		_page(-1 if button == MOUSE_BUTTON_WHEEL_UP else 1)
+	else:
+		return
+	accept_event()
+
+
+func _layer_of(pack: CasePack) -> int:
+	for i in _layers.size():
+		if pack in _layers[i].packs:
+			return i
+	return -1
 
 
 func _select(pack: CasePack) -> void:
 	_selected = pack
+	_clear(_desk)
+	if not pack:
+		for spine: ReelSpine in _spines.values():
+			spine.selected = false
+		return
+	_last_path = pack.source.root
+	var layer := _layer_of(pack)
+	if layer < _first or layer >= _first + _bays.size():
+		_first = clampi(layer - (_bays.size() - 1 if layer > _first else 0), 0, maxi(0, _layers.size() - _bays.size()))
+		_show_layers()
+	var bay_index := layer - _first
+	var key: String = _layers[layer].key
+	var column: int = _layers[layer].packs.find(pack)
+	var left := column * (ReelSpine.SIZE.x + SPINE_GAP)
+	var width := _bays[bay_index].size.x - 12.0
+	var offset: float = _offsets.get(key, 0.0)
+	if left < offset:
+		_offsets[key] = left
+	elif left + ReelSpine.SIZE.x > offset + width:
+		_offsets[key] = left + ReelSpine.SIZE.x - width
+	_place(bay_index)
 	for p: CasePack in _spines:
 		_spines[p].selected = p == pack
 		_spines[p].queue_redraw()
-	_clear(_details)
-	_details.visible = pack != null
-	if not pack:
-		return
-	_last_path = pack.source.root
-	var spine: ReelSpine = _spines[pack]
-	var sc: ScrollContainer = spine.get_parent().get_parent()
-	sc.ensure_control_visible.call_deferred(spine)
-	_scroll.ensure_control_visible.call_deferred(sc)
-	_build_details(pack)
+	_build_desk(pack)
 
 
-func _build_details(pack: CasePack) -> void:
+## 书桌：打开的片盒（盒里立着海报），旁边压一张卷宗卡。
+func _build_desk(pack: CasePack) -> void:
 	var data := pack.summary
 	var serif := UiTheme.serif_font()
 	var mono := UiTheme.mono_font()
-	var x := 30
-	_details.add_child(_text(ArchivePaper.file_label(data), Vector2(x, 22), 410, 19, INK_SOFT, mono, 1))
-	var picture := _photo(_poster(data) if not pack.rejected() else null, Vector2(146, 193), 6)
-	picture.position = Vector2(287, 75)
-	picture.rotation_degrees = 3
-	_details.add_child(picture)
-	_details.add_child(_text(data.title, Vector2(x, 87), 245, 35, INK, serif, 3))
-	if not pack.rejected():
+	var can := TextureRect.new()
+	can.texture = OPEN_CAN
+	can.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	can.position = DESK_CAN.position
+	can.size = DESK_CAN.size
+	can.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_desk.add_child(can)
+	if pack.rejected():
+		var tape := TextureRect.new()
+		tape.texture = TAPE
+		tape.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tape.size = Vector2(300, 74)
+		tape.pivot_offset = tape.size * 0.5
+		tape.position = DESK_CAN.position + DESK_CAN.size * 0.5 - tape.size * 0.5
+		tape.rotation_degrees = -14
+		tape.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_desk.add_child(tape)
+	else:
+		var poster := _photo(_poster(data), Vector2(112, 150), 5)
+		poster.position = DESK_CAN.position + Vector2(52, -52)
+		poster.rotation_degrees = -6
+		_desk.add_child(poster)
+
+	var card := NinePatchRect.new()
+	card.texture = CARD
+	for side: String in ["patch_margin_left", "patch_margin_right", "patch_margin_top", "patch_margin_bottom"]:
+		card.set(side, 46)
+	card.position = CARD_RECT.position
+	card.size = CARD_RECT.size
+	card.pivot_offset = card.size * 0.5
+	card.rotation_degrees = -1.2
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_desk.add_child(card)
+	var x := 40.0
+	var inner := card.size.x - 2 * x
+	card.add_child(_text(ArchivePaper.file_label(data), Vector2(x, 30), inner, 16, INK_SOFT, mono, 1))
+	card.add_child(_text(data.title, Vector2(x, 54), inner - 90, 30, INK, serif, 2))
+	var y := 136.0
+	if pack.rejected():
+		card.add_child(_text(tr("REEL_REJECT"), Vector2(x, y), inner, 21, STAMP, serif, 1))
+	else:
 		var status := tr("REEL_OPEN")
 		if _saves.has(pack) and _saves[pack].solved:
 			status = tr("CASE_SOLVED") + " · " + _saves[pack].grade_label()
-		_details.add_child(_text(status, Vector2(x, 217), 235, 21, STAMP, serif))
+			var stamp := _stamp()
+			stamp.scale = Vector2.ONE * 0.62
+			stamp.position = Vector2(card.size.x - 150, 44)
+			card.add_child(stamp)
 		var meta := (
 			"%s   ·   %s"
 			% [tr("CASE_DURATION") % UiTheme.format_time(data.duration), tr("CASE_CHARACTERS") % data.characters.size()]
 		)
-		_details.add_child(_text(meta, Vector2(x, 298), 410, 20, INK, mono, 2))
+		card.add_child(_text(status, Vector2(x, y), inner, 20, STAMP, serif, 1))
+		card.add_child(_text(meta, Vector2(x, y + 30), inner, 17, INK, mono, 1))
+	y += 60.0
 	if not pack.source.builtin():
-		_details.add_child(
-			_text(
-				"%s   %s   %s" % [tr("REEL_EXTERNAL"), pack.json.get("author", ""), pack.json.get("version", "")],
-				Vector2(x, 340),
-				410,
-				20,
-				STAMP,
-				serif,
-				2
-			)
-		)
+		var guest := PackedStringArray([tr("REEL_EXTERNAL")])
+		for field: String in ["author", "version"]:
+			var value := str(pack.json.get(field, "")).strip_edges()
+			if value:
+				guest.append(value)
+		card.add_child(_text("   ·   ".join(guest), Vector2(x, y), inner, 17, STAMP, serif, 1))
+		y += 28.0
 	var info := ScrollContainer.new()
-	info.position = Vector2(x, 405)
-	info.size = Vector2(408, 230)
+	info.position = Vector2(x, y + 4)
+	info.size = Vector2(inner, card.size.y - y - 82)
 	info.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_details.add_child(info)
-	var body := data.description if AppSettings.current.developer() else data.description.get_slice("\n", 0)
-	if pack.rejected():
-		var errors := PackedStringArray()
-		for reason in pack.issues:
-			if reason.begins_with("ERROR") and reason not in errors:
-				errors.append(reason)
-		body = "\n".join(errors)
-	if AppSettings.current.developer():
-		var diagnostics := PackedStringArray()
-		for reason in pack.issues:
-			if reason not in diagnostics and not body.contains(reason):
-				diagnostics.append(reason)
-		body += "\n\n" + pack.source.describe() + ("\n" + "\n".join(diagnostics) if not diagnostics.is_empty() else "")
-	var label := _line(body, 21, INK, serif)
+	card.add_child(info)
+	var label := _line(_card_body(pack), 18, INK, serif)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.custom_minimum_size.x = info.size.x
-	label.size = Vector2(info.size.x, 0)
+	label.custom_minimum_size.x = inner - 14
+	label.add_theme_constant_override("line_spacing", 4)
 	info.add_child(label)
-	var take := _button(tr("CABINET_OPEN"), STAMP, CREAM)
-	take.disabled = pack.rejected()
-	take.position = Vector2(x, 660)
-	take.pressed.connect(_open)
-	_details.add_child(take)
+	if not pack.rejected():
+		var take := _button(tr("CABINET_OPEN"), STAMP, CREAM)
+		take.position = Vector2(x, card.size.y - 70)
+		take.pressed.connect(_open)
+		card.add_child(take)
+
+
+## 卷宗卡正文：简介首段；退件写去重后的 ERROR；开发者模式再加包路径和全部校验信息。
+func _card_body(pack: CasePack) -> String:
+	var lines := PackedStringArray()
+	if pack.rejected():
+		for reason in pack.issues:
+			if reason.begins_with("ERROR") and reason not in lines:
+				lines.append(reason)
+	else:
+		var description := pack.summary.description.strip_edges()
+		lines.append(description if AppSettings.current.developer() else description.get_slice("\n", 0))
+	if AppSettings.current.developer():
+		lines.append("")
+		lines.append(pack.source.describe())
+		for reason in pack.issues:
+			if reason not in lines:
+				lines.append(reason)
+	return "\n".join(lines)
 
 
 func _jump_reject() -> void:
@@ -339,14 +561,16 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		else:
 			_open()
 	elif not _dossier and not _visible.is_empty():
-		var step := 0
-		if event.is_action_pressed("ui_right") or event.is_action_pressed("ui_down"):
-			step = 1
-		if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_up"):
-			step = -1
-		if not step:
+		if event.is_action_pressed("ui_right") or event.is_action_pressed("ui_left"):
+			var step := 1 if event.is_action_pressed("ui_right") else -1
+			_select(_visible[clampi(_visible.find(_selected) + step, 0, _visible.size() - 1)])
+		elif event.is_action_pressed("ui_down") or event.is_action_pressed("ui_up"):
+			var layer := clampi(
+				_layer_of(_selected) + (1 if event.is_action_pressed("ui_down") else -1), 0, _layers.size() - 1
+			)
+			_select(_layers[layer].packs[0])
+		else:
 			return
-		_select(_visible[clampi(_visible.find(_selected) + step, 0, _visible.size() - 1)])
 	else:
 		return
 	get_viewport().set_input_as_handled()

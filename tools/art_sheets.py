@@ -7,6 +7,7 @@
   sheet_<组>.jpg  洋红底的家具表，按行排列 9 件，名字见 PROP_SHEETS
   sheet_floors.jpg 地板材质表，9 格，名字见 FLOORS
   title_*.jpg      案件选择界面：书桌背景、空白档案袋、照片表（名字见 PHOTOS）
+  archive_*.jpg    档案室片盒架：空架子背景、洋红底的片盒 / 打开的片盒 / 铭牌纸签封条卷宗卡
   portraits_<n>.jpg 洋红底的人物肖像表，每格对应的角色见 PORTRAITS
   poster_<案件>.jpg 案件海报（竖版 3:4）
   screen_<案件>.jpg 开场动画幕布上放映的横版画面（16:9，不要文字）
@@ -17,6 +18,7 @@
   game/art/floors/<id>.jpg   地板材质
   game/art/exterior/<id>.jpg 建筑外的地面（sheet_exterior.jpg，名字见 EXTERIORS）
   game/art/title/            desk.jpg、folder.png、photo_<名字>.png
+  game/art/archive/          room.jpg、can_<0-2>.png、open_can.png、plate / tag / tag_small / tape / card.png
   game/cases/<案件>/art/portraits/<角色 ID>.jpg  标记身份后人物徽章里的头像
   game/cases/<案件>/art/poster.jpg 档案柜里的案件海报
   game/cases/<案件>/art/screen.jpg 开场幕布画面，居中裁成幕布比例 SCREEN_SIZE
@@ -70,6 +72,7 @@ PROP_SHEETS = {
 }  # fmt: skip
 
 TITLE_OUT = ROOT / "game" / "art" / "title"
+ARCHIVE_OUT = ROOT / "game" / "art" / "archive"
 # title_photos.jpg 里 9 张照片的名字（case.json 的 cover 字段引用）
 PHOTOS = ["office", "theatre", "gallery", "study", "liner", "manor", "hotel", "tape", "street"]
 
@@ -304,6 +307,54 @@ def screens() -> None:
         img.resize(SCREEN_SIZE, Image.LANCZOS).save(out / "screen.jpg", quality=86)
 
 
+def keyed_cells(path: Path, cols: int, rows: int) -> list[Image.Image]:
+    """洋红底上按网格排列的物件：按连通区域的中心归格，物件越过格线也不会被切开。"""
+    rgb = np.asarray(Image.open(path).convert("RGB"), dtype=np.float32)
+    color, alpha = key_out(rgb, background_color(rgb))
+    solid = ndimage.binary_closing(alpha > 0.3, iterations=3)
+    labels, count = ndimage.label(solid)
+    h, w = alpha.shape
+    sizes = ndimage.sum(np.ones_like(alpha), labels, range(1, count + 1))
+    centers = ndimage.center_of_mass(solid, labels, range(1, count + 1))
+    cells: dict[int, list[int]] = {}
+    for i, (cy, cx) in enumerate(centers):
+        if sizes[i] >= 2000:
+            cells.setdefault(min(int(cy * rows / h), rows - 1) * cols + min(int(cx * cols / w), cols - 1), []).append(i + 1)
+    out = []
+    for cell in range(cols * rows):
+        if cell not in cells:
+            raise SystemExit(f"{path.name}: 第 {cell + 1} 格没切出东西")
+        mask = np.isin(labels, cells[cell])
+        ys, xs = np.nonzero(mask)
+        a = np.where(ndimage.binary_dilation(mask, iterations=2), alpha, 0.0)
+        rgba = np.dstack([color, a * 255.0]).astype(np.uint8)
+        out.append(Image.fromarray(rgba, "RGBA").crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)))
+    return out
+
+
+def archive_assets() -> None:
+    """档案室片盒架：背景、三种片盒、打开的片盒、铭牌 / 纸签 / 封条 / 卷宗卡。"""
+    ARCHIVE_OUT.mkdir(parents=True, exist_ok=True)
+    room = Image.open(SOURCES / "archive_room.jpg").convert("RGB").resize((1600, 900), Image.LANCZOS)
+    room.save(ARCHIVE_OUT / "room.jpg", quality=88)
+    for i, can in enumerate(keyed_cells(SOURCES / "archive_cans.jpg", 3, 1)):
+        can.thumbnail((256, 400), Image.LANCZOS)
+        can.save(ARCHIVE_OUT / f"can_{i}.png", optimize=True)
+    (open_can,) = keyed_cells(SOURCES / "archive_open_can.jpg", 1, 1)
+    open_can.thumbnail((640, 640), Image.LANCZOS)
+    open_can.save(ARCHIVE_OUT / "open_can.png", optimize=True)
+    plate, tag, tape, card = keyed_cells(SOURCES / "archive_bits.jpg", 2, 2)
+    # 纸签横过来用：孔在左边
+    tag = tag.rotate(90, expand=True)
+    # 顶栏按钮用的小纸签：按钮高约 46，九宫格边距按这个尺寸定
+    tag.resize((round(52 * tag.width / tag.height), 52), Image.LANCZOS).save(ARCHIVE_OUT / "tag_small.png", optimize=True)
+    # 隔板铭牌：高 48，两端螺丝各约 30 像素，中间横向拉伸
+    plate.resize((round(48 * plate.width / plate.height), 48), Image.LANCZOS).save(ARCHIVE_OUT / "plate.png", optimize=True)
+    for name, img, limit in [("tag", tag, 320), ("tape", tape, 400), ("card", card, 720)]:
+        img.thumbnail((limit, limit), Image.LANCZOS)
+        img.save(ARCHIVE_OUT / f"{name}.png", optimize=True)
+
+
 def write_catalog() -> None:
     out = {}
     for sheet, names in PROP_SHEETS.items():
@@ -330,6 +381,7 @@ def main() -> None:
     split_tiles(SOURCES / "sheet_exterior.jpg", EXTERIORS, EXTERIOR_OUT)
     write_catalog()
     title_assets()
+    archive_assets()
     portraits()
     posters()
     screens()

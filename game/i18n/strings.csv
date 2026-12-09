@@ -110,6 +110,7 @@ REEL_SEARCH,检索标题 · 作者 · 系列,Search title · author · series
 REEL_SCAN,重新扫描案件,Rescan cases
 REEL_RETURNS,退件 %d,Returns %d
 REEL_REJECT,退件,Returns
+REEL_REJECT_COUNT,共 %d 份,%d files
 REEL_NEW,新到,New
 REEL_EMPTY,没有匹配的卷宗。,No matching files.
 REEL_COLLECTION,馆藏,Collection

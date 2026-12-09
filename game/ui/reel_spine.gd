@@ -1,6 +1,21 @@
 class_name ReelSpine
 extends Button
-## A rolled metal lip, paper inventory strip and two brass rivets. Load images only in visible rows.
+## 架上立着的一只片盒：铁盒侧面、纸卷标（海报小图 + 竖排标题 + 卷标号）、新到纸签、结案章、退件封条。
+## 海报小图只在片盒第一次画出来时才读，翻到的层才会加载。
+
+const SIZE := Vector2(92, 200)
+const CAN_HEIGHT := 188.0
+const CANS: Array[Texture2D] = [
+	preload("res://art/archive/can_0.png"),
+	preload("res://art/archive/can_1.png"),
+	preload("res://art/archive/can_2.png")
+]
+const TAG := preload("res://art/archive/tag.png")
+const TAPE := preload("res://art/archive/tape.png")
+## 纸签中间没有孔和绳子的一块，当卷标纸纹用。
+const PAPER_REGION := Rect2(130, 40, 150, 100)
+const TITLE_PX := 15
+const TITLE_ROWS := 5
 
 var pack: CasePack
 var save: SaveGame
@@ -15,125 +30,113 @@ func _ready() -> void:
 	flat = true
 	focus_mode = Control.FOCUS_NONE
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	custom_minimum_size = Vector2(92, 244)
+	custom_minimum_size = SIZE
+	size = SIZE
 	tooltip_text = pack.summary.title
+	mouse_entered.connect(queue_redraw)
+	mouse_exited.connect(queue_redraw)
 
 
 func _draw() -> void:
-	var frame := Rect2(4, 5 if selected else 17, 82, 233 if selected else 219)
-	var metal := StyleBoxFlat.new()
-	metal.set_corner_radius_all(12)
-	metal.set_border_width_all(3)
-	metal.bg_color = Color("484039") if selected else Color("342f2b")
-	metal.border_color = Color("dfb96e") if selected else Color("716456")
-	metal.shadow_size = 4
-	metal.shadow_offset = Vector2(3, 4)
-	draw_style_box(metal, frame)
-	var at := frame.position
-	for x in [6, 10, 71, 75]:
-		draw_line(at + Vector2(x, 12), at + Vector2(x, frame.size.y - 12), Color("73695a"), 1.5)
-	for x in [12, 69]:
-		draw_circle(at + Vector2(x, 8), 2, Color("b39a70"))
-	var paper := Rect2(at + Vector2(13, 17), Vector2(56, frame.size.y - 36))
-	draw_rect(paper, Color("dcc7a1"))
-	draw_rect(paper.grow(-3), Color("947a59"), false, 1)
-	var ink := ArchivePaper.INK
+	var lift := 10.0 if selected else (4.0 if is_hovered() else 0.0)
+	var can: Texture2D = CANS[hash(String(pack.source.root)) % CANS.size()]
+	var width := CAN_HEIGHT * can.get_width() / can.get_height()
+	var rect := Rect2((SIZE.x - width) * 0.5, SIZE.y - CAN_HEIGHT - lift, width, CAN_HEIGHT)
+	if selected:
+		draw_set_transform(Vector2(SIZE.x * 0.5, SIZE.y + 2))
+		draw_circle(Vector2.ZERO, 46, Color(1.0, 0.72, 0.38, 0.10))
+		draw_set_transform(Vector2.ZERO)
+	draw_rect(Rect2(rect.position + Vector2(4, 6), rect.size), Color(0, 0, 0, 0.45))
+	draw_texture_rect(can, rect, false, Color.WHITE if selected or is_hovered() else Color(0.86, 0.82, 0.78))
+	var label := Rect2(rect.position + Vector2(rect.size.x * 0.15, rect.size.y * 0.11), rect.size * Vector2(0.7, 0.8))
+	draw_texture_rect_region(TAG, label, PAPER_REGION)
+	draw_rect(label.grow(-3), Color(ArchivePaper.RULE, 0.7), false, 1.0)
+	_load_photo()
+	var thumb := Rect2(label.position + Vector2(8, 7), Vector2(label.size.x - 16, 44))
+	if _photo:
+		draw_texture_rect_region(_photo, thumb, _cover(thumb.size, _photo.get_size()))
+	else:
+		draw_rect(thumb, Color(0.16, 0.13, 0.11))
+	draw_rect(thumb, Color(ArchivePaper.INK, 0.6), false, 1.0)
 	var serif := UiTheme.serif_font()
 	var mono := UiTheme.mono_font()
-	_load_visible()
-	if _photo:
-		draw_texture_rect(_photo, Rect2(paper.position + Vector2(8, 5), Vector2(41, 50)), false)
-	var label := pack.summary.title.trim_prefix("教学 · ")
-	var x := paper.position.x
-	var y := paper.position.y
-	_draw_title(serif, label, Vector2(x, y + 82), 56, 18, ink)
-	draw_string(
-		mono,
-		Vector2(x, y + paper.size.y - 17),
-		_fit_text(mono, ArchivePaper.file_tag(pack.summary), 56, 14),
-		HORIZONTAL_ALIGNMENT_CENTER,
-		56,
-		14,
-		ink
-	)
-	draw_string(
-		mono,
-		Vector2(x, y + paper.size.y - 3),
-		UiTheme.format_time(pack.summary.duration),
-		HORIZONTAL_ALIGNMENT_CENTER,
-		56,
-		12,
-		ink
-	)
-	var tag := tr("REEL_REJECT") if pack.rejected() else (tr("REEL_NEW") if fresh else "")
-	if save and save.solved:
-		tag = tr("REEL_SOLVED") + " " + save.grade_label()
-	if tag:
-		# 贴条放在海报下方，避免遮住案件小图。
-		draw_set_transform(at + Vector2(5, -3), -0.12)
-		draw_rect(Rect2(0, 0, 72, 22), ArchivePaper.OXBLOOD if not fresh or pack.rejected() else Color("77562c"))
-		draw_string(serif, Vector2(0, 17), tag, HORIZONTAL_ALIGNMENT_CENTER, 72, 14, ArchivePaper.CARD)
+	var title_top := thumb.end.y + 4
+	_draw_title(serif, Rect2(label.position.x, title_top, label.size.x, label.end.y - title_top - 18))
+	var tag := _fit(mono, ArchivePaper.file_tag(pack.summary), label.size.x - 6, 12)
+	draw_string(mono, Vector2(label.position.x, label.end.y - 6), tag, HORIZONTAL_ALIGNMENT_CENTER, label.size.x, 12)
+	if pack.rejected():
+		draw_set_transform(rect.get_center(), -0.9)
+		draw_texture_rect(TAPE, Rect2(-70, -18, 140, 36), false)
+		draw_string(serif, Vector2(-70, 6), tr("REEL_REJECT"), HORIZONTAL_ALIGNMENT_CENTER, 140, 15, ArchivePaper.CARD)
+		draw_set_transform(Vector2.ZERO)
+	elif save and save.solved:
+		_draw_stamp(serif, thumb.end - Vector2(6, 6), save.grade_label())
+	elif fresh:
+		draw_set_transform(Vector2(rect.position.x + 4, rect.position.y + 2), -0.18)
+		draw_texture_rect_region(TAG, Rect2(0, -12, 52, 24), Rect2(40, 10, 260, 130))
+		draw_string(serif, Vector2(10, 5), tr("REEL_NEW"), HORIZONTAL_ALIGNMENT_CENTER, 40, 12, ArchivePaper.INK)
 		draw_set_transform(Vector2.ZERO)
 	if developer and not pack.rejected() and not pack.issues.is_empty():
-		draw_circle(at + Vector2(72, 13), 5, Color.GOLD)
+		draw_circle(rect.position + Vector2(rect.size.x - 8, 8), 5, Color("e0a43a"))
+	if selected:
+		draw_rect(rect.grow(2), Color(1.0, 0.78, 0.45, 0.8), false, 2.0)
 
 
-func _load_visible() -> void:
+func _load_photo() -> void:
 	if _requested:
 		return
-	var ancestor := get_parent()
-	while ancestor:
-		if ancestor is ScrollContainer and not ancestor.get_global_rect().intersects(get_global_rect()):
-			return
-		ancestor = ancestor.get_parent()
 	_requested = true
 	_photo = pack.art("poster") if not pack.rejected() else null
 	if not _photo and CaseSource.safe_id(pack.summary.cover):
 		_photo = CaseSource.new("res://art/title").texture("photo_%s.png" % pack.summary.cover)
 
 
-func _draw_title(font: Font, text: String, origin: Vector2, width: float, size: int, color: Color) -> void:
-	var clean := text.strip_edges()
-	if clean.is_empty():
+## 竖排标题：放得下一列就一列；放不下按传统竖排从右到左分两列；两列还放不下就截断加省略号。
+func _draw_title(font: Font, area: Rect2) -> void:
+	var text := pack.summary.title.trim_prefix(tr("CASE_TUTORIAL") + " · ").strip_edges()
+	if text.is_empty():
 		return
-	var latin := true
-	for character in clean:
-		if not ("abcdefghijklmnopqrstuvwxyz0123456789 -_./".contains(character.to_lower())):
-			latin = false
-			break
-	if latin:
-		draw_string(
-			font,
-			origin + Vector2(0, 0),
-			_fit_text(font, clean, width, size),
-			HORIZONTAL_ALIGNMENT_CENTER,
-			width,
-			size,
-			color
-		)
+	var ink := ArchivePaper.INK
+	var ascii := true
+	for i in text.length():
+		ascii = ascii and text.unicode_at(i) < 128
+	if ascii:
+		var line := _fit(font, text, area.size.x - 6, 13)
+		draw_string(font, area.position + Vector2(0, 16), line, HORIZONTAL_ALIGNMENT_CENTER, area.size.x, 13, ink)
 		return
-	var title := clean
-	var current_size := size
-	var max_height := 96
-	while title.length() * (current_size + 1) > max_height and current_size > 10:
-		current_size -= 1
-	if title.length() * (current_size + 1) > max_height:
-		var visible_count := maxi(1, int(max_height / float(current_size + 1)) - 1)
-		title = title.left(visible_count) + "…"
-	for i in title.length():
-		draw_string(
-			font,
-			Vector2(origin.x, origin.y + i * (current_size + 1)),
-			title[i],
-			HORIZONTAL_ALIGNMENT_CENTER,
-			width,
-			current_size,
-			color
-		)
+	var rows := clampi(int(area.size.y / (TITLE_PX + 1)), 1, TITLE_ROWS)
+	var columns := 1 if text.length() <= rows else 2
+	if columns == 2:
+		rows = mini(rows, ceili(text.length() / 2.0))
+	if text.length() > rows * columns:
+		text = text.left(rows * columns - 1) + "…"
+	var column_width := float(TITLE_PX + 4)
+	var left := area.get_center().x - column_width * columns * 0.5
+	for i in text.length():
+		var column := columns - 1 - i / rows
+		var row := i % rows
+		var at := Vector2(left + column * column_width, area.position.y + TITLE_PX + row * (TITLE_PX + 1))
+		draw_string(font, at, text[i], HORIZONTAL_ALIGNMENT_CENTER, column_width, TITLE_PX, ink)
 
 
-func _fit_text(font: Font, text: String, width: float, size: int) -> String:
+func _draw_stamp(font: Font, center: Vector2, grade: String) -> void:
+	var red := Color(ArchivePaper.OXBLOOD, 0.88)
+	draw_circle(center, 15, Color(ArchivePaper.CARD, 0.55))
+	draw_arc(center, 15, 0, TAU, 32, red, 2.0)
+	draw_arc(center, 11.5, 0, TAU, 32, red, 1.0)
+	var word := grade if grade else tr("REEL_SOLVED")
+	draw_string(font, center + Vector2(-15, 5), word, HORIZONTAL_ALIGNMENT_CENTER, 30, 13 if grade else 10, red)
+
+
+## 贴图里与 `area` 同比例、居中的一块，相当于「铺满后裁掉多余部分」。
+static func _cover(area: Vector2, image: Vector2) -> Rect2:
+	var s := minf(image.x / area.x, image.y / area.y)
+	var crop := area * s
+	return Rect2((image - crop) * 0.5, crop)
+
+
+func _fit(font: Font, text: String, width: float, px: int) -> String:
 	var result := text
-	while result.length() > 1 and font.get_string_size(result, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > width - 4:
+	while result.length() > 1 and font.get_string_size(result, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width:
 		result = result.left(result.length() - 2) + "…"
 	return result

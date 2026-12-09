@@ -68,6 +68,7 @@ mkdir -p game/cases/case8/audio
 | `game/cases/<id>/art/portraits/<角色 ID>.jpg` | `tools/art_sources/portraits_<n>.jpg` | 洋红底 3×3 肖像表，每格一人：米色细边框、深色背景、头肩像、脸居中，不要文字。在 `tools/art_sheets.py` 的 `PORTRAITS` 里按格子顺序写上 `"<案件>/<角色 ID>"` |
 | `game/cases/<id>/art/screen.jpg` | `tools/art_sources/screen_<id>.jpg` | 开场动画幕布上放映的横版画面：参照该案海报的场景和配色，16:9、铺满画面、不要边框和文字；脚本居中裁成幕布比例 784×504。底部由游戏压暗并叠上案名；缺图时幕布上显示竖版海报 |
 | `game/art/title/intro.ogv` | `tools/art_sources/intro_projection.mp4`（首帧 `intro_key.jpg`） | 进入案件前的放映厅开场，所有案件共用，固定机位、背影视角。用 ffmpeg 压暗后转 Theora：`curves=all='0/0 0.2/0.1 0.45/0.28 0.7/0.52 0.9/0.8 1/0.92',eq=saturation=0.88,vignette=angle=PI/7`，音轨 `volume=10dB`。幕布画面、案名和两次闪光由 `ui/intro/projection_intro.gd` 叠在幕布上（`SCREEN` 是最后一帧里幕布的位置），换视频后要重量 |
+| `game/art/archive/*.png`、`room.jpg` | `tools/art_sources/archive_room.jpg`、`archive_cans.jpg`、`archive_open_can.jpg`、`archive_bits.jpg` | 档案室界面，所有案件共用。`archive_room` 是左侧三层铁架、右侧台灯书桌的空场景（16:9，架上和桌面留空）；后三张是洋红底素材表：三个立放的圆片盒（侧面朝前、带空白纸签）、一个打开的片盒和盒盖、以及纸签 / 隔板铜铭牌 / 红色退件胶带 / 索引卡片。脚本按连通区域抠洋红后切出各件，纸签和铭牌另缩一份小尺寸给按钮和隔板九宫格用 |
 
 生成肖像时把性别、年龄、职业和年代写清楚，并和配音音色对上（音高 200 Hz 以上一般是女声）。放好原图后运行 `python3 tools/art_sheets.py`，再 `godot --headless --path game --import`。头像按身份名（`name`）匹配：玩家给某个棋子指认了“宋院长”，棋子上就显示 `name` 为“宋院长”的那个角色的头像。旧表 1 和表 2 前四格属于改写前的角色，切图时会跳过；不要用它们填补新剧本的空位。
 
