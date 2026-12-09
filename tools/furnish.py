@@ -26,7 +26,7 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
 CASES = ROOT / "game" / "cases"
-CATALOG = json.loads((ROOT / "game" / "art" / "props" / "catalog.json").read_text(encoding="utf-8"))
+from pack_assets import catalog_for
 
 RES = 2.0  # 栅格精度（地图像素）
 WALL_GAP = 5.0  # 家具离墙中线的距离（墙宽 8）
@@ -230,7 +230,7 @@ def connected(grid: RoomGrid, seeds: list) -> bool:
     return len(ids) <= 1
 
 
-def furnish_room(case_id: str, room: dict, data: dict, ignore_tracks: bool = False) -> list:
+def furnish_room(case_id: str, room: dict, data: dict, catalog: dict, ignore_tracks: bool = False) -> list:
     floor, outdoor, plan = template_for(room["name"])
     room.setdefault("floor_material", floor)
     if outdoor:
@@ -256,7 +256,8 @@ def furnish_room(case_id: str, room: dict, data: dict, ignore_tracks: bool = Fal
     rng = random.Random(zlib.crc32(f"{case_id}/{room['name']}".encode()))
     placed = []
     for prop_id, hint, count in plan:
-        entry = CATALOG[prop_id]
+        entry = catalog[prop_id]
+        if entry.get("mount") == "wall": continue
         w, h = entry["size"]
         for _ in range(count):
             for x, y in candidates(hint, grid, w, h, rng):
@@ -280,8 +281,42 @@ def furnish_room(case_id: str, room: dict, data: dict, ignore_tracks: bool = Fal
                     prop["flip"] = True
                 placed.append(prop)
                 break
+    # Choose points on actual polygon edges, checking the rotated footprint against reserved cells.
+    wall_items = [key for key,row in catalog.items() if row.get("mount") == "wall"]
+    rng.shuffle(wall_items)
+    walls = list(enumerate(zip(room["polygon"],room["polygon"][1:]+room["polygon"][:1])))
+    rng.shuffle(walls)
+    for prop_id in wall_items[:2]:
+        entry = catalog[prop_id]
+        w,h = entry["size"]
+        for index,(a,b) in walls:
+            edge = np.subtract(b,a)
+            length = np.linalg.norm(edge)
+            if length < w+10: continue
+            along = edge/length
+            normal = np.array([-along[1],along[0]])
+            mid = (np.array(a)+b)/2
+            if not grid.contains(mid+normal*3): normal = -normal
+            for fraction in (.5,.25,.75):
+                x,y = a+fraction*edge+normal*(4+h/2)
+                width,height = abs(along)*w+abs(normal)*h
+                rect = grid.rect(x,y,width,height)
+                # The inner edge of a mounted object may touch the wall margin.
+                if (rect & (grid.used | grid.forbid) & (grid.wall_dist >= WALL_GAP)).any(): continue
+                if entry["block"]:
+                    if (rect & walk).any(): continue
+                    old = grid.block.copy()
+                    grid.block |= grid.rect(x,y,width*FOOTPRINT,height*FOOTPRINT,LISTENER_MARGIN)
+                    if not connected(grid,seeds):
+                        grid.block = old
+                        continue
+                grid.used |= rect
+                placed.append({"type":prop_id,"position":[round(x,1),round(y,1)],"room":room["name"],"wall":index})
+                break
+            else: continue
+            break
     # 地毯先画，压在其它家具下面
-    placed.sort(key=lambda p: not CATALOG[p["type"]]["rug"])
+    placed.sort(key=lambda p: not catalog[p["type"]]["rug"])
     return placed
 
 
@@ -292,9 +327,10 @@ def furnish_case(case_dir: Path, force: bool, dry_run: bool, ignore_tracks: bool
     if m.get("props") and not force:
         print(f"{case_dir.name}: 已有家具，跳过（--force 重摆）")
         return
+    catalog = catalog_for(case_dir)
     props = []
     for room in m["rooms"]:
-        got = furnish_room(data.get("id", case_dir.name), room, data, ignore_tracks)
+        got = furnish_room(data.get("id", case_dir.name), room, data, catalog, ignore_tracks)
         print(f"{case_dir.name} {room['name']}: {room['floor_material']}，{len(got)} 件")
         props += got
     m["props"] = props

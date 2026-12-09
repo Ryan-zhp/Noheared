@@ -51,7 +51,7 @@ SPOT_MIN = 46.0
 DELAY_WARN = 2.5
 FOOTPRINT = 0.82  # 与 Prop.FOOTPRINT 一致
 BODY = 13.0  # 绕开家具时角色圆点的半径
-CATALOG_PATH = os.path.join(ROOT, "game", "art", "props", "catalog.json")
+from pack_assets import catalog_for
 
 Point = tuple[float, float]
 
@@ -140,17 +140,27 @@ class Play:
         self.blockers: dict[str, list[tuple[float, float, float, float]]] = {}
         self._parse(text)
 
-    def set_props(self, props: list[dict]) -> None:
+    def set_props(self, props: list[dict], case_dir: str) -> None:
         """挡路的家具：角色站位不压在上面，房间内的路线绕开它们。"""
-        with open(CATALOG_PATH, encoding="utf-8") as f:
-            catalog = json.load(f)
+        catalog = catalog_for(case_dir)
         self.blockers = {}
         for p in props:
             entry = catalog.get(p["type"])
             if not entry or not entry["block"]:
                 continue
             x, y = p["position"]
-            self.blockers.setdefault(p["room"], []).append((x, y, entry["size"][0] * FOOTPRINT / 2, entry["size"][1] * FOOTPRINT / 2))
+            w, h = entry["size"]
+            if entry.get("mount") == "wall":
+                room = self.rooms[p["room"]]
+                gaps = [abs(y-room.y1), abs(x-room.x2), abs(y-room.y2), abs(x-room.x1)]
+                side = p.get("wall", gaps.index(min(gaps)))
+                inset = 4 + h/2
+                if side == 0: y = room.y1 + inset
+                elif side == 2: y = room.y2 - inset
+                else:
+                    x = room.x2 - inset if side == 1 else room.x1 + inset
+                    w, h = h, w
+            self.blockers.setdefault(p["room"], []).append((x, y, w * FOOTPRINT / 2, h * FOOTPRINT / 2))
         for ch in self.characters.values():
             start = self.free_point(self.rooms[ch.room], ch.pos)
             ch.pos = start
@@ -637,7 +647,7 @@ def build(case_id: str, check: bool) -> None:
     old_rooms = {r["name"]: r for r in old.get("map", {}).get("rooms", [])}
     old_chars = {c["id"]: c for c in old.get("characters", [])}
 
-    play.set_props(old.get("map", {}).get("props", []))
+    play.set_props(old.get("map", {}).get("props", []), case_dir)
     h = play.header
     auto = h["时长"].strip() == "自动"
     duration = math.inf if auto else float(h["时长"])
@@ -690,6 +700,7 @@ def build(case_id: str, check: bool) -> None:
         questions.append(out)
 
     case = {
+        **{key: h.get(label, old.get(key)) for key, label in [("author","作者"),("series","系列"),("version","版本")] if h.get(label, old.get(key))},
         "format": 1,
         "id": case_id,
         "title": h["标题"],
