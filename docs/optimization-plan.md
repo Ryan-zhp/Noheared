@@ -334,6 +334,184 @@ UI 改动需要截图自查：临时写一个 `extends SceneTree` 的脚本，�
 
 ---
 
+## 阶段 8：案件包（程序只是容器）
+
+目标：一个案件 = 一个自包含的「案件包」（文件夹或 zip）。游戏启动时扫描内置包和用户包，运行时从 `case.json` 现场搭出案件和地图。内置案件也改成同样的包、走同一条加载链路。包里可以自带家具、地板 / 墙面 / 外景材质、门和楼梯样式、墙面装饰；档案室改成片盒架，承载任意数量的案件。
+
+### 8.0 已定的决策
+
+| 项目 | 决定 |
+| --- | --- |
+| 包的形式 | 文件夹和 zip 都支持；只含数据，不含脚本 |
+| 用户包位置 | `user://cases/`；设置里加「打开案件目录」按钮（目录不存在时先创建） |
+| 内置案件 | 一并改成包，运行时读 `case.json`；`case.tres` / `map.tscn` 只给编辑器插件用，继续生成和提交，导出版不包含 |
+| 内置素材 | 海报、幕布画面、头像搬进 `game/cases/<id>/art/`；家具、地板、外景等共用素材库留在 `game/art/` |
+| 可替换的地图构成 | 每个房间：地板、墙面材质；每扇门：样式；整张地图：外景、楼梯样式；家具（含墙面装饰）可自带图片和尺寸表 |
+| 存档 | 照旧按案件 ID 存，不做迁移；ID 冲突的包不加载 |
+| 出错 | 有 ERROR 的包不进片盒架，进「退件」层；只有 WARN 的照常加载 |
+| 开发者模式 | 设置里开关：显示完整校验信息和包路径、「重新扫描案件」按钮、有 WARN 的包显示提示标记 |
+| 作者工具 | 本阶段不降门槛；新增打包脚本；`furnish.py`、`compose_case.py` 支持包内家具 |
+| 加载 | 档案室只读 JSON、海报、小图；进入案件时才读音频 |
+| 安全 | 包内路径只能是相对路径，拒绝 `..`、绝对路径、盘符、反斜杠；zip 设大小上限 |
+
+不做：在线下载 / 创意工坊、包内脚本或着色器、包自定义界面主题和灯光、包的多语言。
+
+### 8.1 包的目录格式
+
+```
+<id>/                         # 或 <id>.zip（根目录直接是这些文件，或只有一层 <id>/ 目录）
+  case.json                   # 必需
+  case.play                   # 可选，游戏不读
+  audio/*.ogg
+  art/poster.jpg              # 竖版海报（png 也可，下同）
+  art/screen.jpg              # 开场幕布画面
+  art/portraits/<角色 ID>.jpg
+  props/catalog.json          # 包内家具目录，格式同 game/art/props/catalog.json
+  props/<家具 ID>.png
+  materials/floors/<ID>.jpg
+  materials/walls/<ID>.jpg
+  materials/exterior/<ID>.jpg
+  doors/<样式 ID>_open.png  doors/<样式 ID>_closed.png
+  stairs/<样式 ID>.png
+```
+
+`case.json` 新增字段（都可选，旧案件不写也合法）：
+
+| 字段 | 说明 |
+| --- | --- |
+| `author` | 作者名，片盒卷标和详情卡上显示 |
+| `series` | 系列名，决定放在片盒架哪一层；不写时外部包按 `author` 分层，再没有就进「未归档」层；内置案件统一为「馆藏」 |
+| `version` | 包版本字符串，只显示 |
+| `format` | 已有。游戏只加载 `format` ≤ `CaseJson.FORMAT` 的包，更高的进退件并提示「需要更新游戏」 |
+| `map.rooms[].wall_material` | 墙面材质 ID |
+| `map.doors[].style` | 门样式 ID |
+| `map.stair_style` | 楼梯样式 ID |
+| `map.props[]` 中的墙面装饰 | 见 8.4 |
+
+**素材 ID 的查找顺序**：先在包内对应目录找，找不到再到内置素材库找，都没有就用默认画法并给 WARN「找不到材质 X」。包内家具和内置家具同名时，只在这个包里覆盖内置的。
+
+### 8.2 加载链路
+
+新增一个「包来源」抽象（建议 `core/io/case_source.gd`，`@tool`），对上层提供统一接口：`exists(rel)`、`text(rel)`、`texture(rel)`、`audio(rel)`、`list(rel_dir)`、`describe()`（给开发者模式显示路径）。三种实现：
+
+- **内置包** `res://cases/<id>/`：用 `ResourceLoader.exists` / `load()`。导出后原始的 jpg / ogg 不在包里，只能这样读。
+- **用户文件夹** `user://cases/<id>/`：`FileAccess`、`Image.load_from_file` + `ImageTexture`、`AudioStreamOggVorbis.load_from_file`。
+- **用户 zip** `user://cases/<名字>.zip`：`ZIPReader`；图片用 `Image.load_jpg_from_buffer` / `load_png_from_buffer`，音频用 `AudioStreamOggVorbis.load_from_buffer`。zip 文件本身超过 1 GB 不打开；单个文件读出后超过 64 MB 拒绝。
+
+所有 `rel` 先过同一个路径检查函数，不合规的一律拒绝并记 ERROR。
+
+在来源之上，`CasePack`（建议 `core/io/case_pack.gd`）负责：
+
+1. **扫描**：`CaseLibrary` 改成返回 `CasePack` 列表。先扫 `res://cases/`，再扫 `user://cases/`（文件夹和 `.zip`），按目录名自然排序。
+2. **摘要**（扫描时）：解析 JSON，读出 ID、标题、作者、系列、时长、人数、简介；搭出 `CaseData`（不读音频）和地图，跑 `CaseValidator`。结果分 ok / warn / rejected，并保留全部校验信息。海报和卷标小图在档案室需要时再读，读完缓存。
+3. **完整加载**（进入案件时）：重新搭 `CaseData`，并通过来源读入全部音频；地图用 `CaseJson.build_map` 现场搭一个 `CaseMap` 实例交给 `game.gd`。`game.gd` 不再依赖 `case_data.map_scene`。
+
+具体改动：
+
+- `CaseJson.build_case` / `build_map` 改成接收来源对象，所有 `load(...)` 都经过来源。`import_dir`（编辑器 / 导入工具用）保持现有行为，内部也走内置来源。文件头注释「运行时只读 case.tres 和 map.tscn」改掉。
+- `PropCatalog` 从全局静态目录改成「内置目录 + 包内目录」的合并视图，按包实例化；运行时也会读 `catalog.json`。确认 `game/art/props/catalog.json` 进了导出包，写一个测试或导出检查保证这一点。
+- `CaseValidator`：「N 句台词没有语音」改为检查来源里文件是否存在，不依赖 stream 是否已加载；新增 ERROR「路径不合法」「JSON 解析失败」「format 太新」「案件 ID 与 X 重复」；新增 WARN「找不到材质 / 家具 / 门样式 X」「找不到海报 / 幕布 / 头像」（缺海报只是 WARN）。
+- **ID 冲突**：内置优先；用户包之间先扫到的优先，后面的进退件。存档仍是 `user://saves/<id>.json`。
+- `CaseLibrary.poster` / `screen` / `portrait` / `portrait_for_name` 改成从包取（`art/poster.*`、`art/screen.*`、`art/portraits/<id>.*`），调用方（`case_cabinet.gd`、`game.gd`、`projection_intro.gd`）跟着改。
+- 导出配置（`export_presets.cfg` 两个预设）：`exclude_filter` 去掉 `cases/*/case.json`，加上 `cases/*/case.tres, cases/*/map.tscn`；`case.play` 仍排除。
+
+### 8.3 内置案件迁移
+
+- 素材搬家：`game/art/posters/<id>.jpg` → `game/cases/<id>/art/poster.jpg`，`art/screens/<id>.jpg` → `cases/<id>/art/screen.jpg`，`art/portraits/<id>/` → `cases/<id>/art/portraits/`，`.import` 一起搬，用 `git mv` 保留历史。
+- `tools/art_sheets.py` 的 `POSTERS_OUT`、`SCREENS_OUT`、`PORTRAITS_OUT` 改到新位置；重新切一次，确认产物与搬家后的文件逐字节一致。
+- `case.json` 只在需要时补 `series`（内置不用写，代码里默认「馆藏」）；不改任何台词、走位、问题。
+- 编辑器插件和 `import_cli.gd` 继续生成 `case.tres` / `map.tscn`；它们引用的海报、头像路径如有变化一起更新。插件的家具面板列出「内置 + 当前案件包内」的家具。
+- 连续导入两次仍须零差异。
+
+### 8.4 地图可替换构成和墙面装饰
+
+不写新字段时，画面必须与现在一致（按 8.11 第 3 条的截图对比验收）。
+
+- **地板**：已有 `floor_material`，查找顺序改成先包内、后内置。
+- **墙面**：`Room.wall_material` 有值时，墙线（`WALL_WIDTH` 那一圈）用该材质平铺绘制，墙影 `WALL_SHADE` 保留；同一面墙两侧房间材质不同时，各画各的半边。没有值时保持现在的纯色。灯光着色（`lit.gdshader`）同样作用于墙面材质。
+- **门**：`Door.style` 有值时，在门洞位置按门的方向绘制 `<style>_open` / `_closed` 贴图，大小随门宽缩放；门洞、通行判定、声学不变。没有值时保持现在的画法。
+- **楼梯**：`map.stair_style` 有值时用贴图画楼梯口，否则照旧。
+- **外景**：`map.backdrop` 按包内 → 内置查找。
+- **墙面装饰**：家具目录条目新增 `"mount": "wall"`，用于挂画、壁灯、窗、挂钟、壁炉、靠墙书架等：
+  - 放置时吸附到所在房间最近的墙（`Room.closest_wall_point` / `closest_wall_direction`），贴图朝向房间内侧旋转，压在墙线内沿上。
+  - 默认 `block: false`；壁炉、靠墙书架可写 `block: true`，此时阻挡范围只算在房间内的部分。
+  - 不能挂在门洞上：与门的距离小于门宽的一半时给 WARN「墙饰挡住门 X」。
+  - `case.json` 里仍写在 `map.props`，可选 `wall` 字段指定吸附到第几面墙；不写就按位置取最近的墙。编辑器里拖动时实时吸附。
+- **`.play` 剧本语法**：`房间 … 墙=材质`；`门 A B … 样式=ID`；`## 地图` 下新增一行 `楼梯样式 ID`。`compose_case.py` 把它们写进 `case.json`。
+
+内置素材库这次不新增墙面装饰、门样式等美术，由验收方之后补做。代码和测试先用测试夹具里的小 PNG 验证，内置目录里没有墙饰时 `furnish.py` 跳过墙饰这一步。
+
+### 8.5 作者工具
+
+- `tools/furnish.py`、`tools/compose_case.py`：读取包内 `props/catalog.json`，与内置目录合并；包内同名条目覆盖内置的。`furnish.py` 支持 `mount: wall` 的条目：每个房间最多挂 2 件，避开门洞和楼梯口，不阻挡的墙饰不参与轨迹避让。
+- 新增 `tools/pack_case.py`（stdlib）：
+  - `python3 tools/pack_case.py game/cases/case8 [--out dist/]`：检查 8.1 的目录格式和路径规则、`case.json` 引用的文件都存在、跑 `pacing.py`，然后打成 `<id>.zip`；不打包 `case.play`（`--with-source` 时才打包），排除 `tools/voice_prompts/`。
+  - 有错误时退出码为 1，不写 zip。
+- `dist/` 加进 `.gitignore`。
+
+### 8.6 档案室：片盒架
+
+参考概念图（风格参考，文字是占位）：主体 [片盒架](images/stage8-cabinet-reels.jpg)，顶部筛选栏和右侧详情卡借用 [卡片目录柜](images/stage8-cabinet-catalog.jpg)。替换现有的抽屉和卷宗叠放；「取出档案」之后的卷宗页（海报、简介、人物、开始调查）保持不变。界面仍在代码里搭建，片盒和架子先用代码绘制（深色金属、黄铜铆钉、纸卷标），不依赖新美术；之后有美术再替换。
+
+1600×900 下的布局：
+
+- **背景**：沿用档案室现在的书桌背景，压暗。
+- **顶栏**（左到右）：「档案室」标题；筛选纸签「全部 / 未结 / 已结」；排序「编号 / 时长 / 人数」；搜索框（匹配标题、作者、系列）；开发者模式下多一个「重新扫描」按钮；有退件时显示「退件 N」小标签，点它跳到退件层。
+- **片盒架**（左侧约 1000 px）：
+  - 每一层是一个系列，层前有黄铜铭牌：系列名、作者（内置不写）、已结案 x / 共 y。内置「馆藏」在最上面，外部系列按名称排序，「未归档」在后，「退件」永远在最底下。
+  - 每个案件是一个立着的片盒：卷标上有海报小图（缺海报时用 `cover` 照片或纯纸）、档案编号、竖排短标题、时长；已结案盖小章并标评级，没打开过的贴「新到」（以有没有存档为准）；退件盒贴红色封条；开发者模式下有 WARN 的盒子角上有黄色小标。
+  - 一层放不下时，该层可左右滚动（层两端箭头，或悬停时用滚轮）；层数多时整个架子上下滚动。
+  - 选中的片盒向前抽出一截并有暖光描边；方向键切换，回车打开。回到档案室时停在上次选中的片盒。
+  - 筛选和搜索后没有案件的层直接收起。
+- **详情卡**（右侧约 480 px）：海报、标题、档案编号；外部包另有作者、版本和「外来卷宗」小章；时长、人数、结案状态和评级；简介前几行；主按钮「取出档案」进入现有的卷宗页。退件盒的详情卡显示第一条原因，开发者模式下显示全部校验信息和包路径；退件不能取出。
+
+架上有 100 个案件时，滚动和筛选仍须流畅（不要一次读完所有海报：小图按需加载、缓存）。
+
+### 8.7 设置和开发者模式
+
+- 设置新增「案件目录」一行：「打开」按钮（`OS.shell_open(ProjectSettings.globalize_path("user://cases"))`）。
+- 设置新增「开发者模式」开关，存进 `settings.cfg`（`AppSettings`，带默认值和测试）。开启后档案室显示 8.0 里的三项开发者信息。
+- 新界面文字全部进 `i18n/strings.csv`（中英两列都填）。
+
+### 8.8 测试
+
+- **一致性**：对每个内置案件，运行时从 `case.json` 搭出的 `CaseData` 和地图，与导入生成的 `case.tres` / `map.tscn` 比较：角色、关键帧、台词时间和文本、音效、问题、房间多边形、门、楼梯、家具（类型、位置、尺寸、阻挡）完全一致。
+- **跳转一致性**：`test_seek_consistency.gd` 改成跑运行时搭出的案件，依然通过。
+- **来源**：在 `user://` 临时目录生成夹具包（文件夹和 zip 各一个；音频从仓库里拷一个小 ogg 原文件，图片用代码生成的小 PNG），验证能列出、能读出纹理和音频、能完整进入案件。
+- **安全和出错**：`..`、绝对路径、反斜杠被拒；JSON 坏掉、`format` 太新、ID 与内置重复的包进退件且不崩溃；缺海报只是 WARN。
+- **地图构成**：有和没有 `wall_material` / `style` / `stair_style` 时节点属性正确；墙饰吸附到最近墙且朝内；挡门给 WARN；阻挡型墙饰阻挡监听者。
+- **档案室**：分层、排序、筛选、搜索、退件层的逻辑单测（不依赖截图）。
+- **作者工具**：`pack_case.py` 对一个内置案件打包成功，对坏包退出码为 1；`furnish.py` 读包内目录（可用 Python 的小测试或 `--dry-run` 输出比对）。
+
+### 8.9 文档
+
+- `docs/case-authoring.md`：新增「案件包」一节（8.1 的目录、字段、查找顺序、墙饰、`.play` 新语法、`pack_case.py`、退件原因表）；第 0 节流程总览改成以 `case.play` 为主，并补上美术和打包两步；1.1 节的海报 / 头像 / 幕布路径改成包内路径。
+- `docs/packaging.md`：导出过滤的变化、导出后 `user://cases/` 的位置和用法。
+- `docs/setup.md`：设置里的「案件目录」和「开发者模式」。
+- `README.md`：一句话说明可以放入案件包，链接到 case-authoring。
+- `AGENTS.md`：Case data 和 Architecture rules 里「运行时只读 case.tres」「PropCatalog 只在导入时读」「头像 / 海报路径」几条改成新事实；新增案件包和 `CaseSource` 的规则（所有案件资源都必须经过来源读取）。
+
+### 8.10 提交顺序
+
+每一步都要单独通过 0.2 的全部检查：
+
+1. `feat(core): load cases as packs from res:// and user://`：8.2、8.3（含素材搬家、导出过滤）、一致性测试。
+2. `feat(map): per-room walls, door and stair styles, wall-mounted props`：8.4。
+3. `feat(tools): pack_case.py and pack-local furniture in furnish/compose`：8.5。
+4. `feat(ui): reel-shelf archive with filters and developer mode`：8.6、8.7。
+5. `docs: case packs`：8.9（各步相关文档也可以随代码一起改，这一步收尾）。
+
+### 8.11 验收
+
+1. 0.2 的全部检查通过；10 个内置案件连续导入两次零差异；8.8 的测试全部存在并通过。
+2. 导出 Linux 版（`docs/packaging.md` 的命令），在导出版的 `user://cases/` 里放一个文件夹包、一个 zip 包、一个坏包，启动后：两个好包能进片盒架并能从头玩到提交答案；坏包在退件层且原因正确；内置 10 个案件照常可玩。
+3. 1600×900 截图：片盒架（内置 + 两个外部系列 + 退件层）、开发者模式下的片盒架、外部包的详情卡、筛选「已结」后的片盒架、一个用了自定义墙面 / 门 / 墙饰的夹具地图、内置案件 case0、case3、case6、case8、case9 的游戏画面：与改前的基准截图对比，单通道差值大于 8 的像素不超过全屏的 0.1%，且只允许出现在监听者脚下的实时波纹处。基准截图和截图脚本在 `game/reports/stage8-baseline/`（不提交）：`godot --path game -s res://reports/stage8-baseline/shots.gd -- <输出目录>`，脚本会关闭开场动画和胶片颗粒。同一份代码连续截两次，差异也就在 0.06% 左右。脚本现在用 `main.start_case("res://cases/<id>/case.tres")` 进入案件；如果 `start_case` 改成接收 `CasePack`，同步改这个脚本，只改进入案件的方式，其他不动。
+4. 编辑器插件打开内置案件的 `case.tres` 和 `map.tscn` 无报错，家具面板能看到包内家具；导出回 JSON 后无差异。
+
+完成后在本节标题后标「已完成」和各提交号。
+
+---
+
 ## 建议的执行顺序
 
 1. 阶段 0.4 的已有修复 → 阶段 1 改名（开源前先做）
@@ -342,5 +520,6 @@ UI 改动需要截图自查：临时写一个 `extends SceneTree` 的脚本，�
 4. 阶段 5 引导、设置、外围界面
 5. 阶段 6 美术
 6. 阶段 7 统一调色
+7. 阶段 8 案件包（按 8.10 分五次提交）
 
 阶段 2、3、5 只涉及代码，可以分给不同的执行者并行；阶段 4 依赖阶段 3 的数据字段。每个阶段完成后在 `docs/optimization-plan.md` 对应条目后面标上「已完成」和提交号。
