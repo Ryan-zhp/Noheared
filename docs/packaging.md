@@ -30,7 +30,7 @@ godot --headless --path game --script res://addons/case_editor/import_cli.gd   #
 cd game && godot --headless -s -d res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ignoreHeadlessMode -a res://tests
 ```
 
-确认没有 `ERROR` 校验提示、测试全部通过。游戏运行时只读 `case.tres` / `map.tscn`，忘了重新导入就会打包进旧数据。
+确认没有 `ERROR` 校验提示、测试全部通过。游戏从包内 JSON 构建案件；编辑器产物用于校验等价性，连续导入两次应逐字节相同。
 
 ## 3. 导出
 
@@ -57,16 +57,16 @@ godot --headless --export-release Windows      # → export/windows/earwitness.e
 
 ## 4. 打包了什么
 
-预设的 `export_filter="all_resources"` 打包全部资源，再按 `exclude_filter` 排除：
+预设的 `export_filter="all_resources"` 打包全部资源，`include_filter="*.json"` 额外保留原始 `case.json`、共用及包内的家具目录；再按 `exclude_filter` 排除：
 
 | 排除 | 原因 |
 | --- | --- |
 | `tests/*`、`reports/*` | 测试和测试报告 |
 | `addons/gdUnit4/*` | 测试框架 |
 | `addons/case_editor/*` | 编辑器插件（导入 CLI、时间轴、家具面板） |
-| `cases/*/case.json`、`cases/*/case.play` | 源数据，运行时用的是导入生成的 `case.tres` |
+| `cases/*/case.tres`、`cases/*/map.tscn`、`cases/*/case.play` | 编辑器产物与编译前的剧本，不是运行时输入 |
 
-`embed_pck=true` 把资源包嵌进可执行文件，所以每个平台只有一个文件。语音是 OGG，按原样打包，整包大小主要由 `cases/*/audio` 决定；`art/`（海报、头像、家具、地板）也随包。美术原图 `tools/art_sources/` 在 `game/` 外面，不会打包。
+`embed_pck=true` 把资源包嵌进可执行文件，所以每个平台只有一个文件。语音是 OGG，按原样打包，整包大小主要由 `cases/*/audio` 决定；`cases/*/art/`（海报、幕布、头像）和共用 `art/`（家具、地板）也随包。美术原图 `tools/art_sources/` 在 `game/` 外面，不会打包。
 
 新增运行时不需要的文件（比如资料、草图）时，放到 `game/` 外面，或加进 `exclude_filter`。
 
@@ -94,3 +94,7 @@ Linux 用户解压后可能需要 `chmod +x earwitness.x86_64`。`game/export/` 
 - **版本号**：标题页直接显示 `project.godot` 的 `config/version`（当前 `1.0.0`），发版时改这一处。若还需写入 Windows 文件属性，在 Windows 预设中配置 `application/file_version`、`application/product_version`。
 - **图标**：`project.godot` 设 `config/icon="res://icon.png"`（窗口和 Linux 图标）。Windows exe 图标需要设 `application/icon` 并打开 `application/modify_resources`，这需要 rcedit：在 Linux 上导出时还要装 Wine，并在 编辑器设置 → 导出 → Windows 里填 rcedit 路径。
 - **新平台（如 macOS）**：编辑器 → 项目 → 导出 → 添加预设，排除过滤器照抄上面那一行，保存后会写进 `export_presets.cfg`；再把预设名加进 `ci.yml` 的 `matrix.preset`，并在第 3 节补上命令。macOS 版要在苹果设备上签名公证，否则用户需要手动放行。
+
+## 外部案件与发行版
+
+不必重新导出游戏：把文件夹包或 zip 放入 `user://cases/`，下次启动或手动重新扫描即可。Linux 默认 `~/.local/share/godot/app_userdata/耳证/cases/`（遵循 `XDG_DATA_HOME`），Windows 默认 `%APPDATA%\Godot\app_userdata\耳证\cases\`；可从设置直接打开。替换同 ID 包会沿用该 ID 的存档；不要用新故事覆盖已有 ID。导出验收要同时放入文件夹包、zip 包和坏包，验证两种来源能进调查、提交答案，坏包只进退件层。

@@ -17,9 +17,9 @@
   game/art/floors/<id>.jpg   地板材质
   game/art/exterior/<id>.jpg 建筑外的地面（sheet_exterior.jpg，名字见 EXTERIORS）
   game/art/title/            desk.jpg、folder.png、photo_<名字>.png
-  game/art/portraits/<案件>/<角色 ID>.jpg  标记身份后人物徽章里的头像
-  game/art/posters/<案件>.jpg 档案柜里的案件海报
-  game/art/screens/<案件>.jpg 开场幕布画面，居中裁成幕布比例 SCREEN_SIZE
+  game/cases/<案件>/art/portraits/<角色 ID>.jpg  标记身份后人物徽章里的头像
+  game/cases/<案件>/art/poster.jpg 档案柜里的案件海报
+  game/cases/<案件>/art/screen.jpg 开场幕布画面，居中裁成幕布比例 SCREEN_SIZE
 
 需要 Pillow + numpy + scipy（系统 Python 即可）。
 """

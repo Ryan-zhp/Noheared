@@ -5,18 +5,13 @@
 ## 0. 流程总览
 
 ```
-写 case.json（地图 / 角色走位 / 台词 / 问题）
-  → 生成配音        tools/tts_lines.py
-  → 修正走位时间    tools/fix_speech_timing.py
-  → 铺地板摆家具    tools/furnish.py
-  → 导入 + 校验      import_cli.gd
-  → 编辑器里微调、试玩
-  → 提交
+写 case.play → compose_case.py 编译初稿 → tts_lines.py 配音
+  → 配音结束后重新编译（用真实音频时长）→ furnish.py 摆放家具 → 重新编译绕行路线
+  → 准备包内美术（art_sheets.py 或直接提供图片）→ import_cli 校验和编辑器预览
+  → 试玩、检查台词节奏 → pack_case.py 打包分发
 ```
 
-源数据只有 `game/cases/<id>/case.json` 和 `audio/` 下的音频；`case.tres`、`map.tscn` 都是导入生成的，不要手改。
-
-手写关键帧很累。更省事的做法是写一个剧本文件 `case.play`，用 `tools/compose_case.py` 自动生成走位和台词时间，见[第 12 节](#12-用剧本文件编写)（case0、case1、case2、case3、case8、case9 就是这样写的）。
+[第 12 节](#12-用剧本文件编写)介绍剧本格式。手写 `case.json` 的案件可跳过剧本编译。不要在配音进行时编译；不要手改 `case.tres` / `map.tscn`，它们是编辑器产物而非运行时输入。
 
 ## 1. 新建案件
 
@@ -53,7 +48,7 @@ mkdir -p game/cases/case8/audio
 
 | 字段 | 说明 |
 | --- | --- |
-| `id` | 与目录名一致，存档按它区分 |
+| `id` | 全库唯一；建议与目录名一致，存档按它区分 |
 | `duration` | 录音总长（秒） |
 | `truth` | 问题和身份全对后展示的真相全文。为空给 WARN，不阻止导入。 |
 | `truth_beats` | 可选的复盘节点数组；每条 `t` 是从录音开始算起的秒数（含 0 和案件时长，超界为 ERROR），`text` 说明此时该听什么。复盘按时间排序；点节点关闭面板并定位录音，不移动监听者。省略时仍可查看真相全文。 |
@@ -69,9 +64,9 @@ mkdir -p game/cases/case8/audio
 
 | 文件 | 来源 | 要求 |
 | --- | --- | --- |
-| `game/art/posters/<id>.jpg` | `tools/art_sources/poster_<id>.jpg` | 竖版电影海报风插画，不要文字；脚本居中裁成 3:4、缩到 600×800 |
-| `game/art/portraits/<id>/<角色 ID>.jpg` | `tools/art_sources/portraits_<n>.jpg` | 洋红底 3×3 肖像表，每格一人：米色细边框、深色背景、头肩像、脸居中，不要文字。在 `tools/art_sheets.py` 的 `PORTRAITS` 里按格子顺序写上 `"<案件>/<角色 ID>"` |
-| `game/art/screens/<id>.jpg` | `tools/art_sources/screen_<id>.jpg` | 开场动画幕布上放映的横版画面：参照该案海报的场景和配色，16:9、铺满画面、不要边框和文字；脚本居中裁成幕布比例 784×504。底部由游戏压暗并叠上案名；缺图时幕布上显示竖版海报 |
+| `game/cases/<id>/art/poster.jpg` | `tools/art_sources/poster_<id>.jpg` | 竖版电影海报风插画，不要文字；脚本居中裁成 3:4、缩到 600×800 |
+| `game/cases/<id>/art/portraits/<角色 ID>.jpg` | `tools/art_sources/portraits_<n>.jpg` | 洋红底 3×3 肖像表，每格一人：米色细边框、深色背景、头肩像、脸居中，不要文字。在 `tools/art_sheets.py` 的 `PORTRAITS` 里按格子顺序写上 `"<案件>/<角色 ID>"` |
+| `game/cases/<id>/art/screen.jpg` | `tools/art_sources/screen_<id>.jpg` | 开场动画幕布上放映的横版画面：参照该案海报的场景和配色，16:9、铺满画面、不要边框和文字；脚本居中裁成幕布比例 784×504。底部由游戏压暗并叠上案名；缺图时幕布上显示竖版海报 |
 | `game/art/title/intro.ogv` | `tools/art_sources/intro_projection.mp4`（首帧 `intro_key.jpg`） | 进入案件前的放映厅开场，所有案件共用，固定机位、背影视角。用 ffmpeg 压暗后转 Theora：`curves=all='0/0 0.2/0.1 0.45/0.28 0.7/0.52 0.9/0.8 1/0.92',eq=saturation=0.88,vignette=angle=PI/7`，音轨 `volume=10dB`。幕布画面、案名和两次闪光由 `ui/intro/projection_intro.gd` 叠在幕布上（`SCREEN` 是最后一帧里幕布的位置），换视频后要重量 |
 
 生成肖像时把性别、年龄、职业和年代写清楚，并和配音音色对上（音高 200 Hz 以上一般是女声）。放好原图后运行 `python3 tools/art_sheets.py`，再 `godot --headless --path game --import`。头像按身份名（`name`）匹配：玩家给某个棋子指认了“宋院长”，棋子上就显示 `name` 为“宋院长”的那个角色的头像。旧表 1 和表 2 前四格属于改写前的角色，切图时会跳过；不要用它们填补新剧本的空位。
@@ -474,3 +469,55 @@ godot --headless --path game --script res://addons/case_editor/import_cli.gd -- 
 - 不要在 `tts_lines.py` 运行时编译（两边都会写 `case.json`）。
 - 改了剧本里的台词文本，那一句会变成“没有语音”，再跑一次 `tts_lines.py` 只会补这一句。
 - 编辑器里改过的走位，下次编译会被剧本覆盖；用剧本写的案件就一直改剧本。
+
+## 13. 案件包
+
+内置、用户文件夹、zip 使用同一份数据。包不含可执行代码，不支持自带脚本、Godot 场景、着色器或主题。zip 可以把下列文件直接放在根，或全部放在同一层目录下：
+
+```text
+case.json                       # 必需
+case.play                       # 可选，仅作者使用
+audio/*.ogg
+art/poster.jpg                  # 海报、幕布和肖像也接受 png
+art/screen.jpg
+art/portraits/<角色 ID>.jpg
+props/catalog.json              # 家具尺寸表
+props/<家具 ID>.png
+materials/floors/<ID>.jpg
+materials/walls/<ID>.jpg
+materials/exterior/<ID>.jpg
+doors/<ID>_open.png
+doors/<ID>_closed.png
+stairs/<ID>.png
+```
+
+`author`、`series`、`version` 都是可选字符串（剧本头对应「作者」「系列」「版本」）。内置统一放在「馆藏」，外部案件按系列、作者、未归档依次回退。`format` 是数字格式版本，当前为 1，不是给玩家看的版本字符串。`id` 是文件名安全的单一名称，保存后不要改。音频路径从包根开始，不允许绝对路径、盘符、反斜杠或 `..`；文件夹内不要用符号链接。只支持普通 ZIP32：压缩包 ≤1 GiB，每个解压条目 ≤64 MiB。
+
+### 替换地图素材
+
+`map.backdrop`、`rooms[].floor_material`、`rooms[].wall_material`、`doors[].style`、`map.stair_style` 都是素材 ID，不填扩展名。先查包内目录，再查游戏共用库，没有就退回默认画法并提示 WARN。门需要开、关两张图；只替换外观，不改变声学或门洞宽度。剧本示例（房间坐标和门两侧须实际相邻）：
+
+```text
+## 地图
+楼层 一层
+房间 放映室 0 0,0 300,300 地板=wood 墙=brick
+房间 前厅 0 300,0 600,300
+门 放映室 前厅 样式=oak
+楼梯样式 iron
+```
+
+包内 `props/catalog.json` 与共用家具表按 ID 合并，同名条目只覆盖当前包。例：`{"clock":{"size":[32,20],"mount":"wall"}}` 对应 `props/clock.png`。`map.props` 放置项仍使用 `type`、`room`、`position`；可选 `wall: 0` 指向多边形第一条边（从顶点 0 到 1），省略则吸附最近的边，贴图朝室内。墙饰默认不阻挡；壁炉等可设 `block: true`。编辑器拖动也会吸附；自动摆放每房最多两件并避开门梯。不想改变内置外观时，无须加任何新样式。
+
+### 打包与退件排查
+
+在仓库根目录运行 `python3 tools/pack_case.py game/cases/case8 --out dist/`。工具按引用收集运行时文件、检查路径和节奏，成功后写 `dist/case8.zip`。加 `--with-source` 才收录剧本，不收录提示音、导入缓存或编辑器场景。失败退出码为 1，不替换已有 zip。作者可先在设置里打开「开发者模式」，放入测试目录后重新扫描。
+
+| 档案室提示 | 处理办法 |
+| --- | --- |
+| ERROR：JSON 缺失、解析失败或字段格式不正确 | 检查 zip 层级、JSON 语法和字段类型；不要把整个工程套进包。 |
+| ERROR：format 太新 | 更新游戏；不要仅为消除提示而调低格式版本。 |
+| ERROR：路径不合法、zip 损坏或超限 | 用包内相对路径、常规 zip 重新打包，缩小过大的文件。 |
+| ERROR：ID 重复 | 内置优先；用户包按名称自然顺序扫描。移走旧副本或给不同故事使用不同 ID。 |
+| ERROR：拓扑、轨迹、题目或时长不合法 | 查第 7 节的校验提示；修好后重新扫描。 |
+| WARN：缺海报、幕布、头像、材质或家具 | 仍能玩；核对包内路径、大小写和资源 ID。 |
+| WARN：墙饰挡住门 | 移动墙饰、指定其他墙边，或缩小尺寸。 |
