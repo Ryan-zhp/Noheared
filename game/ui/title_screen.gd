@@ -3,7 +3,7 @@ extends Control
 ## 主界面：夜晚的书桌，左侧只有标题和菜单。
 
 signal start_requested
-signal resume_requested(pack: CasePack)
+signal resume_requested
 
 const DESK := preload("res://art/title/desk.jpg")
 const CREAM := Color(0.95, 0.89, 0.76)
@@ -78,14 +78,8 @@ func _build_menu() -> void:
 	var gap := Control.new()
 	gap.custom_minimum_size.y = 48
 	col.add_child(gap)
-	var ids := PackedStringArray()
-	for pack in CaseLibrary.list_packs():
-		if not pack.rejected():
-			ids.append(pack.summary.id)
-	var latest := SaveGame.latest_case_id(ids)
-	if not latest.is_empty():
-		var resume := menu_item(tr("MENU_RESUME"), func() -> void: resume_requested.emit(CaseLibrary.by_id(latest)))
-		col.add_child(resume)
+	if SaveGame.has_local_save():
+		col.add_child(menu_item(tr("MENU_RESUME"), resume_requested.emit))
 	col.add_child(menu_item(tr("MENU_START"), start_requested.emit))
 	col.add_child(menu_item(tr("MENU_SETTINGS"), _show_settings))
 	col.add_child(menu_item(tr("MENU_QUIT"), func() -> void: get_tree().quit()))

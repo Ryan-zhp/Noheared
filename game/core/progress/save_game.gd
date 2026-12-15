@@ -119,6 +119,14 @@ static func _write_migration_marker(path: String) -> void:
 	file.close()
 
 
+## 冷启动只读本地存档，等玩家点继续后再确认外部案件是否仍然可用。
+static func has_local_save(dir: String = DIR) -> bool:
+	var ids := PackedStringArray()
+	for file in _json_files(dir):
+		ids.append(file.get_basename())
+	return not latest_case_id(ids, dir).is_empty()
+
+
 ## 只检查可进入案件的存档；跳过损坏文件，时间相同时保持档案顺序。
 static func latest_case_id(ids: PackedStringArray, dir: String = DIR) -> String:
 	var latest := ""

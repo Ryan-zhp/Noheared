@@ -32,6 +32,7 @@ const STAMP := ArchivePaper.OXBLOOD
 const CREAM := ArchivePaper.CARD
 const ENGRAVING := Color("1c1209")
 static var _last_path := ""
+var resume_latest := false
 var _stage := Control.new()
 var _packs: Array[CasePack]
 var _saves := {}
@@ -57,6 +58,7 @@ var _page_down: Button
 var _dossier: Control
 var _reject_button: Button
 var _folder_button: Button
+var _progress: CaseScanProgress
 
 
 func _ready() -> void:
@@ -80,7 +82,7 @@ func _ready() -> void:
 	_desk.size = STAGE
 	_desk.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(_desk)
-	_scan(not AppSettings.current.case_directory().is_empty())
+	_scan(not CaseLibrary.ready_for_shelf())
 	resized.connect(_fit)
 	_fit()
 
@@ -132,8 +134,10 @@ func _build_top() -> void:
 	_reject_button = _chip("", _jump_reject)
 	top.add_child(_reject_button)
 	var back := _chip(tr("BACK_MENU"), back_requested.emit)
-	back.position = Vector2(1480, 22)
-	_stage.add_child(back)
+	top.add_child(back)
+	top.minimum_size_changed.connect(
+		func() -> void: top.scale = Vector2.ONE * minf(1., 1520. / maxf(1., top.get_combined_minimum_size().x))
+	)
 
 
 func _build_shelf() -> void:
@@ -247,11 +251,28 @@ func _fit() -> void:
 	_stage.position = (size - STAGE * s) * 0.5
 
 
-func _scan(refresh: bool) -> void:
-	_packs = CaseLibrary.list_packs(refresh)
+func _scan(refresh: bool, selected: Variant = null) -> void:
+	if _progress:
+		return
+	if refresh:
+		_progress = CaseScanProgress.new()
+		add_child(_progress)
+		await _progress.start()
+		if selected != null:
+			if selected and not CaseLibrary.readable(selected):
+				_finish_progress()
+				_directory_status(true)
+				return
+			_use_directory(selected)
+		_packs = await _progress.scan()
+		CaseLibrary.publish(_packs)
+		if OS.has_feature("android"):
+			ShelfCache.save(_packs, AppSettings.current.case_directory())
+	else:
+		_packs = CaseLibrary.list_packs()
 	var folder := AppSettings.current.case_directory()
 	_folder_button.text = tr("REEL_CHOOSE_DIR") if not folder else tr("REEL_DIRECTORY")
-	_folder_button.tooltip_text = _folder_label(folder)
+	_folder_button.tooltip_text = CaseLibrary.folder_label(folder)
 	_tag_button(_folder_button, not folder.is_empty())
 	_saves.clear()
 	for pack in _packs:
@@ -261,6 +282,24 @@ func _scan(refresh: bool) -> void:
 	_reject_button.visible = count > 0
 	_reject_button.text = tr("REEL_RETURNS") % count
 	_rebuild()
+	if refresh:
+		_finish_progress()
+		if selected:
+			_directory_status()
+	if resume_latest:
+		resume_latest = false
+		var ids := PackedStringArray()
+		for pack in _saves:
+			ids.append(pack.summary.id)
+		var latest := SaveGame.latest_case_id(ids)
+		if latest:
+			case_chosen.emit.call_deferred(CaseLibrary.by_id(latest))
+
+
+func _finish_progress() -> void:
+	_progress.hide()
+	_progress.queue_free()
+	_progress = null
 
 
 func _set_filter(i: int) -> void:
@@ -866,7 +905,7 @@ func _pick_zip() -> void:
 			picker.queue_free()
 			var error := CaseZipImport.install(path)
 			if error.is_empty():
-				_scan(true)
+				await _scan(true)
 			var notice := AcceptDialog.new()
 			notice.dialog_text = tr("REEL_IMPORTED") if error.is_empty() else error
 			add_child(notice)
@@ -875,12 +914,6 @@ func _pick_zip() -> void:
 			notice.popup_centered()
 	)
 	picker.popup_centered_ratio()
-
-
-func _folder_label(path: String) -> String:
-	if path.begins_with("content://"):
-		return path.get_file().uri_decode()
-	return path
 
 
 func _manage_directory() -> void:
@@ -907,9 +940,10 @@ func _pick_directory() -> void:
 
 
 func _set_directory(path: String) -> void:
-	if path and not CaseLibrary.readable(path):
-		_directory_status(true)
-		return
+	await _scan(true, path)
+
+
+func _use_directory(path: String) -> void:
 	var old := AppSettings.current.case_directory()
 	AndroidCaseTree.permission(path, true)
 	if path != old:
@@ -917,9 +951,6 @@ func _set_directory(path: String) -> void:
 		AndroidCaseTree.permission(old, false)
 	_search.clear()
 	_filter = 0
-	_scan(true)
-	if path:
-		_directory_status()
 
 
 func _directory_status(failed := false) -> void:
@@ -941,7 +972,7 @@ func _directory_status(failed := false) -> void:
 	var message := tr("REEL_DIR_SUMMARY") % [good, bad] if good + bad else tr("REEL_DIR_EMPTY")
 	if failed or not CaseLibrary.readable(path):
 		message = tr("REEL_DIR_MISSING")
-	status.text = message + "\n" + _folder_label(path) + "\n\n" + tr("REEL_DIR_HINT")
+	status.text = message + "\n" + CaseLibrary.folder_label(path) + "\n\n" + tr("REEL_DIR_HINT")
 	body.add_child(status)
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 12)

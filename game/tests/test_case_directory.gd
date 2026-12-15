@@ -58,10 +58,27 @@ func test_rescan_filters_conflicts_and_missing_directory() -> void:
 	AppSettings.current.put("case_directory", _folder)
 	var shelf: CaseCabinet = auto_free(CaseCabinet.new())
 	add_child(shelf)
+	var progress := shelf._progress
+	assert_object(progress).is_not_null()
+	assert_bool(progress.bar.indeterminate).is_true()
+	var steps: Array[int] = []
+	var names: Array[String] = []
+	for frame in count + 10:
+		await get_tree().process_frame
+		if not shelf._progress:
+			break
+		if not progress.bar.indeterminate:
+			steps.append(int(progress.bar.value))
+			names.append(progress.filename.text)
+			assert_int(int(progress.bar.max_value)).is_equal(count + 2)
+			assert_object(CaseLibrary.by_id(&"scan_archive")).is_null()
+	assert_object(shelf._progress).is_null()
+	assert_array(steps).is_equal(range(count + 3))
+	assert_array(names).contains(["other.ZIP", "sample"])
 	assert_int(shelf._packs.size()).is_equal(count + 2)
 	DirAccess.copy_absolute(_folder.path_join("other.ZIP"), _folder.path_join("duplicate.zip"))
 	FileAccess.open(_folder.path_join("bad.zip"), FileAccess.WRITE).close()
-	shelf._scan(true)
+	await shelf._scan(true)
 	assert_int(shelf._packs.size()).is_equal(count + 4)
 	assert_bool(shelf._packs[-4].rejected()).is_true()
 	assert_str(shelf._packs[-2].issues[-1]).contains("重复")
@@ -77,3 +94,36 @@ func test_same_physical_directory_is_not_counted_twice() -> void:
 	var twice := CaseLibrary.scan(_folder, path)
 	assert_int(twice.size()).is_equal(once.size())
 	assert_int(CaseLibrary.scan(_folder, _folder).size()).is_equal(once.size())
+
+
+func test_cabinet_reuses_empty_and_populated_catalog_until_explicit_refresh() -> void:
+	AppSettings.current.put("case_directory", _folder)
+	CaseLibrary.publish([])
+	assert_bool(CaseLibrary.ready_for_shelf()).is_true()
+	assert_int(CaseLibrary.list_packs().size()).is_equal(0)
+	var initial := CaseLibrary.list_packs(true)
+	var selected := CaseLibrary.by_id(&"scan_folder")
+	var cabinet: CaseCabinet = auto_free(CaseCabinet.new())
+	add_child(cabinet)
+	assert_object(cabinet._progress).is_null()
+	assert_bool(cabinet._packs == initial).is_true()
+	assert_bool(CaseLibrary.by_id(&"scan_folder") == selected).is_true()
+	AppSettings.current.put("case_directory", _folder.path_join("sample"))
+	assert_bool(CaseLibrary.ready_for_shelf()).is_false()
+
+
+func test_cold_shelf_index_does_not_need_original_until_opening() -> void:
+	var index := _root.path_join("shelf.dat")
+	var pack := CasePack.new(CaseSource.new(_folder.path_join("other.ZIP")))
+	ShelfCache.save([pack], _folder, index)
+	DirAccess.remove_absolute(pack.source.root)
+	var restored: Array[CasePack] = ShelfCache.restore(_folder, index)
+	assert_int(restored.size()).is_equal(1)
+	assert_str(restored[0].summary.title).is_equal(pack.summary.title)
+	assert_array(restored[0].summary.character_names()).is_equal(pack.summary.character_names())
+	assert_array(restored[0].summary.voice_lines).is_empty()
+	assert_bool(CasePack.new(restored[0].reopen()).rejected()).is_true()
+	assert_bool(ShelfCache.restore("", index) == null).is_true()
+	FileAccess.open(index, FileAccess.WRITE).close()
+	assert_bool(ShelfCache.restore(_folder, index) == null).is_true()
+	DirAccess.remove_absolute(index)

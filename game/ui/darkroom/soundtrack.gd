@@ -7,6 +7,7 @@ var touch_layout := false
 var _finger := -1
 var _spans := PackedFloat32Array()
 var _peaks := PackedFloat32Array()
+var _columns := PackedFloat32Array()
 
 
 func load_track(data: CaseData, timeline: TimelineClock) -> void:
@@ -22,7 +23,12 @@ func load_track(data: CaseData, timeline: TimelineClock) -> void:
 		var first := clampi(floori(cue.start * RATE), 0, _spans.size())
 		var last := clampi(ceili((cue.start + cue.duration) * RATE), 0, _spans.size())
 		for sample in range(first, last):
-			_spans[sample] = .28
+			_spans[sample] = maxf(_spans[sample], clampf(cue.loudness, .22, 1.)) if touch_layout else .28
+	# 触屏端按台词时段和响度一次生成示意波形，不再额外混音整部剧本。
+	if touch_layout:
+		resized.connect(_cache_columns)
+		_cache_columns()
+		return
 	var frames := roundi(AudioServer.get_mix_rate() / (4 * RATE))
 	# 长录音分帧解码，避免开案时同步扫描整卷；解码进度只影响波形。
 	var until := Time.get_ticks_usec() + 2200
@@ -76,15 +82,25 @@ func _scrub(x: float) -> void:
 	queue_redraw()
 
 
+func _peak(x: int) -> float:
+	var peak := 0.
+	for k in range(int(_x_to_time(x) * RATE), ceili(_x_to_time(x + 4) * RATE)):
+		peak = maxf(peak, maxf(_peaks[k], _spans[k]))
+	return peak
+
+
+func _cache_columns() -> void:
+	_columns.clear()
+	for x in range(0, int(size.x), 4):
+		_columns.append(_peak(x))
+	queue_redraw()
+
+
 func _draw() -> void:
 	var y := size.y * .5
 	var px := _time_to_x(time)
 	for x in range(0, int(size.x), 4):
-		var begin := int(_x_to_time(x) * RATE)
-		var end := ceili(_x_to_time(x + 4) * RATE)
-		var peak := 0.0
-		for k in range(begin, end):
-			peak = maxf(peak, maxf(_peaks[k], _spans[k]))
+		var peak := _columns[x >> 2] if touch_layout else _peak(x)
 		var h := 1. + minf(1., peak) * 24.
 		draw_rect(Rect2(x, y - h, 2.25, h * 2), Color("f4ca8d") if x < px else Color("8191a5"))
 	for note in annotations:

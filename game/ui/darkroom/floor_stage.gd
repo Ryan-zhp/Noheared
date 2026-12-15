@@ -1,6 +1,8 @@
 extends "stage.gd"
 ## 案件包投影：仅使用地图已经解析的几何和资源。可行走范围和音场仍归 CaseMap。
 
+## 保留外墙、门线和边缘人物的余量，避免图纸与取景框重复留白。
+const PLAN_MARGIN := 20.
 const NIGHT := preload("floor_negative.gdshader")
 const STEEL := Color("637873")
 const SLATE := Color("112127")
@@ -57,7 +59,7 @@ func _floor(index: int) -> void:
 func _project() -> void:
 	scale.y = sin(deg_to_rad(elevation))
 	cast.rise = 1. / tan(deg_to_rad(elevation))
-	_paper = Rect2(bounds.position * scale, bounds.size * scale).grow(28.)
+	_paper = Rect2(bounds.position * scale, bounds.size * scale).grow(PLAN_MARGIN)
 	queue_redraw()
 	_lines.queue_redraw()
 

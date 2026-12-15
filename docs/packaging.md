@@ -101,7 +101,7 @@ Linux 用户解压后可能需要 `chmod +x earwitness.x86_64`。`game/export/` 
 
 ## Android（仅外部案件）
 
-`Android` 预设导出横屏 APK，排除整个 `cases/`，运行时也不扫描 `res://cases`。安装后可在「档案室 → 选择目录」授权一个案件目录（系统文档树，只持久保留读取权限），重启或重新进入档案室会扫描其中的案件，不复制到应用内。也可点「导入案件 ZIP」，从系统文件选择器选择单个案件。导入会校验再复制进应用私有存储；同 ID 不覆盖。卸载会清空私有数据，请保留原 ZIP。
+`Android` 预设导出横屏 APK，排除整个 `cases/`，运行时也不扫描 `res://cases`。安装后可在「档案室 → 选择目录」授权一个案件目录（系统文档树，只持久保留读取权限），选择目录后扫描，结果写入应用私有的 `user://shelf-v1.dat`（只含展示信息和海报，不含录音或可执行资源）。启动标题页、返回档案室不会触发全库扫描；重启后有有效索引时直接复用。外部文件变更后请手动重新扫描。开案时只重新校验所选案件，切换到放映加载页，后台读取 ZIP 录音，授权目录的 ZIP 只尝试临时快照，不永久安装副本。也可点「导入案件 ZIP」，从系统文件选择器选择单个案件。导入会校验再复制进应用私有存储；同 ID 不覆盖。卸载会清空私有数据，请保留原 ZIP。
 
 配置好 Godot 4.7.2 的 Android 导出模板、Android SDK 和 JDK 17（编辑器设置 → 导出 → Android）。将发行签名通过 `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`、`GODOT_ANDROID_KEYSTORE_RELEASE_USER`、`GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD` 注入环境，不提交密钥或密码。更新安装必须使用相同签名，并递增预设的 `version/code`。
 

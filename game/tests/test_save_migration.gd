@@ -102,3 +102,18 @@ func test_resume_uses_newest_readable_save_from_available_cases() -> void:
 	_write_text(NEW_DIR.path_join("c.json"), "broken")
 	_write_text(NEW_DIR.path_join("unavailable.json"), "{}")
 	assert_str(SaveGame.latest_case_id(paths, NEW_DIR)).is_equal(paths[1])
+
+
+func test_title_can_find_a_local_save_without_loading_the_archive() -> void:
+	var dir := "user://local-save-%d" % Time.get_ticks_usec()
+	DirAccess.make_dir_recursive_absolute(dir)
+	assert_bool(SaveGame.has_local_save(dir)).is_false()
+	var path := dir.path_join("story.json")
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_string("{")
+	file.close()
+	assert_bool(SaveGame.has_local_save(dir)).is_false()
+	CaseJson.write_json(path, {"time": 10})
+	assert_bool(SaveGame.has_local_save(dir)).is_true()
+	DirAccess.remove_absolute(path)
+	DirAccess.remove_absolute(dir)

@@ -1,6 +1,12 @@
 extends Control
 ## 底片画框、声源字幕和双卷盘。时间、人物指认与清晰度直接取自正在运行的案件。
 
+## 布局以逻辑像素计；给字幕和工具独立留位，不让镜头随对白出现而跳动。
+const TOUCH_HEADER := 110.
+const DESKTOP_HEADER := 88.
+const TRANSPORT_HEIGHT := 112.
+const CAPTION_HEIGHT := 86.
+const GUTTER := 42.
 const IVORY := Color("ffeed2")
 const RED := Color("ff6747")
 const FADED := Color("bbc1c8")
@@ -9,6 +15,7 @@ const INK := Color("10141f")
 
 var game: Game
 var mobile := false
+var title_end := 360.
 var aperture := Rect2()
 var matte := TextureRect.new()
 var _flash: Tween
@@ -32,6 +39,10 @@ func setup(session: Game) -> void:
 	matte.show_behind_parent = true
 	add_child(matte)
 	game.clock.seeked.connect(_rewind)
+	game.clock.seeked.connect(queue_redraw.unbind(1))
+	game.clock.playing_changed.connect(queue_redraw.unbind(1))
+	game.listener.moved.connect(queue_redraw.unbind(1))
+	AppSettings.current.changed.connect(queue_redraw)
 	game.clock.time_changed.connect(func(t: float) -> void: _last_time = t)
 	AppSettings.current.changed.connect(_grain)
 	_grain()
@@ -48,6 +59,13 @@ func _rewind(t: float) -> void:
 	_flash.tween_property(matte.material, "shader_parameter/flash", 0., .21).from(.14)
 
 
+static func map_rect(view: Vector2, touch: bool, safe_margin: float) -> Rect2:
+	var top := TOUCH_HEADER if touch else DESKTOP_HEADER
+	var side := GUTTER + safe_margin
+	var extent := view - Vector2(2. * side, top + TRANSPORT_HEIGHT + CAPTION_HEIGHT)
+	return Rect2(Vector2(side, top), extent.max(Vector2.ONE))
+
+
 func frame(rect: Rect2) -> void:
 	aperture = rect
 	var a := rect.position / size
@@ -56,7 +74,8 @@ func frame(rect: Rect2) -> void:
 
 
 func _process(_delta: float) -> void:
-	queue_redraw()
+	if not mobile or game.clock.playing:
+		queue_redraw()
 
 
 func _type(text: String, pos: Vector2, pt: int, color: Color, mono := false, width := -1.) -> void:
@@ -71,37 +90,39 @@ func _draw() -> void:
 	var top := aperture.position.y
 	var bottom := aperture.end.y
 	var center := size.x / 2.
-	var y := top - 60.
+	var y := top * .5 - 2.
+	var label_x := left + 38.
 	var red := RED if game.clock.playing else FADED
 	for i in 8:
-		draw_circle(Vector2(left - 36, y), 15 - i, Color(red, .028), true, -1, true)
-	draw_circle(Vector2(left - 36, y), 5, red, true, -1, true)
+		draw_circle(Vector2(label_x - 36, y), 15 - i, Color(red, .028), true, -1, true)
+	draw_circle(Vector2(label_x - 36, y), 5, red, true, -1, true)
 	var tag := ArchivePaper.file_tag(game.case_data)
 	var title := game.case_data.title.trim_prefix("教学 · ")
-	var available := 175. if mobile else 340.
+	var available := maxf(0., title_end - label_x - 54.) if mobile else 340.
 	var font := UiTheme.serif_font()
 	var pt := 40
 	while pt > 23 and font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > available:
 		pt -= 1
 	while title.length() > 2 and font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > available:
 		title = title.left(-2) + "…"
-	_type(tag, Vector2(left - 16, y + 7), 20, red)
-	_type(title, Vector2(left + 54, y + pt * .36), pt, IVORY)
+	_type(tag, Vector2(label_x - 16, y + 7), 20, red)
+	if available >= pt * 2:
+		_type(title, Vector2(label_x + 54, y + pt * .36), pt, IVORY)
 	if not mobile:
-		_stamp(Vector2(right - 31, y))
-	var border := aperture.grow(10.)
+		_stamp(Vector2(right - 63, y))
+	var border := aperture.grow(4.)
 	draw_rect(border, RULE, false, 1)
 	for sx: float in [-1., 1.]:
 		for sy: float in [-1., 1.]:
-			var corner := border.get_center() + Vector2(sx, sy) * (border.size * .5 + Vector2(17, 17))
+			var corner := border.get_center() + Vector2(sx, sy) * (border.size * .5 + Vector2(7, 7))
 			draw_line(corner, corner - Vector2(sx * 30., 0), FADED)
 			draw_line(corner, corner - Vector2(0, sy * 30.), FADED)
 	var mid_y := aperture.get_center().y
-	draw_set_transform(Vector2(left - 67, mid_y + 98), -PI / 2)
+	draw_set_transform(Vector2(left - 18, mid_y + 98), -PI / 2)
 	_type("E A R W I T N E S S   /   REC", Vector2.ZERO, 13, FADED, true)
 	draw_set_transform(Vector2.ZERO)
 	for i in 41:
-		var pos := Vector2(right + 68, mid_y + (i - 20) * 10.)
+		var pos := Vector2(right + 30, mid_y + (i - 20) * 10.)
 		draw_line(pos, pos - Vector2(18 if i % 5 == 0 else 8, 0), RULE)
 	if game.get("cinema") and game._zoom_factor <= 1.01:
 		for i in 2:
@@ -110,7 +131,7 @@ func _draw() -> void:
 			draw_rect(Rect2(at, Vector2(114, 48)), Color(INK, .88))
 			draw_rect(Rect2(at, Vector2(3, 48)), RED if game.listener.room == room else RULE)
 			_type(room.room_name, at + Vector2(2, 33), 23, IVORY, false, 112)
-	_subtitle(center, (bottom + size.y - 112) * .5)
+	_subtitle(center, bottom + CAPTION_HEIGHT * .5)
 	_transport()
 
 
@@ -133,24 +154,15 @@ func _subtitle(center: float, y: float) -> void:
 	for entry in game.scheduler.active_lines:
 		if entry.clarity == Acoustics.Clarity.CLEAR:
 			who += "    /    " + game._display_name(entry.line.speaker)
+			muted = false
 			text = "「 %s 」" % entry.line.text
 			break
 		if entry.clarity == Acoustics.Clarity.MUFFLED:
 			muted = true
-	if text.is_empty():
-		if muted:
-			who += "    /    隔墙"
-			text = "（隔墙传来模糊的人声。到隔壁再听一次。）"
-		elif game.clock.time >= game.clock.duration:
-			text = "录音结束。打开「人物」核对姓名，在「问题」里提交推断。"
-		elif game.case_data.is_tutorial() and game.clock.time < 2.:
-			who += "    /    教学"
-			text = "闭馆前，有人发现片盒是空的。按空格开始侦听。" if not game.clock.playing else "闭馆前，有人发现片盒是空的。"
-		else:
-			text = "点击地面移动耳机，点击人影指认身份。" if game.clock.time < 11. else ""
-	if mobile:
-		text = text.replace("按空格开始侦听。", "轻触下方「侦听」开始。")
-	var base := y if text.is_empty() else y - 20
+	if text.is_empty() and muted:
+		who += "    /    隔墙"
+		text = tr("MUFFLED")
+	var base := y + 2. if text.is_empty() else y - 18.
 	var half := UiTheme.serif_font().get_string_size(who, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x * .5 + 22
 	for s: float in [-1., 1.]:
 		draw_line(Vector2(center + s * half, base), Vector2(center + s * (half + 67), base), RULE)
@@ -159,12 +171,12 @@ func _subtitle(center: float, y: float) -> void:
 	var pt := AppSettings.current.font_size() + 8
 	while font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, pt).x > size.x - 130 and pt > 22:
 		pt -= 1
-	_type(text, Vector2(0, y + 38), pt, FADED if muted else IVORY, false, size.x)
+	_type(text, Vector2(0, y + 27), pt, FADED if muted else IVORY, false, size.x)
 
 
 func _transport() -> void:
 	var y := size.y - 61.
-	draw_line(Vector2(66, size.y - 112), Vector2(size.x - 66, size.y - 112), RULE)
+	draw_line(Vector2(66, size.y - TRANSPORT_HEIGHT), Vector2(size.x - 66, size.y - TRANSPORT_HEIGHT), RULE)
 	var t := game.clock.time
 	if mobile:
 		_type(

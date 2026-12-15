@@ -36,6 +36,7 @@ func test_folder_and_wrapped_zip_read_data_and_reject_conflicts() -> void:
 	var bytes := FileAccess.get_file_as_bytes("res://cases/case0/" + audio)
 	for line: Dictionary in data.voice_lines:
 		line.audio = "voice.ogg"
+	data.sfx = [{"time": 1.0, "audio": "voice.ogg"}]
 	var files := {
 		"case.json": JSON.stringify(data).to_utf8_buffer(),
 		"voice.ogg": bytes,
@@ -54,6 +55,9 @@ func test_folder_and_wrapped_zip_read_data_and_reject_conflicts() -> void:
 	zip.close()
 	var scanned := CaseLibrary.scan(root)
 	var folder := scanned[-2]
+	var archive := scanned[-1].source
+	for name: String in files:
+		assert_bool(archive.read_bytes(name) == files[name]).is_true()
 	assert_bool(folder.rejected()).is_false()
 	assert_array(Array(folder.issues)).contains(["WARN: 找不到海报"])
 	assert_bool(scanned[-1].rejected()).is_true()
@@ -63,7 +67,17 @@ func test_folder_and_wrapped_zip_read_data_and_reject_conflicts() -> void:
 		assert_object(p.summary.voice_lines[0].stream).is_null()
 		var game: Game = auto_free(Game.new())
 		game.persist = false
-		game.case_data = p.build_case()
+		var progress := CaseOpening.new()
+		add_child(progress)
+		await progress.start(p)
+		game.case_data = await progress.load_recordings(p)
+		assert_float(progress.bar.ratio).is_equal(1.0)
+		assert_object(game.case_data.sfx_events[0].stream).is_not_null()
+		assert_object(p.summary.sfx_events[0].stream).is_null()
+		assert_object(p.summary.voice_lines[0].stream).is_null()
+		assert_int(game.case_data.voice_lines.size()).is_equal(p.summary.voice_lines.size())
+		progress.hide()
+		progress.queue_free()
 		game.map = p.build_map()
 		game.ui_theme = UiTheme.build()
 		add_child(game)

@@ -273,7 +273,8 @@ func _process(delta: float) -> void:
 	listener.modulate.a = 1.0 if listener.floor_index == map.current_floor else 0.0
 	_update_camera(minf(delta * CAMERA_FOLLOW, 1.0))
 	_update_hover()
-	_subtitles.show_lines(scheduler.active_lines, case_data)
+	if _subtitles.get_parent().is_visible_in_tree():
+		_subtitles.show_lines(scheduler.active_lines, case_data)
 	_autosave_left -= delta
 	if _autosave_left <= 0.0:
 		_autosave_left = AUTOSAVE_INTERVAL

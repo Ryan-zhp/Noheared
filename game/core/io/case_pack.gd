@@ -6,14 +6,16 @@ var source: CaseSource
 var json: Dictionary
 var summary: CaseData
 var issues := PackedStringArray()
+var _deferred := false
 var _art := {}
 
 
-func _init(reader: CaseSource) -> void:
+func _init(reader: CaseSource, cached := false) -> void:
+	_deferred = cached
 	source = reader
 	summary = CaseData.new()
 	summary.title = source.root.get_file()
-	if source.issues.is_empty():
+	if not cached and source.issues.is_empty():
 		_inspect()
 	issues.append_array(source.issues)
 
@@ -72,7 +74,25 @@ func art_path(key: String) -> String:
 	return ""
 
 
+## 缓存只用于陈列；按需重新取得授权目录中的这一份原件，不枚举所有案件包。
+func reopen() -> CaseSource:
+	var path := source.root
+	if not path.begins_with("content://"):
+		return CaseSource.new(path)
+	var tree := AndroidCaseTree.open(AppSettings.current.case_directory())
+	if not tree:
+		return null
+	var doc := tree if tree.name == path.get_file() and tree.find("case.json") else tree.find(path.get_file())
+	return CaseSource.new(path, doc) if doc else null
+
+
 func art(key: String) -> Texture2D:
+	if _deferred and not _art.has(key):
+		var reader := reopen()
+		if not reader:
+			return null
+		source = reader
+		_deferred = false
 	if not _art.has(key):
 		var path := art_path(key)
 		_art[key] = source.texture(path) if path else null

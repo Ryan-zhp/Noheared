@@ -129,6 +129,15 @@ REEL_CHOOSE_DIR,选择目录,Choose folder
 REEL_CHANGE_DIR,更换目录,Change folder
 REEL_REMOVE_DIR,移除目录,Remove folder
 REEL_DIR_HINT,自动扫描目录中的 ZIP 和含 case.json 的子文件夹。移除目录不会删除原文件或存档。,Scans ZIPs and folders containing case.json. Removing a folder keeps files and saves.
-REEL_DIR_SUMMARY,目录扫描完成　可用 %d 份 · 退件 %d 份,Folder scan complete: %d available · %d returned
+REEL_DIR_SUMMARY,所选目录　可用 %d 份 · 退件 %d 份,Selected folder: %d available · %d returned
 REEL_DIR_MISSING,目录无法读取，请检查权限或重新选择。,Cannot read this folder. Check permissions or choose it again.
 REEL_DIR_EMPTY,未找到案件，请选择案件文件夹或存放案件包的上级目录。,No cases found. Choose a case folder or a folder containing case packs.
+REEL_SCAN_TITLE,扫描案件,Scanning cases
+REEL_SCAN_FIND,正在查找案件…,Looking for cases…
+REEL_SCAN_COUNT,全库已检查 %d / %d 份,Archive: checked %d / %d cases
+REEL_SCAN_SHELF,正在整理档案架…,Updating shelves…
+REEL_LOADING,开始查案,Opening case
+REEL_PREPARE,正在准备录音…,Preparing recordings…
+REEL_AUDIO_COUNT,正在加载录音 %d / %d,Loading recordings %d / %d
+REEL_MAP,正在布置调查现场…,Preparing the investigation…
+REEL_GONE,案件已移动、变更或无法读取。请重新扫描案件目录。,Case unavailable or changed. Please rescan the case folder.

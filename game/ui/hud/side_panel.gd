@@ -331,8 +331,8 @@ func _build_questions() -> Control:
 			pick.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			pick.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			ArchivePaper.button(pick)
-			pick.toggled.connect(func(on: bool) -> void: pick.text = ("☑  " if on else "□  ") + answer)
-			pick.text = "□  " + answer
+			pick.toggled.connect(func(on: bool) -> void: pick.text = ("[x]  " if on else "[ ]  ") + answer)
+			pick.text = "[ ]  " + answer
 			pick.button_pressed = saved == answer
 			col.add_child(pick)
 	page.add_child(_stamp)
@@ -381,8 +381,8 @@ func show_result(r: Scoring.Result) -> void:
 	_result.text += "\n" + tr("ATTEMPTS") % save.submissions
 	for id: StringName in _question_labels:
 		var prompt: Label = _question_labels[id]
-		var base := prompt.text.trim_prefix("×  ").trim_prefix("✓  ")
-		prompt.text = ("×  " if r.wrong_questions.has(id) else "✓  ") + base
+		var base := prompt.text.trim_prefix("×  ").trim_prefix("[OK]  ")
+		prompt.text = ("×  " if r.wrong_questions.has(id) else "[OK]  ") + base
 		prompt.add_theme_color_override(
 			"font_color", ArchivePaper.OXBLOOD if r.wrong_questions.has(id) else Color("365334")
 		)

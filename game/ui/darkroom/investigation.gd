@@ -29,6 +29,7 @@ var _indices := HBoxContainer.new()
 var _close: Button
 var _play_key: Button
 var _zoom_keys := HBoxContainer.new()
+var _tools := HBoxContainer.new()
 
 
 func _ready() -> void:
@@ -45,11 +46,35 @@ func _ready() -> void:
 	_stage.setup(self)
 	if not touch_layout:
 		_zoom_keys.free()
+		_tools.free()
 	if not preview:
 		_navigation()
 	else:
 		_nav.free()
+	if touch_layout:
+		_frame.add_child(_tools)
+		_frame.move_child(_tools, _drawer.get_index())
+		_tools.add_theme_constant_override("separation", 14)
+		if not preview:
+			_nav.reparent(_tools, false)
+		_zoom_keys.reparent(_tools, false)
+		_buttons.reparent(_tools, false)
+		_tools.minimum_size_changed.connect(_place_tools)
 	_fit_camera()
+
+
+## 三组按钮由同一个容器排版；按实际字宽给案名留出余量。
+func _place_tools() -> void:
+	var width := _tools.get_combined_minimum_size().x
+	var available := _frame.size.x - 2. * _safe_margin - 220.
+	_tools.scale = Vector2.ONE * clampf(available / maxf(1., width), .65, 1.)
+	_tools.size = Vector2(width, 86)
+	_tools.position = Vector2(
+		_frame.size.x - 42. - _safe_margin - width * _tools.scale.x,
+		Viewfinder.TOUCH_HEADER * .5 - 2. - 43. * _tools.scale.y
+	)
+	_frame.title_end = _tools.position.x - 18.
+	_frame.queue_redraw()
 
 
 func _navigation() -> void:
@@ -68,7 +93,7 @@ func _navigation() -> void:
 	if touch_layout:
 		_nav.get_child(0).custom_minimum_size.x = 106
 		_nav.get_child(1).custom_minimum_size.x = 90
-	_level.text = map.floor_name(map.current_floor) + "  ▸"
+	_level.text = map.floor_name(map.current_floor) + "  >"
 
 
 func _settings() -> void:
@@ -85,7 +110,7 @@ func _select_floor(index: int) -> void:
 	_zoom_factor = 1.
 	super(index)
 	if _level:
-		_level.text = map.floor_name(index) + "  ▸"
+		_level.text = map.floor_name(index) + "  >"
 
 
 func _exit_tree() -> void:
@@ -99,6 +124,7 @@ func _build_hud() -> void:
 	# 正式 HUD 保留信号连接与快捷键，笔记、指认、答题改成临时抽屉。
 	var base := _top.get_parent() as Control
 	base.hide()
+	_bar.instrument.set_process(false)
 	_ink = _overlay_rect(base, preload("ink.gdshader"))
 	_ink.reparent(base.get_parent(), false)
 	_ink.hide()
@@ -121,12 +147,14 @@ func _build_hud() -> void:
 			_side.get_tab_title(i) if i < 3 else "教学" if case_data.is_tutorial() else "操作",
 			_open_drawer.bind(i)
 		)
-	var play := _button(_frame, "▶  侦听", clock.toggle, 146 if touch_layout else 110)
+	var play := _button(_frame, "侦听" if touch_layout else "▶  侦听", clock.toggle, 146 if touch_layout else 110)
 	_play_key = play
 	play.add_theme_color_override("font_color", Viewfinder.RED)
 	play.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	play.position = Vector2(184, _frame.size.y - 85)
-	clock.playing_changed.connect(func(on: bool) -> void: play.text = "Ⅱ  暂停" if on else "▶  侦听")
+	clock.playing_changed.connect(
+		func(on: bool) -> void: play.text = ("暂停" if on else "侦听") if touch_layout else ("Ⅱ  暂停" if on else "▶  侦听")
+	)
 	_frame.add_child(_wave)
 	_wave.touch_layout = touch_layout
 	_wave.load_track(case_data, clock)
@@ -170,10 +198,10 @@ func _build_hud() -> void:
 	if touch_layout:
 		_frame.add_child(_zoom_keys)
 		_frame.move_child(_zoom_keys, _drawer.get_index())
-		_button(_zoom_keys, "−", _adjust_zoom.bind(1. / ZOOM_STEP))
-		_button(_zoom_keys, "＋", _adjust_zoom.bind(ZOOM_STEP))
+		_button(_zoom_keys, "-", _adjust_zoom.bind(1. / ZOOM_STEP))
+		_button(_zoom_keys, "+", _adjust_zoom.bind(ZOOM_STEP))
 		for key: Button in _zoom_keys.get_children():
-			key.custom_minimum_size = Vector2(96., 86.)
+			key.custom_minimum_size = Vector2(86., 86.)
 		_style_button.hide()
 		_fog_button.hide()
 		_view_button.hide()
@@ -248,7 +276,7 @@ func _button(parent: Control, caption: String, action: Callable, width := 78.) -
 	b.text = caption
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.custom_minimum_size = Vector2(maxf(width, 126.), 86) if touch_layout else Vector2(width, 48)
+	b.custom_minimum_size = Vector2(maxf(width, 122.), 86) if touch_layout else Vector2(width, 48)
 	b.add_theme_font_override("font", UiTheme.serif_font())
 	b.add_theme_font_size_override("font_size", 28 if touch_layout else 21)
 	b.add_theme_color_override("font_color", Viewfinder.IVORY)
@@ -322,10 +350,7 @@ func _toggle_style() -> void:
 
 
 func _map_area() -> Rect2:
-	var vp := get_viewport().get_visible_rect().size
-	var area := Rect2(118, 127, vp.x - 236, vp.y - 386)
-	var extent := Vector2(8., 3.) * minf(area.size.x / 8., area.size.y / 3.)
-	return Rect2(area.get_center() - extent * .5, extent)
+	return Viewfinder.map_rect(get_viewport().get_visible_rect().size, touch_layout, _safe_margin)
 
 
 func _fit_camera() -> void:
@@ -342,23 +367,22 @@ func _fit_camera() -> void:
 	_update_camera(1.)
 	_frame.frame(area)
 	_place_sheet()
-	_style_button.position = Vector2(area.get_center().x - 170., area.position.y - 84)
+	var key_y := area.position.y * .5 - 26.
+	_style_button.position = Vector2(area.get_center().x - 170., key_y)
 	_fog_button.position = _style_button.position + Vector2(106, 0)
 	_view_button.position = _style_button.position + Vector2(212, 0)
-	_buttons.position = Vector2(area.end.x - 517, area.position.y - 84)
+	if preview and not touch_layout:
+		_buttons.position = Vector2(area.end.x - 552, key_y)
 	_keys.position = _frame.size - Vector2(410, 85)
 	if touch_layout:
-		_buttons.position = Vector2(_frame.size.x - 616 - _safe_margin, area.position.y - 103)
-		_zoom_keys.position = Vector2(_frame.size.x - 844 - _safe_margin, area.position.y - 103)
+		_place_tools()
 		_keys.position = _frame.size - Vector2(582 + _safe_margin, 104)
 		_play_key.position = Vector2(58 + _safe_margin, _frame.size.y - 104)
 		_wave.offset_left = 474 + _safe_margin
 		_wave.offset_right = -592 - _safe_margin
-	if not preview:
-		_nav.position = Vector2(area.get_center().x - 208., area.position.y - 84.)
-		_buttons.position = Vector2(area.end.x - 450., area.position.y - 84.)
-		if touch_layout:
-			_nav.position = Vector2(_frame.size.x - 1240. - _safe_margin, area.position.y - 103.)
+	if not preview and not touch_layout:
+		_nav.position = Vector2(area.get_center().x - 208., key_y)
+		_buttons.position = Vector2(area.end.x - 530., key_y)
 	_overlay.offset_left = area.position.x
 	_overlay.offset_right = -area.position.x
 	_overlay.offset_top = area.position.y + 4
@@ -410,6 +434,8 @@ func _on_map_click(world_point: Vector2) -> void:
 
 
 func _update_hover() -> void:
+	if touch_layout:
+		return
 	var over := not _drawer.visible and _map_area().has_point(get_viewport().get_mouse_position())
 	_stage.cast.hovered = _stage.cast.person_at(_stage.get_local_mouse_position()) if over else null
 	var stairs := over and not _stair_end_at(_stage.get_local_mouse_position()).is_empty()
