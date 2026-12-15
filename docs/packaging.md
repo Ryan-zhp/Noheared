@@ -45,7 +45,7 @@ godot --headless --export-release Windows      # → export/windows/earwitness.e
 - 输出目录必须事先存在。
 - 也可以指定输出路径：`godot --headless --export-release Linux /tmp/earwitness.x86_64`。
 - 调试版（带控制台输出、可连远程调试）：把 `--export-release` 换成 `--export-debug`。Windows 调试版会额外生成 `earwitness.console.exe`，双击它能看到日志。
-- 在 Linux 上导出 Windows 版不需要 Wine：预设里关闭了 `application/modify_resources`（改 exe 图标 / 版本信息需要 rcedit），见第 6 节。
+- Windows 预设已开启 `application/modify_resources` 以嵌入《耳证》图标；导出后应检查 EXE 的图标资源，见第 6 节。
 
 导出后先在本机跑一下：
 
@@ -92,9 +92,22 @@ Linux 用户解压后可能需要 `chmod +x earwitness.x86_64`。`game/export/` 
 
 - **游戏名**：`project.godot` 的 `config/name`（同时决定存档目录名）；Windows 预设的 `application/product_name`。当前版本已内置从 `疑案追声` 到 `耳证` 的一次性存档迁移；以后再改名需要另加迁移。
 - **版本号**：标题页直接显示 `project.godot` 的 `config/version`（当前 `1.0.0`），发版时改这一处。若还需写入 Windows 文件属性，在 Windows 预设中配置 `application/file_version`、`application/product_version`。
-- **图标**：`project.godot` 设 `config/icon="res://icon.png"`（窗口和 Linux 图标）。Windows exe 图标需要设 `application/icon` 并打开 `application/modify_resources`，这需要 rcedit：在 Linux 上导出时还要装 Wine，并在 编辑器设置 → 导出 → Windows 里填 rcedit 路径。
+- **图标**：窗口使用 `game/art/identity/earwitness.png`，Windows 预设使用多尺寸 `earwitness.ico`。Android 使用 `launcher.png`（192 像素）及 `front.png`、`back.png`、`mono.png`（432 像素的自适应图层和单色图标）。在仓库根目录运行 `python3 tools/app_icon.py`（系统 Python，Pillow 12）可重绘整套图标，随后执行 `godot --headless --path game --import`。项目不展示引擎默认启动图。
 - **新平台（如 macOS）**：编辑器 → 项目 → 导出 → 添加预设，排除过滤器照抄上面那一行，保存后会写进 `export_presets.cfg`；再把预设名加进 `ci.yml` 的 `matrix.preset`，并在第 3 节补上命令。macOS 版要在苹果设备上签名公证，否则用户需要手动放行。
 
 ## 外部案件与发行版
 
 不必重新导出游戏：把文件夹包或 zip 放入 `user://cases/`，下次启动或手动重新扫描即可。Linux 默认 `~/.local/share/godot/app_userdata/耳证/cases/`（遵循 `XDG_DATA_HOME`），Windows 默认 `%APPDATA%\Godot\app_userdata\耳证\cases\`；可从设置直接打开。替换同 ID 包会沿用该 ID 的存档；不要用新故事覆盖已有 ID。导出验收要同时放入文件夹包、zip 包和坏包，验证两种来源能进调查、提交答案，坏包只进退件层。
+
+## Android（仅外部案件）
+
+`Android` 预设导出横屏 APK，排除整个 `cases/`，运行时也不扫描 `res://cases`。安装后可在「档案室 → 选择目录」授权一个案件目录（系统文档树，只持久保留读取权限），重启或重新进入档案室会扫描其中的案件，不复制到应用内。也可点「导入案件 ZIP」，从系统文件选择器选择单个案件。导入会校验再复制进应用私有存储；同 ID 不覆盖。卸载会清空私有数据，请保留原 ZIP。
+
+配置好 Godot 4.7.2 的 Android 导出模板、Android SDK 和 JDK 17（编辑器设置 → 导出 → Android）。将发行签名通过 `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`、`GODOT_ANDROID_KEYSTORE_RELEASE_USER`、`GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD` 注入环境，不提交密钥或密码。更新安装必须使用相同签名，并递增预设的 `version/code`。
+
+```bash
+mkdir -p game/export/android
+godot --headless --path game --import
+godot --headless --path game --export-release Android
+adb install -r game/export/android/earwitness.apk
+```

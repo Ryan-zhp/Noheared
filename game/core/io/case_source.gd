@@ -7,16 +7,19 @@ const MAX_ZIP := 1024 * 1024 * 1024
 const MAX_MEMBER := 64 * 1024 * 1024
 var root: String
 var issues := PackedStringArray()
+var _document: AndroidCaseTree
 var _zip: ZIPReader
 var _prefix := ""
 
 
-func _init(path: String) -> void:
+func _init(path: String, document: AndroidCaseTree = null) -> void:
+	_document = document
 	root = path.trim_suffix("/")
 	if not safe_path(root.get_file()) or _linked(""):
 		report("ERROR: 路径不合法：" + path)
-	elif not builtin() and path.get_extension().to_lower() == "zip" and not DirAccess.dir_exists_absolute(path):
-		_open_zip()
+	elif not builtin() and path.get_extension().to_lower() == "zip":
+		if not (document.directory if document else DirAccess.dir_exists_absolute(path)):
+			_open_zip(document.uri if document else root)
 
 
 static func safe_path(rel: String) -> bool:
@@ -44,18 +47,22 @@ func builtin() -> bool:
 
 
 func describe() -> String:
-	return ProjectSettings.globalize_path(root)
+	return root if _document else ProjectSettings.globalize_path(root)
 
 
 func _linked(rel: String) -> bool:
-	if builtin():
+	if builtin() or _document or _zip:
 		return false
 	var path := root.path_join(rel) if rel else root
-	while path.begins_with("user://") and path != "user://":
+	while true:
 		var parent := path.get_base_dir()
+		if parent == path:
+			break
 		var dir := DirAccess.open(parent)
 		if dir and dir.is_link(path.get_file()):
 			return true
+		if path == "user://" or (path == root and not root.begins_with("user://")):
+			break
 		path = parent
 	return false
 
@@ -67,13 +74,13 @@ func _allowed(rel: String) -> bool:
 	return false
 
 
-func _open_zip() -> void:
-	var file := FileAccess.open(root, FileAccess.READ)
+func _open_zip(path: String) -> void:
+	var file := FileAccess.open(path, FileAccess.READ)
 	if not file or file.get_length() > MAX_ZIP or not _bounded_directory(file):
 		report("ERROR: zip 损坏或超过大小限制")
 		return
 	_zip = ZIPReader.new()
-	if _zip.open(root) != OK:
+	if _zip.open(path) != OK:
 		report("ERROR: 无法读取 zip")
 		return
 	var files := _zip.get_files()
@@ -113,6 +120,9 @@ func exists(rel: String) -> bool:
 		return false
 	if _zip:
 		return _zip.file_exists(_prefix + rel)
+	if _document:
+		var entry := _document.find(rel)
+		return entry != null and not entry.directory
 	var path := root.path_join(rel)
 	return FileAccess.file_exists(path) or (builtin() and ResourceLoader.exists(path))
 
@@ -120,6 +130,14 @@ func exists(rel: String) -> bool:
 func list(rel_dir: String) -> PackedStringArray:
 	if rel_dir and not _allowed(rel_dir):
 		return []
+	if not _zip and _document:
+		var folder := _document.find(rel_dir)
+		var names := PackedStringArray()
+		if folder:
+			for child: AndroidCaseTree in folder.children().values():
+				if not child.directory:
+					names.append(child.name)
+		return names
 	if not _zip:
 		return DirAccess.get_files_at(root.path_join(rel_dir))
 	var out := PackedStringArray()
@@ -135,7 +153,8 @@ func _bytes(rel: String) -> PackedByteArray:
 		return []
 	if _zip:
 		return _zip.read_file(_prefix + rel)
-	var file := FileAccess.open(root.path_join(rel), FileAccess.READ)
+	var path := _document.find(rel).uri if _document else root.path_join(rel)
+	var file := FileAccess.open(path, FileAccess.READ)
 	if not file or file.get_length() > MAX_MEMBER:
 		report("ERROR: 文件不可读或超过大小限制：" + rel)
 		return []

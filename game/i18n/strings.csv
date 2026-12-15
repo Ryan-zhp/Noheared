@@ -120,3 +120,15 @@ REEL_EXTERNAL,外来卷宗,Guest file
 REEL_DIRECTORY,案件目录,Case directory
 REEL_OPEN_DIR,打开,Open
 REEL_DEVELOPER,开发者模式,Developer mode
+REEL_IMPORT_ZIP,导入案件 ZIP,Import case ZIP
+REEL_IMPORTED,案件已导入档案室。,Case imported into the archive.
+REEL_READ_FAILED,无法读取案件包或文件超过大小限制。,Cannot read the archive or the file exceeds the size limit.
+REEL_WRITE_FAILED,无法保存案件包，请检查可用空间。,Could not save the archive. Check free storage.
+REEL_DUPLICATE,同一案件已存在，未覆盖原包。,This case already exists. The original was not overwritten.
+REEL_CHOOSE_DIR,选择目录,Choose folder
+REEL_CHANGE_DIR,更换目录,Change folder
+REEL_REMOVE_DIR,移除目录,Remove folder
+REEL_DIR_HINT,自动扫描目录中的 ZIP 和含 case.json 的子文件夹。移除目录不会删除原文件或存档。,Scans ZIPs and folders containing case.json. Removing a folder keeps files and saves.
+REEL_DIR_SUMMARY,目录扫描完成　可用 %d 份 · 退件 %d 份,Folder scan complete: %d available · %d returned
+REEL_DIR_MISSING,目录无法读取，请检查权限或重新选择。,Cannot read this folder. Check permissions or choose it again.
+REEL_DIR_EMPTY,未找到案件，请选择案件文件夹或存放案件包的上级目录。,No cases found. Choose a case folder or a folder containing case packs.

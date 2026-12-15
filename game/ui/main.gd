@@ -39,7 +39,9 @@ func start_case(pack: CasePack) -> void:
 	if pack == null or pack.rejected():
 		push_error("无法加载退件")
 		return
-	var game := Game.new()
+	var game := preload("darkroom/investigation.gd").new()
+	# 只有内置放映室采用定制布景，同名外部包仍按实际几何绘制。
+	game.cinema = pack.summary.id == &"case0" and pack.source.root == "res://cases/case0"
 	game.ui_theme = _theme
 	var data := pack.build_case()
 	game.case_data = data

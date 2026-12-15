@@ -32,6 +32,16 @@ func gain(key: String) -> float:
 	return linear_to_db(maxf(volume(key), 0.00001))
 
 
+func case_directory() -> String:
+	var value: Variant = config.get_value("settings", "case_directory", "")
+	if (
+		value is String
+		and (value.begins_with("content://") or (value.is_absolute_path() and not value.contains("://")))
+	):
+		return value
+	return ""
+
+
 func developer() -> bool:
 	return config.get_value("settings", "developer", false)
 

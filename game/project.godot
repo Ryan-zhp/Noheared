@@ -5,6 +5,8 @@ config_version=5
 [application]
 
 config/name="耳证"
+config/icon="res://art/identity/earwitness.png"
+boot_splash/show_image=false
 config/version="1.0.0"
 config/description="以声音为线索、通过聆听还原真相的推理游戏"
 run/main_scene="res://ui/main.tscn"
@@ -91,3 +93,5 @@ locale/fallback="zh_CN"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.051, 0.039, 0.031, 1)
+
+textures/vram_compression/import_etc2_astc=true

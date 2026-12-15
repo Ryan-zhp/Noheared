@@ -56,6 +56,7 @@ var _page_up: Button
 var _page_down: Button
 var _dossier: Control
 var _reject_button: Button
+var _folder_button: Button
 
 
 func _ready() -> void:
@@ -79,7 +80,7 @@ func _ready() -> void:
 	_desk.size = STAGE
 	_desk.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stage.add_child(_desk)
-	_scan(false)
+	_scan(not AppSettings.current.case_directory().is_empty())
 	resized.connect(_fit)
 	_fit()
 
@@ -121,6 +122,11 @@ func _build_top() -> void:
 	_search.add_theme_stylebox_override("focus", _box(Color("e2d0aa"), STAMP, 3, 1))
 	_search.text_changed.connect(func(_s: String) -> void: _rebuild())
 	top.add_child(_search)
+	_folder_button = _chip("", _manage_directory)
+	top.add_child(_folder_button)
+	if OS.has_feature("android"):
+		_search.custom_minimum_size.x = 220
+		top.add_child(_chip(tr("REEL_IMPORT_ZIP"), _pick_zip))
 	if AppSettings.current.developer():
 		top.add_child(_chip(tr("REEL_SCAN"), _scan.bind(true)))
 	_reject_button = _chip("", _jump_reject)
@@ -243,6 +249,10 @@ func _fit() -> void:
 
 func _scan(refresh: bool) -> void:
 	_packs = CaseLibrary.list_packs(refresh)
+	var folder := AppSettings.current.case_directory()
+	_folder_button.text = tr("REEL_CHOOSE_DIR") if not folder else tr("REEL_DIRECTORY")
+	_folder_button.tooltip_text = _folder_label(folder)
+	_tag_button(_folder_button, not folder.is_empty())
 	_saves.clear()
 	for pack in _packs:
 		if not pack.rejected() and FileAccess.file_exists(SaveGame.path_for(pack.summary.id)):
@@ -841,3 +851,115 @@ func _stamp() -> Control:
 	box.add_child(_line(tr("CASE_STAMP"), 32, Color(STAMP, 0.9), UiTheme.serif_font()))
 	box.rotation_degrees = -12.0
 	return box
+
+
+func _pick_zip() -> void:
+	var picker := FileDialog.new()
+	picker.access = FileDialog.ACCESS_FILESYSTEM
+	picker.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	picker.use_native_dialog = true
+	picker.filters = PackedStringArray(["*.zip ; ZIP ; application/zip,application/x-zip-compressed"])
+	add_child(picker)
+	picker.canceled.connect(picker.queue_free)
+	picker.file_selected.connect(
+		func(path: String) -> void:
+			picker.queue_free()
+			var error := CaseZipImport.install(path)
+			if error.is_empty():
+				_scan(true)
+			var notice := AcceptDialog.new()
+			notice.dialog_text = tr("REEL_IMPORTED") if error.is_empty() else error
+			add_child(notice)
+			notice.confirmed.connect(notice.queue_free)
+			notice.canceled.connect(notice.queue_free)
+			notice.popup_centered()
+	)
+	picker.popup_centered_ratio()
+
+
+func _folder_label(path: String) -> String:
+	if path.begins_with("content://"):
+		return path.get_file().uri_decode()
+	return path
+
+
+func _manage_directory() -> void:
+	if AppSettings.current.case_directory():
+		_directory_status()
+	else:
+		_pick_directory()
+
+
+func _pick_directory() -> void:
+	var picker := FileDialog.new()
+	picker.access = FileDialog.ACCESS_FILESYSTEM
+	picker.file_mode = FileDialog.FILE_MODE_OPEN_DIR
+	picker.use_native_dialog = true
+	picker.title = tr("REEL_CHOOSE_DIR")
+	var previous := AppSettings.current.case_directory()
+	if previous and not OS.has_feature("android") and CaseLibrary.readable(previous):
+		picker.current_dir = previous
+	add_child(picker)
+	picker.canceled.connect(picker.queue_free)
+	picker.dir_selected.connect(picker.queue_free.unbind(1))
+	picker.dir_selected.connect(_set_directory)
+	picker.popup_centered_ratio()
+
+
+func _set_directory(path: String) -> void:
+	if path and not CaseLibrary.readable(path):
+		_directory_status(true)
+		return
+	var old := AppSettings.current.case_directory()
+	AndroidCaseTree.permission(path, true)
+	if path != old:
+		AppSettings.current.put("case_directory", path)
+		AndroidCaseTree.permission(old, false)
+	_search.clear()
+	_filter = 0
+	_scan(true)
+	if path:
+		_directory_status()
+
+
+func _directory_status(failed := false) -> void:
+	var path := AppSettings.current.case_directory()
+	var dialog := AcceptDialog.new()
+	var body := DialogChrome.setup(dialog, tr("REEL_DIRECTORY"))
+	var status := Label.new()
+	status.custom_minimum_size.x = 510
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var good := 0
+	var bad := 0
+	for pack in _packs:
+		var location := pack.source.describe()
+		if path and (location == path or location.get_base_dir() == path):
+			if pack.rejected():
+				bad += 1
+			else:
+				good += 1
+	var message := tr("REEL_DIR_SUMMARY") % [good, bad] if good + bad else tr("REEL_DIR_EMPTY")
+	if failed or not CaseLibrary.readable(path):
+		message = tr("REEL_DIR_MISSING")
+	status.text = message + "\n" + _folder_label(path) + "\n\n" + tr("REEL_DIR_HINT")
+	body.add_child(status)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 12)
+	body.add_child(actions)
+	var change := _chip(tr("REEL_CHANGE_DIR"), _pick_directory.call_deferred)
+	change.pressed.connect(dialog.hide)
+	actions.add_child(change)
+	if path:
+		var scan := _chip(tr("REEL_SCAN"), _set_directory.call_deferred.bind(path))
+		scan.pressed.connect(dialog.hide)
+		actions.add_child(scan)
+		var remove := _chip(tr("REEL_REMOVE_DIR"), _set_directory.call_deferred.bind(""))
+		remove.pressed.connect(dialog.hide)
+		actions.add_child(remove)
+	add_child(dialog)
+	dialog.visibility_changed.connect(
+		func() -> void:
+			if not dialog.visible:
+				dialog.queue_free()
+	)
+	dialog.popup_centered()
